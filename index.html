@@ -20,7 +20,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .lbl{position:absolute;left:0;top:0;background:#c0392b;color:#fff;font-weight:800;padding:6px 10px;border-radius:10px;white-space:nowrap;font-size:15px}
 .lbl.open{background:#27ae60}
 button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
-#adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 60px);right:14px;background:#34495e;color:#fff;font-weight:800;padding:8px 12px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 70px);left:14px;width:34px;height:34px;padding:0;border-radius:50%;background:#34495e;color:#fff;font-size:0;box-shadow:0 3px 9px rgba(0,0,0,.25)}#adminBtn:before{content:"⚙";font-size:18px}
 #adminBox{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:20}
 #adminBox.open{display:flex}
 #adminPanel{background:linear-gradient(145deg,#17263b,#243b55);color:#f4f8ff;width:min(460px,94vw);max-height:90vh;overflow:auto;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.42)}
@@ -36,7 +36,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .adminAction{display:block;width:100%;background:#2463a6;color:white;font-weight:700;border:0!important}
 #adminStatus{font-size:13px;color:#245b2b;min-height:20px;margin-top:8px}
 #eventBanner{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:50%;transform:translateX(-50%);background:#6d3fc0;color:#fff;padding:8px 13px;border-radius:12px;font-weight:800;display:none;z-index:5;pointer-events:none;white-space:nowrap;max-width:92vw;font-size:13px;text-align:center}
-#decorBtn{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 68px);pointer-events:auto;background:linear-gradient(120deg,#1c9a75,#36bd91);color:#fff;font-weight:800;padding:9px 12px;border-radius:12px;box-shadow:0 4px 12px #0004}
+#decorBtn{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 62px);pointer-events:auto;background:linear-gradient(120deg,#1c9a75,#36bd91);color:#fff;font-weight:800;padding:8px 11px;border-radius:12px;box-shadow:0 4px 12px #0004;font-size:13px}
 #decorPanel{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 112px);width:min(270px,78vw);max-height:58vh;overflow:auto;background:rgba(17,38,53,.96);color:#fff;border:1px solid #ffffff44;border-radius:16px;padding:12px;z-index:12;display:none;pointer-events:auto;box-shadow:0 12px 35px #0006}
 #decorPanel.open{display:block}#decorPanel h3{margin:2px 0 8px}#decorPanel .decorItem{display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid #ffffff22;font-size:13px}#decorPanel .decorItem button{margin-left:auto;background:#28ad7a;color:white;border-radius:8px;padding:7px;font-weight:800}#decorPanel .decorItem button:disabled{background:#65727b}
 #dailyUpdate{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:6;background:linear-gradient(120deg,#f5a623,#e66a27);color:#fff;padding:9px 12px;border-radius:12px;font-size:12px;font-weight:900;box-shadow:0 4px 14px #0004;pointer-events:none;text-align:center;max-width:145px}
@@ -62,7 +62,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .passIcon{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:25px;background:#d9eaff}
 .passCard b{display:block;color:#193b5b}.passCard .s{margin-top:3px}
 .passCard .buy{margin-left:auto}
-#panel h2{margin:0;font-size:22px}
+#panel h2{margin:0;font-size:22px}.shopTabs{display:flex;gap:8px;margin:14px 0 8px}.shopTab{flex:1;padding:10px 8px;border-radius:11px;background:#e5edf5;color:#29445c;font-weight:800;font-size:13px}.shopTab.active{background:linear-gradient(110deg,#237bd1,#36a9c7);color:#fff}.shopNote{font-size:12px;color:#6b7d8d;margin:0 0 8px}
 #panel h3{margin:16px 0 4px;font-size:14px;text-transform:uppercase;color:#888;letter-spacing:.5px}
 .head{display:flex;justify-content:space-between;align-items:center}
 #closeShop{background:#eee;border-radius:10px;padding:6px 12px;font-weight:700}
@@ -93,6 +93,8 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 <div id="shop">
   <div id="panel">
     <div class="head"><h2>Boutique</h2><button id="closeShop">✕</button></div>
+    <div class="shopTabs"><button class="shopTab active" id="objectsTab">🛍️ Objets</button><button class="shopTab" id="passesTab">💎 Game Pass</button></div>
+    <div class="shopNote" id="shopNote">Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.</div>
     <div id="list"></div>
     <div id="eggBox" style="margin-top:16px;padding:12px;background:#fff8df;border-radius:12px"><h3 style="margin-top:0">🥚 Œufs mystères</h3><div id="eggCount" class="s">Œufs : 0</div><button class="buy" id="buyEgg">Acheter un œuf · 2 500 $</button> <button class="buy" id="openEgg">Ouvrir un œuf</button><div id="eggResult" class="s" style="margin-top:8px"></div></div>
     <button id="reset">Réinitialiser la sauvegarde</button>
@@ -102,6 +104,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 <script>
 function boot(){
 const $ = id => document.getElementById(id);
+let shopTab="objects";
 const adminBox=$('adminBox');
 $('adminBtn').addEventListener('click', async()=>{ const btn=$('adminBtn'); try { if(!adminToken){ const key=prompt('Entre ta clé administrateur.'); if(!key) return; btn.disabled=true; btn.textContent='Connexion…'; const d=await apiCall('/api/admin/login',{key:key.trim()}); adminToken=d.token; sessionStorage.setItem('tondeuse-admin-session',adminToken); } $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.'; adminBox.classList.add('open'); } catch(e){ adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Clé incorrecte. Vérifie les chiffres et réessaie.':e.message); } finally{btn.disabled=false;btn.textContent='⚙ Admin';} });
 $('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));
@@ -519,7 +522,8 @@ addEventListener('wheel', e=>{ dist=Math.max(4,Math.min(14,dist+e.deltaY*0.005))
 // ---------- Boutique ----------
 function renderShop(){
   let h='';
-  for(const g of SHOP){h+=`<h3>${g.cat}</h3>`;
+  const visibleGroups=SHOP.filter(g=>shopTab==="passes"?g.cat.startsWith("Game Pass"):!g.cat.startsWith("Game Pass"));
+  for(const g of visibleGroups){h+=`<h3>${g.cat}</h3>`;
     for(const it of g.items){const l=S[it.k]||0,x=info(it,l),title=x?x.n:(it.t?it.t[l]?.n:it.n),desc=x?x.d:'Déjà obtenu / niveau maximum',icon=x?.icon||it.icon||'⭐';
       if(g.cat==='Animaux'){const owned=!!S[it.k],lv=petLevel(it.k),upgrade=owned;h+=`<div class="animalCard"><div class="animalPic">${icon}</div><div class="animalInfo"><b>${it.n}</b><div class="s">NIVEAU ${owned?lv:0} · ${owned?'Bonus amélioré à chaque niveau':'À débloquer'}</div><div class="s">${it.d(owned?lv-1:0)}</div></div><div class="animalBtns">${!owned?`<button class="buy" data-k="${it.k}" ${S.cash<it.c(0)?'disabled':''}>${fmt(it.c(0))} $</button>`:`<button class="buy petUpgrade" data-pet="${it.k}" ${S.cash<petLevelCost(it.k)?'disabled':''}>Niv. +1<br>${fmt(petLevelCost(it.k))} $</button>`}</div></div>`;continue;}
       if(g.cat.startsWith('Game Pass')){const icons={pass1:'👑',pass2:'💰',pass3:'⚡'};h+=`<div class="passCard"><div class="passIcon">${icons[it.k]}</div><div style="min-width:0"><b>${it.n}</b><div class="s">${desc}</div><div class="s">${S[it.k]?'Déjà obtenu':'Pass permanent'}</div></div>${x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">✓ ACTIF</span>'}</div>`;continue;}
@@ -538,7 +542,9 @@ $('list').addEventListener('click', e=>{
   const b=e.target.closest('.buy');if(!b)return;const it=ALL_ITEMS.find(i=>i.k===b.dataset.k);if(!it)return;const l=S[it.k]||0,x=info(it,l);if(!x||S.cash<x.cost)return;S.cash-=x.cost;S[it.k]++;
   if(it.k==='mower')applyMower();if(it.k==='outfit')applyOutfit();if(DECOR_KEYS.includes(it.k))refreshDecorations();save();renderShop();updateHUD();
 });
-$('shopBtn').addEventListener('click', ()=>{ renderShop(); $('shop').classList.add('open'); shopOpen=true; });
+$('objectsTab').addEventListener('click',()=>{shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();});
+$('passesTab').addEventListener('click',()=>{shopTab="passes";$('passesTab').classList.add("active");$('objectsTab').classList.remove("active");$('shopNote').textContent="Tes trois Game Pass sont réunis ici. Ils restent identiques.";renderShop();});
+$('shopBtn').addEventListener('click', ()=>{ shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop(); $('shop').classList.add('open'); shopOpen=true; });
 const closeShop=()=>{ $('shop').classList.remove('open'); shopOpen=false; };
 $('closeShop').addEventListener('click', closeShop);
 $('shop').addEventListener('click', e=>{ if(e.target.id==='shop') closeShop(); });

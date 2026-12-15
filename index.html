@@ -43,7 +43,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .animalCard{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border-radius:15px;background:linear-gradient(110deg,#eaf5ff,#fff);border:1px solid #d5e5f5}
 .animalPic{width:58px;height:58px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 25%,#fff,#d8eaff);box-shadow:inset 0 0 0 1px #bcd4eb}
 .animalInfo{flex:1;min-width:0}.animalInfo b{display:block;color:#193b5b}.animalInfo .s{margin-top:3px}.animalBtns{display:flex;flex-direction:column;gap:5px}.animalBtns button{font-size:11px;padding:7px 8px;white-space:nowrap}
-#shopBtn{display:none}.worldMarker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff;border-radius:14px;padding:9px 13px;color:#fff;font-weight:950;letter-spacing:.4px;box-shadow:0 5px 18px #0006;text-shadow:0 2px 3px #0007;white-space:nowrap}.worldMarker.shop{background:linear-gradient(120deg,#e58a16,#ffc84b);color:#382000}.worldMarker.base{background:linear-gradient(120deg,#287cce,#54b6ed)}#baseBox{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:18}#baseBox.open{display:flex}#basePanel{background:linear-gradient(150deg,#f5fff7,#e6f4ff);color:#1d3448;width:min(520px,94vw);max-height:88vh;overflow:auto;border-radius:22px;padding:18px;box-sizing:border-box;box-shadow:0 22px 65px #0006}#basePanel h2{margin:0;color:#17446a}.basePet{display:flex;align-items:center;gap:10px;padding:9px;margin:7px 0;background:#fff;border:1px solid #d8e6f2;border-radius:13px}.basePet .grow{flex:1;min-width:0}.basePet button{padding:8px 10px;border-radius:9px;background:#277fbd;color:white;font-weight:800}.basePet button:disabled{opacity:.5}.baseActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.baseActions button{padding:10px 12px;border-radius:10px;background:#208c65;color:white;font-weight:850}
+#shopBtn{display:none}.worldMarker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff;border-radius:14px;padding:9px 13px;color:#fff;font-weight:950;letter-spacing:.4px;box-shadow:0 5px 18px #0006;text-shadow:0 2px 3px #0007;white-space:nowrap}.worldMarker.shop{background:linear-gradient(120deg,#e58a16,#ffc84b);color:#382000}.worldMarker.base{background:linear-gradient(120deg,#287cce,#54b6ed)}.worldMarker.boost{background:linear-gradient(120deg,#18a86b,#65dc91);color:#082e1b}#baseBox{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:18}#baseBox.open{display:flex}#basePanel{background:linear-gradient(150deg,#f5fff7,#e6f4ff);color:#1d3448;width:min(520px,94vw);max-height:88vh;overflow:auto;border-radius:22px;padding:18px;box-sizing:border-box;box-shadow:0 22px 65px #0006}#basePanel h2{margin:0;color:#17446a}.basePet{display:flex;align-items:center;gap:10px;padding:9px;margin:7px 0;background:#fff;border:1px solid #d8e6f2;border-radius:13px}.basePet .grow{flex:1;min-width:0}.basePet button{padding:8px 10px;border-radius:9px;background:#277fbd;color:white;font-weight:800}.basePet button:disabled{opacity:.5}.baseActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.baseActions button{padding:10px 12px;border-radius:10px;background:#208c65;color:white;font-weight:850}
 #joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 #jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:96px;height:96px;border-radius:50%;background:rgba(255,200,40,.9);color:#333;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none}
@@ -82,6 +82,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <button id="shopBtn">🛒 Boutique</button>
   <button id="worldShopBtn" class="worldMarker shop">🛍️ SHOP</button>
   <button id="worldBaseBtn" class="worldMarker base">🏡 MA BASE</button>
+  <button id="worldSpeedBtn" class="worldMarker boost">⚡ BOOST DE VITESSE</button>
   <button id="adminBtn">🚨 ADMIN ABUSE</button>
   <div id="dailyUpdate">🔔 UPDATE<br>TOUS LES JOURS<br>À 16H30</div>
   <div id="hint">ZQSD / flèches pour marcher · Espace pour sauter · glisser pour tourner</div>
@@ -91,7 +92,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 </div>
 <div id="decorPanel"><div class="head"><h3>🌼 Décorations</h3><button id="decorClose">✕</button></div><div class="s" style="color:#d5e6f4">Décore les côtés de ton terrain !</div><div id="decorList"></div></div>
 <div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Envoyer l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal (surcheaté)</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les 8 nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
-<div id="baseBox"><div id="basePanel"><div class="head"><h2>🏡 Ma base</h2><button id="closeBase">✕</button></div><p class="s">Pose tes œufs ici, fais-les éclore et choisis les animaux qui t’accompagnent.</p><div id="baseEggInfo" class="shopNote"></div><div class="baseActions"><button id="placeBaseEgg">🥚 Poser un œuf</button><button id="hatchBaseEgg">✨ Faire éclore</button></div><div id="baseStatus" class="shopNote">Bienvenue dans ta base !</div><h3>🐾 Mes animaux</h3><div id="basePets"></div><p class="shopNote">Tu peux équiper jusqu’à 3 animaux à la fois.</p></div></div>
+<div id="baseBox"><div id="basePanel"><div class="head"><h2>🏡 Ma base</h2><button id="closeBase">✕</button></div><p class="s">Pose tes œufs ici, fais-les éclore et choisis les animaux qui t’accompagnent.</p><div id="baseEggInfo" class="shopNote"></div><div class="baseActions"><button id="placeBaseEgg">🥚 Poser un œuf</button><button id="hatchBaseEgg">✨ Faire éclore</button></div><div id="baseUpgradeInfo" class="shopNote"></div><div class="baseActions"><button id="upgradeBase">🏗️ Améliorer ma base</button></div><div id="baseStatus" class="shopNote">Bienvenue dans ta base !</div><h3>🐾 Mes animaux</h3><div id="basePets"></div><p class="shopNote">Tu peux équiper jusqu’à 3 animaux à la fois.</p></div></div>
 <div id="shop">
   <div id="panel">
     <div class="head"><h2>Boutique</h2><button id="closeShop">✕</button></div>
@@ -125,14 +126,14 @@ function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activ
 setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
 function updateDailyUpdate(){const el=$('dailyUpdate');if(!el)return;const now=new Date(),target=new Date(now);target.setHours(16,30,0,0);if(now>=target)target.setDate(target.getDate()+1);const sec=Math.max(0,Math.floor((target-now)/1000)),hh=String(Math.floor(sec/3600)).padStart(2,'0'),mm=String(Math.floor(sec%3600/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');el.innerHTML='🔔 UPDATE<br>TOUS LES JOURS À 16H30<br><small>Prochaine : '+hh+':'+mm+':'+ss+'</small>';}
 setInterval(updateDailyUpdate,1000);updateDailyUpdate();
-const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,placedEggs:0,equippedPets:[],pass1:0,pass2:0,pass3:0,petLevels:{},decorations:[],decorFlower:0,decorBench:0,decorFountain:0,decorStatue:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
+const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,placedEggs:0,baseLevel:1,equippedPets:[],pass1:0,pass2:0,pass3:0,petLevels:{},decorations:[],decorFlower:0,decorBench:0,decorFountain:0,decorStatue:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
 const commandSince = Date.now();
 async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'?since='+commandSince:'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(1e12,Number(S.cash||0)+Number(c.value||0)); else if(c.kind==='eggs') S.eggs=Math.min(1000000,Number(S.eggs||0)+Number(c.value||0)); else if(/^p([0-9]|10)$/.test(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); if(typeof updateEggUI==='function') updateEggUI(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
 setInterval(syncAdminCommands,5000); syncAdminCommands();
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e) {}
-S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0)); S.placedEggs=Math.max(0,Math.floor(Number(S.placedEggs)||0)); S.equippedPets=Array.isArray(S.equippedPets)?S.equippedPets.filter(k=>/^p([0-9]|10)$/.test(k)).slice(0,3):[]; S.petLevels=S.petLevels&&typeof S.petLevels==='object'?S.petLevels:{}; S.decorations=Array.isArray(S.decorations)?S.decorations:[];
+S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.baseLevel=Math.max(1,Math.min(3,Math.floor(Number(S.baseLevel)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0)); S.placedEggs=Math.max(0,Math.floor(Number(S.placedEggs)||0)); S.equippedPets=Array.isArray(S.equippedPets)?S.equippedPets.filter(k=>/^p([0-9]|10)$/.test(k)).slice(0,3):[]; S.petLevels=S.petLevels&&typeof S.petLevels==='object'?S.petLevels:{}; S.decorations=Array.isArray(S.decorations)?S.decorations:[];
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e) {} };
 setInterval(save, 5000);
 addEventListener('pagehide', save);
@@ -272,24 +273,53 @@ function tree(x,z){
   g.position.set(x,0,z); scene.add(g);
 }
 house(-70,-22,0xf0e0c0); house(-48,22,0xf5d6a8); house(-28,-20,0xd8f0c8); house(-6,22,0xfff0b0);
-// Grand hub en T : avenue centrale, rue horizontale et rangée de bases.
-const roadMat=new THREE.MeshStandardMaterial({color:0x626b73,roughness:.92});
-const roadLine=new THREE.MeshStandardMaterial({color:0xf7df91,roughness:.7});
-function road(w,d,x,z){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat);m.rotation.x=-Math.PI/2;m.position.set(x,.035,z);scene.add(m);return m;}
-road(12,120,0,-5);road(150,12,0,55);
-for(let z=-62;z<48;z+=12){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.22,.025,5),roadLine);stripe.position.set(0,.07,z);scene.add(stripe);}
-for(let x=-70;x<72;x+=12){const stripe=new THREE.Mesh(new THREE.BoxGeometry(5,.025,.22),roadLine);stripe.position.set(x,.07,55);scene.add(stripe);}
-const baseXs=[-60,-36,-12,12,36,60],baseColors=[0x4c91d5,0x55a86b,0xb17ad6,0xe29b45,0x4ab6b0,0xd66c78];
-baseXs.forEach((x,i)=>{const pad=new THREE.Mesh(new THREE.BoxGeometry(15,.28,12),new THREE.MeshStandardMaterial({color:0x9ca9a2,roughness:.9}));pad.position.set(x,.16,68);scene.add(pad);const border=new THREE.Mesh(new THREE.BoxGeometry(15,.35,12),new THREE.MeshStandardMaterial({color:baseColors[i]}));border.position.set(x,.08,68);scene.add(border);house(x,68,baseColors[i]);});
-const shopBuilding=new THREE.Group();
-const shopWall=new THREE.Mesh(new THREE.BoxGeometry(13,7,10),new THREE.MeshStandardMaterial({color:0xf5bd56,roughness:.8}));shopWall.position.y=3.5;shopBuilding.add(shopWall);
-const shopRoof=new THREE.Mesh(new THREE.ConeGeometry(10,4,4),new THREE.MeshStandardMaterial({color:0x9b3d2c,roughness:.8}));shopRoof.position.y=9;shopRoof.rotation.y=Math.PI/4;shopBuilding.add(shopRoof);
-const shopDoor=new THREE.Mesh(new THREE.BoxGeometry(2.2,3.8,.18),new THREE.MeshStandardMaterial({color:0x4b3324}));shopDoor.position.set(0,1.9,5.1);shopBuilding.add(shopDoor);
-const shopSign=new THREE.Mesh(new THREE.BoxGeometry(8,1.7,.3),new THREE.MeshStandardMaterial({color:0x174d75,emissive:0x0b2438}));shopSign.position.set(0,6.1,5.15);shopBuilding.add(shopSign);
-shopBuilding.position.set(0,0,38);scene.add(shopBuilding);
-// La zone de bases et les deux routes sont sans herbe à couper.
-// Petites boutiques et lampadaires pour donner de la vie au village de départ.
-for(let i=0;i<5;i++){const x=-68+i*13;const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,4.2,8),new THREE.MeshStandardMaterial({color:0x34495e}));pole.position.set(x,2.1,34);scene.add(pole);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.28,10,8),new THREE.MeshStandardMaterial({color:0xffe6a1,emissive:0x886022,emissiveIntensity:.7}));lamp.position.set(x,4.25,34);scene.add(lamp);}
+// Disposition droite : prairie d'origine, SHOP devant les bases, zone de sécurité au fond.
+const BASE_XS=[-52,-26,0,26,52];
+const BASE_COLORS=[0x4c91d5,0x55a86b,0xb17ad6,0xe29b45,0x4ab6b0];
+function signTexture(label,bg,fg){
+  const c=document.createElement('canvas');c.width=512;c.height=160;
+  const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);
+  x.fillStyle=fg||'#ffffff';x.font='900 48px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(label,256,82);
+  const t=new THREE.CanvasTexture(c);t.needsUpdate=true;return t;
+}
+function makeBasePlot(x,index){
+  const g=new THREE.Group(),color=BASE_COLORS[index];
+  const wood=new THREE.MeshStandardMaterial({color:0x80502e,roughness:.86});
+  const trim=new THREE.MeshStandardMaterial({color,roughness:.6});
+  const cream=new THREE.MeshStandardMaterial({color:0xf2e5c8,roughness:.8});
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.45,14),new THREE.MeshStandardMaterial({color:0x9b805f,roughness:.9}));floor.position.y=.12;g.add(floor);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(18,7,.55),cream);back.position.set(0,3.7,-6.8);g.add(back);
+  for(const side of [-1,1]){const wall=new THREE.Mesh(new THREE.BoxGeometry(.55,7,14),cream);wall.position.set(side*8.75,3.7,0);g.add(wall);const post=new THREE.Mesh(new THREE.BoxGeometry(.7,8,.7),wood);post.position.set(side*8.5,4,6.6);g.add(post);}
+  const beam=new THREE.Mesh(new THREE.BoxGeometry(18,.65,.7),wood);beam.position.set(0,7.65,6.6);g.add(beam);
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(19,.5,15),trim);roof.position.set(0,8.15,0);g.add(roof);
+  const rug=new THREE.Mesh(new THREE.BoxGeometry(12,.08,9),new THREE.MeshStandardMaterial({color:0x477b65,roughness:1}));rug.position.set(0,.39,-.3);g.add(rug);
+  for(const sx of [-5,0,5]){const pad=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.55,.18,20),new THREE.MeshStandardMaterial({color:0xe8d8ae,roughness:.8}));pad.position.set(sx,.52,-1.7);g.add(pad);}
+  const board=new THREE.Mesh(new THREE.PlaneGeometry(10,2.5),new THREE.MeshBasicMaterial({map:signTexture(index===0?'MA BASE':'BASE '+String(index+1).padStart(2,'0'),'#174b7b'),side:THREE.DoubleSide}));
+  board.position.set(0,5.7,7.05);g.add(board);g.position.set(x,0,-54);scene.add(g);return g;
+}
+const basePlots=BASE_XS.map((x,i)=>makeBasePlot(x,i));
+const basePlotGroup=basePlots[0];
+function makeShop(){
+  const g=new THREE.Group(),wall=new THREE.MeshStandardMaterial({color:0xf1c36a,roughness:.78}),roofMat=new THREE.MeshStandardMaterial({color:0x8c3d32,roughness:.8}),dark=new THREE.MeshStandardMaterial({color:0x4a3024}),glass=new THREE.MeshStandardMaterial({color:0x8bd8ef,metalness:.15,roughness:.2});
+  const add=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m;};
+  add(new THREE.BoxGeometry(16,8,11),wall,0,4,0);add(new THREE.BoxGeometry(17,.7,12),roofMat,0,8.25,0);
+  add(new THREE.BoxGeometry(3,4,.3),dark,0,2,5.6);for(const x of [-5,5])add(new THREE.BoxGeometry(3.2,2.7,.25),glass,x,4.2,5.58);
+  add(new THREE.BoxGeometry(13,1.8,.4),dark,0,7,5.8);
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(12,1.5),new THREE.MeshBasicMaterial({map:signTexture('SHOP','#174b7b'),side:THREE.DoubleSide}));sign.position.set(0,7,6.04);g.add(sign);
+  g.position.set(0,0,-36);scene.add(g);return g;
+}
+const shopBuilding=makeShop();
+// Zone de sécurité au fond, avec un bonus de vitesse et aucun combat réaliste.
+const safeFloor=new THREE.Mesh(new THREE.BoxGeometry(150,.35,14),new THREE.MeshStandardMaterial({color:0xc9d9c9,roughness:.95}));safeFloor.position.set(0,.02,-69);scene.add(safeFloor);
+const safeEdgeMat=new THREE.MeshStandardMaterial({color:0x2d8d69,roughness:.65});
+for(const x of [-74,74]){const p=new THREE.Mesh(new THREE.BoxGeometry(.7,3,14),safeEdgeMat);p.position.set(x,1.5,-69);scene.add(p);}
+const safeBoard=new THREE.Group();
+const boardBack=new THREE.Mesh(new THREE.BoxGeometry(26,5,.7),new THREE.MeshStandardMaterial({color:0x155c43,roughness:.6}));boardBack.position.y=8;safeBoard.add(boardBack);
+const boardFace=new THREE.Mesh(new THREE.PlaneGeometry(24,3.8),new THREE.MeshBasicMaterial({map:signTexture('ZONE DE SÉCURITÉ','#155c43'),side:THREE.DoubleSide}));boardFace.position.set(0,8,.38);safeBoard.add(boardFace);
+for(const x of [-10,10]){const post=new THREE.Mesh(new THREE.BoxGeometry(.8,8,.8),safeEdgeMat);post.position.set(x,4,0);safeBoard.add(post);}
+safeBoard.position.set(0,0,-61.3);scene.add(safeBoard);
+const speedPad=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.5,.35,32),new THREE.MeshStandardMaterial({color:0x32d17b,emissive:0x0d6737,emissiveIntensity:.7,roughness:.35}));speedPad.position.set(18,.35,-69);scene.add(speedPad);
+const speedRing=new THREE.Mesh(new THREE.TorusGeometry(2.6,.18,8,32),new THREE.MeshStandardMaterial({color:0xc8ff67,emissive:0x4b9e20,emissiveIntensity:.8}));speedRing.rotation.x=Math.PI/2;speedRing.position.set(18,.65,-69);scene.add(speedRing);
 for(let i=0;i<24;i++){ tree(-74+Math.random()*82,-32+Math.random()*64); }
 // Tokyo : bambous, lanternes et porte torii.
 function bamboo(x,z){ const g=new THREE.Group(), stem=new THREE.MeshStandardMaterial({color:0x3f8d43}), joint=new THREE.MeshStandardMaterial({color:0x244f2b}); const h=7+Math.random()*4; const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,h,8),stem); trunk.position.y=h/2; g.add(trunk); for(let y=1.2;y<h;y+=1.35){const ring=new THREE.Mesh(new THREE.TorusGeometry(0.18,0.035,5,10),joint);ring.rotation.x=Math.PI/2;ring.position.y=y;g.add(ring);} for(let i=0;i<4;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(0.18,2,5),new THREE.MeshStandardMaterial({color:0x2d7136}));leaf.position.set((Math.random()-.5)*1.5,h-0.3,(Math.random()-.5)*1.5);leaf.rotation.z=(Math.random()-.5)*1.4;leaf.rotation.x=Math.PI/2;g.add(leaf);}g.position.set(x,0,z);scene.add(g); }
@@ -315,7 +345,7 @@ const dummy = new THREE.Object3D(), col = new THREE.Color();
 const cells = [];
 for (let iz=0; iz<CELLS; iz++) for (let ix=0; ix<CELLS; ix++) {
   const c = {ix, iz, cx:(ix-CELLS/2+0.5)*CS, cz:(iz-CELLS/2+0.5)*CS, h:1, target:1, timer:0, gold:Math.random()<0.05, locked:false, drawn:-1, base:cells.length*BPC};
-  c.zone = zoneOf(c); c.locked = (Math.abs(c.cx)<6.2 && c.cz<55) || Math.abs(c.cz-55)<6.2 || c.cz>61; c.h = c.locked?0.02:1; c.target=c.h;
+  c.zone = zoneOf(c); c.locked = c.cz < -61 || (c.cz > -62 && c.cz < -47 && BASE_XS.some(x=>Math.abs(c.cx-x)<9.2)) || (c.cz > -44 && c.cz < -30 && Math.abs(c.cx)<9.5); c.h = c.locked?0.02:1; c.target=c.h;
   cells.push(c);
   const zc = new THREE.Color(ZCOL[c.zone]);
   for (let k=0;k<BPC;k++) {

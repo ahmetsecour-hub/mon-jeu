@@ -198,10 +198,16 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'GET' && url.pathname === '/api/commands') {
       const rawAfter = url.searchParams.get('after');
+      const since = url.searchParams.get('since');
       const latest = Number(db.prepare('SELECT COALESCE(MAX(id),0) AS id FROM global_commands').get().id);
-      if (rawAfter === null) return send(res, 200, { commands: [], latest });
-      const after = Math.max(0, Math.floor(Number(rawAfter) || 0));
-      const commands = db.prepare('SELECT id,kind,value FROM global_commands WHERE id>? ORDER BY id LIMIT 100').all(after);
+      let commands;
+      if (rawAfter !== null) {
+        const after = Math.max(0, Math.floor(Number(rawAfter) || 0));
+        commands = db.prepare('SELECT id,kind,value FROM global_commands WHERE id>? ORDER BY id LIMIT 100').all(after);
+      } else if (since !== null) {
+        const timestamp = Math.max(0, Math.floor(Number(since) || 0));
+        commands = db.prepare('SELECT id,kind,value FROM global_commands WHERE created_at>=? ORDER BY id LIMIT 100').all(timestamp);
+      } else return send(res, 200, { commands: [], latest });
       return send(res, 200, { commands, latest });
     }
     if (req.method === 'GET' && url.pathname === '/api/event') {

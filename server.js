@@ -75,9 +75,10 @@ function newSession(playerId) {
 }
 
 // Valeurs de sauvegarde autorisées (le reste est ignoré).
-const NUM_FIELDS = ['cash', 'cuts', 'level', 'xp', 'speed', 'gain', 'mult', 'regrow', 'mower', 'outfit', 'p0', 'p1', 'p2'];
-const LIMITS = { cash: 1e12, cuts: 1e12, level: 50, xp: 1e9, speed: 10, gain: 20, mult: 10, regrow: 6, mower: 3, outfit: 3, p0: 1, p1: 1, p2: 1 };
-function defaultSave() { return { cash: 0, cuts: 0, level: 1, xp: 0, speed: 0, gain: 0, mult: 0, regrow: 0, mower: 0, outfit: 0, p0: 0, p1: 0, p2: 0 }; }
+const PET_FIELDS = Array.from({ length: 11 }, (_, i) => 'p' + i);
+const NUM_FIELDS = ['cash', 'cuts', 'level', 'xp', 'speed', 'gain', 'mult', 'regrow', 'mower', 'outfit', 'eggs', ...PET_FIELDS];
+const LIMITS = { cash: 1e12, cuts: 1e12, level: 200, xp: 1e9, speed: 10, gain: 20, mult: 10, regrow: 6, mower: 3, outfit: 3, eggs: 1000000, ...Object.fromEntries(PET_FIELDS.map(k => [k, 1])) };
+function defaultSave() { return { cash: 0, cuts: 0, level: 1, xp: 0, speed: 0, gain: 0, mult: 0, regrow: 0, mower: 0, outfit: 0, eggs: 0, ...Object.fromEntries(PET_FIELDS.map(k => [k, 0])) }; }
 function sanitizeSave(input) {
   const out = defaultSave();
   for (const k of NUM_FIELDS) {
@@ -153,7 +154,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, affected: players.length, message: amount + ' $ ajoutés aux sauvegardes et envoyés aux joueurs.' });
       }
       if (body.action === 'give_pet') {
-        const field = ({ poulet: 'p0', mouton: 'p1', chevre: 'p2' })[body.pet];
+        const field = ({ poulet: 'p0', mouton: 'p1', chevre: 'p2', tortue: 'p3', lion: 'p4', crabe: 'p5', crocodile_royal: 'p6', panda: 'p7', renard: 'p8', requin: 'p9', dragon: 'p10' })[body.pet];
         if (!field) return send(res, 400, { error: 'animal_invalide' });
         const players = db.prepare('SELECT id, save FROM players').all();
         const update = db.prepare('UPDATE players SET save = ? WHERE id = ?');
@@ -162,14 +163,35 @@ const server = http.createServer(async (req, res) => {
         db.prepare('INSERT INTO global_commands (kind,value,created_at) VALUES (?,?,?)').run(field, 1, Date.now());
         return send(res, 200, { ok: true, affected: players.length, message: 'Animal offert aux sauvegardes et envoyé aux joueurs.' });
       }
+      if (body.action === 'give_eggs') {
+        const amount = Math.floor(Number(body.amount));
+        if (!Number.isSafeInteger(amount) || amount < 1 || amount > 10000) return send(res, 400, { error: 'nombre_oeufs_invalide' });
+        const players = db.prepare('SELECT id, save FROM players').all();
+        const update = db.prepare('UPDATE players SET save = ? WHERE id = ?');
+        const apply = db.transaction(() => { for (const p of players) { const save = sanitizeSave(JSON.parse(p.save)); save.eggs = Math.min(LIMITS.eggs, save.eggs + amount); update.run(JSON.stringify(save), p.id); } });
+        apply();
+        db.prepare('INSERT INTO global_commands (kind,value,created_at) VALUES (?,?,?)').run('eggs', amount, Date.now());
+        return send(res, 200, { ok: true, affected: players.length, message: amount + ' œuf(s) ajouté(s) aux joueurs.' });
+      }
+      if (body.action === 'give_all_new_pets') {
+        const players = db.prepare('SELECT id, save FROM players').all();
+        const fields = ['p3','p4','p5','p6','p7','p8','p9','p10'];
+        const update = db.prepare('UPDATE players SET save = ? WHERE id = ?');
+        const apply = db.transaction(() => { for (const p of players) { const save = sanitizeSave(JSON.parse(p.save)); for (const field of fields) save[field] = 1; update.run(JSON.stringify(save), p.id); } });
+        apply();
+        const add = db.prepare('INSERT INTO global_commands (kind,value,created_at) VALUES (?,?,?)');
+        for (const field of fields) add.run(field, 1, Date.now());
+        return send(res, 200, { ok: true, affected: players.length, message: 'Les 8 nouveaux animaux ont été offerts !' });
+      }
       if (body.action === 'event') {
-        const events = { pluie: ['Pluie d’argent', 2], doree: ['Herbe dorée', 3], fete: ['Fête du serveur', 2] };
+        const events = { pluie: ['Pluie d’argent', 2], doree: ['Herbe dorée', 3], fete: ['Fête du serveur', 2], chance: ['Chance du serveur', 4], herbe: ['Herbe ultra-rapide', 3] };
         const event = events[body.kind];
         if (!event) return send(res, 400, { error: 'evenement_invalide' });
         const minutes = Math.max(1, Math.min(60, Math.floor(Number(body.minutes) || 5)));
         db.prepare('INSERT INTO global_events (id,kind,message,multiplier,expires_at) VALUES (1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind,message=excluded.message,multiplier=excluded.multiplier,expires_at=excluded.expires_at')
           .run(body.kind, event[0], event[1], Date.now() + minutes * 60000);
-        return send(res, 200, { ok: true, message: event[0] + ' lancé pendant ' + minutes + ' minute(s).' });
+        const suffix = body.kind === 'chance' ? ' · œufs plus chanceux' : body.kind === 'herbe' ? ' · repousse accélérée' : ' · gains multipliés';
+        return send(res, 200, { ok: true, message: event[0] + ' x' + event[1] + ' lancé pendant ' + minutes + ' minute(s)' + suffix + '.' });
       }
       if (body.action === 'stop_event') { db.prepare('DELETE FROM global_events WHERE id=1').run(); return send(res, 200, { ok: true, message: 'Événement arrêté.' }); }
       return send(res, 400, { error: 'action_inconnue' });

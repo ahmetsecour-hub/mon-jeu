@@ -27,7 +27,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 #adminPanel button,#adminPanel select,#adminPanel input{font:inherit;padding:10px;border-radius:9px;border:1px solid #ddd;margin:4px 0}
 .adminAction{display:block;width:100%;background:#2463a6;color:white;font-weight:700;border:0!important}
 #adminStatus{font-size:13px;color:#245b2b;min-height:20px;margin-top:8px}
-#eventBanner{position:fixed;top:calc(env(safe-area-inset-top,0px) + 105px);left:50%;transform:translateX(-50%);background:#6d3fc0;color:#fff;padding:7px 12px;border-radius:12px;font-weight:800;display:none;z-index:5;pointer-events:none;white-space:nowrap}
+#eventBanner{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:50%;transform:translateX(-50%);background:#6d3fc0;color:#fff;padding:8px 13px;border-radius:12px;font-weight:800;display:none;z-index:5;pointer-events:none;white-space:nowrap;max-width:92vw;font-size:13px;text-align:center}
 #shopBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;background:#f39c12;color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 #joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
@@ -63,11 +63,12 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <button id="jump">SAUTER</button>
   <div id="eventBanner"></div>
 </div>
-<div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Donner l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option></select><button class="adminAction" id="givePet">🐾 Offrir l’animal à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
+<div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Envoyer l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal (surcheaté)</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les 8 nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
 <div id="shop">
   <div id="panel">
     <div class="head"><h2>Boutique</h2><button id="closeShop">✕</button></div>
     <div id="list"></div>
+    <div id="eggBox" style="margin-top:16px;padding:12px;background:#fff8df;border-radius:12px"><h3 style="margin-top:0">🥚 Œufs mystères</h3><div id="eggCount" class="s">Œufs : 0</div><button class="buy" id="buyEgg">Acheter un œuf · 2 500 $</button> <button class="buy" id="openEgg">Ouvrir un œuf</button><div id="eggResult" class="s" style="margin-top:8px"></div></div>
     <button id="reset">Réinitialiser la sauvegarde</button>
   </div>
 </div>
@@ -78,22 +79,26 @@ const $ = id => document.getElementById(id);
 const adminBox=$('adminBox');
 $('adminBtn').addEventListener('click', async()=>{ try { if(!adminToken){ const key=prompt('Entre ta clé administrateur (configurée dans Render).'); if(!key) return; const d=await apiCall('/api/admin/login',{key}); adminToken=d.token; } $('adminStatus').textContent='Connecté en administrateur.'; adminBox.classList.add('open'); } catch(e){ alert(e.message==='admin_non_configure'?'La clé ADMIN_KEY doit d’abord être configurée dans Render.':e.message); } });
 $('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));
-async function adminAction(body){ try{ const d=await apiCall('/api/admin/action',body,adminToken); $('adminStatus').textContent=d.message; refreshGlobalEvent(); }catch(e){ $('adminStatus').textContent='Erreur : '+e.message; if(e.message==='admin_non_connecte') adminToken=null; } }
+async function adminAction(body){ try{ const d=await apiCall('/api/admin/action',body,adminToken); $('adminStatus').textContent=d.message; await syncAdminCommands(); refreshGlobalEvent(); }catch(e){ $('adminStatus').textContent='Erreur : '+e.message; if(e.message==='admin_non_connecte') adminToken=null; } }
 $('giveCash').addEventListener('click',()=>adminAction({action:'give_cash',amount:$('adminAmount').value}));
 $('givePet').addEventListener('click',()=>adminAction({action:'give_pet',pet:$('adminPet').value}));
+$('giveAllPets').addEventListener('click',()=>adminAction({action:'give_all_new_pets'}));
+$('giveEggs').addEventListener('click',()=>adminAction({action:'give_eggs',amount:$('adminEggAmount').value}));
 $('startEvent').addEventListener('click',()=>adminAction({action:'event',kind:$('adminEvent').value,minutes:$('adminMinutes').value}));
 $('stopEvent').addEventListener('click',()=>adminAction({action:'stop_event'}));
 const SAVE_KEY = 'tondeuse3d-v1';
 let adminToken = null, activeGlobalEvent = null;
 const apiCall = async (url, body, token) => { const r = await fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}); const d=await r.json(); if(!r.ok) throw new Error(d.error||'Erreur serveur'); return d; };
-async function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; const b=document.getElementById('eventBanner'); if(b){ b.style.display=activeGlobalEvent?'block':'none'; b.textContent=activeGlobalEvent?('🎉 '+activeGlobalEvent.message+' · x'+activeGlobalEvent.multiplier):''; } }catch(e){} }
-setInterval(refreshGlobalEvent,4000); refreshGlobalEvent();
-const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,p0:0,p1:0,p2:0};
+async function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; updateEventBanner(); }catch(e){} }
+function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activeGlobalEvent){b.style.display='none';return;} const ms=Math.max(0,activeGlobalEvent.expires_at-Date.now()); const total=Math.ceil(ms/1000); const mm=String(Math.floor(total/60)).padStart(2,'0'), ss=String(total%60).padStart(2,'0'); const label=activeGlobalEvent.kind==='chance'?'🍀 Chance du serveur':activeGlobalEvent.kind==='herbe'?'🌱 Herbe rapide':'🎉 '+activeGlobalEvent.message; b.style.display=ms>0?'block':'none'; b.textContent=label+' x'+activeGlobalEvent.multiplier+' · '+mm+':'+ss; if(ms<=0) activeGlobalEvent=null; }
+setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
+const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
-async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'':'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(1e12,Number(S.cash||0)+Number(c.value||0)); else if(['p0','p1','p2'].includes(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
+async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'':'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(1e12,Number(S.cash||0)+Number(c.value||0)); else if(c.kind==='eggs') S.eggs=Math.min(1000000,Number(S.eggs||0)+Number(c.value||0)); else if(/^p([0-9]|10)$/.test(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); if(typeof updateEggUI==='function') updateEggUI(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
 setInterval(syncAdminCommands,5000); syncAdminCommands();
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e) {}
+S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0));
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e) {} };
 setInterval(save, 5000);
 addEventListener('pagehide', save);
@@ -134,18 +139,31 @@ const SHOP = [
   ]},
   {cat:'Visuel', items:[{k:'outfit', t:OUTFITS, label:'Tenue'}]}
 ];
+const PET_DEFS = [
+  {k:'p0',name:'Poulet',color:0xf5d36a,bonus:'+15 % de Cash'},
+  {k:'p1',name:'Mouton',color:0xf2f2e8,bonus:'Repousse 20 % plus vite'},
+  {k:'p2',name:'Chèvre',color:0x9b8064,bonus:'+50 % d’expérience'},
+  {k:'p3',name:'Tortue',color:0x39a85b,bonus:'+25 % de Cash'},
+  {k:'p4',name:'Lion',color:0xe9a52d,bonus:'+50 % de Cash'},
+  {k:'p5',name:'Crabe',color:0xe34c3c,bonus:'+25 % de chance aux œufs'},
+  {k:'p6',name:'Crocodile royal',color:0x287a45,bonus:'Animal SURCHEATÉ : x5 Cash et x3 XP'},
+  {k:'p7',name:'Panda',color:0xf2f2f2,bonus:'+25 % d’expérience'},
+  {k:'p8',name:'Renard',color:0xe87528,bonus:'+50 % de chance aux œufs'},
+  {k:'p9',name:'Requin',color:0x7893a8,bonus:'x2 Cash'},
+  {k:'p10',name:'Dragon',color:0x8c4ac4,bonus:'x3 Cash'}
+];
 const ALL_ITEMS = SHOP.flatMap(g => g.items);
 function info(it, l) {
   if (it.t) { const x = it.t[l+1]; return x ? {n:x.n, d:x.d||'', cost:x.cost} : null; }
   return l >= it.max ? null : {n:it.n, d:it.d(l), cost:it.c(l)};
 }
-const ZREQ=[1,5,10,20], ZNAME=['Prairie','Forêt dorée','Forêt enchantée','Île magique'], ZCOL=[0x6fbf4a,0xd9a520,0x2f7d3a,0x34c5b0], ZMULT=[1,3,8,20];
-const zoneOf = c => Math.floor(c.ix/10);
+const ZREQ=[1,5,10,20,35,60,100], ZNAME=['Prairie','Forêt dorée','Forêt enchantée','Île magique','Tokyo','New York','France'], ZCOL=[0x6fbf4a,0xd9a520,0x2f7d3a,0x34c5b0,0x5a9e49,0x4f83b8,0x76ad55], ZMULT=[1,3,8,20,35,60,100];
+const zoneOf = c => Math.max(0,Math.min(6,Math.floor(c.ix/10)));
 const zoneOpen = z => S.level>=ZREQ[z];
-const maxX = () => { for(let b=1;b<4;b++){ if(!zoneOpen(b)) return (b*10-20)*CS-0.8; } return HW-0.6; };
+const maxX = () => { for(let b=1;b<7;b++){ if(!zoneOpen(b)) return (b*10-CELLS/2)*CS-0.8; } return HW-0.6; };
 
 // ---------- Three.js ----------
-const CELLS = 40, CS = 1.5, HW = CELLS*CS/2, BPC = 18, NB = CELLS*CELLS*BPC;
+const CELLS = 70, CS = 2.2, HW = CELLS*CS/2, BPC = 10, NB = CELLS*CELLS*BPC;
 const renderer = new THREE.WebGLRenderer({canvas:$('c'), antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();

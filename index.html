@@ -120,7 +120,7 @@ function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activ
 setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
 function updateDailyUpdate(){const el=$('dailyUpdate');if(!el)return;const now=new Date(),target=new Date(now);target.setHours(16,30,0,0);if(now>=target)target.setDate(target.getDate()+1);const sec=Math.max(0,Math.floor((target-now)/1000)),hh=String(Math.floor(sec/3600)).padStart(2,'0'),mm=String(Math.floor(sec%3600/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');el.innerHTML='🔔 UPDATE<br>TOUS LES JOURS À 16H30<br><small>Prochaine : '+hh+':'+mm+':'+ss+'</small>';}
 setInterval(updateDailyUpdate,1000);updateDailyUpdate();
-const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,petLevels:{},decorations:[],p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
+const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,petLevels:{},decorations:[],decorFlower:0,decorBench:0,decorFountain:0,decorStatue:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
 const commandSince = Date.now();

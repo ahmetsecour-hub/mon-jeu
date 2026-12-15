@@ -20,6 +20,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .lbl{position:absolute;left:0;top:0;background:#c0392b;color:#fff;font-weight:800;padding:6px 10px;border-radius:10px;white-space:nowrap;font-size:15px}
 .lbl.open{background:#27ae60}
 button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
+#adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 60px);right:14px;background:#34495e;color:#fff;font-weight:800;padding:8px 12px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#adminBox{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:20}
+#adminBox.open{display:flex}
+#adminPanel{background:#fff;color:#222;width:min(440px,94vw);max-height:88vh;overflow:auto;border-radius:18px;padding:18px;box-sizing:border-box}
+#adminPanel button,#adminPanel select,#adminPanel input{font:inherit;padding:10px;border-radius:9px;border:1px solid #ddd;margin:4px 0}
+.adminAction{display:block;width:100%;background:#2463a6;color:white;font-weight:700;border:0!important}
+#adminStatus{font-size:13px;color:#245b2b;min-height:20px;margin-top:8px}
+#eventBanner{position:fixed;top:calc(env(safe-area-inset-top,0px) + 105px);left:50%;transform:translateX(-50%);background:#6d3fc0;color:#fff;padding:7px 12px;border-radius:12px;font-weight:800;display:none;z-index:5;pointer-events:none;white-space:nowrap}
 #shopBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;background:#f39c12;color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 #joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
@@ -49,10 +57,13 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <div id="stats"></div>
   <div id="lvl"><span id="lvlTxt">Niveau 1</span><div id="xpbar"><div id="xpfill"></div></div></div>
   <button id="shopBtn">🛒 Boutique</button>
+  <button id="adminBtn">⚙ Admin</button>
   <div id="hint">ZQSD / flèches pour marcher · Espace pour sauter · glisser pour tourner</div>
   <div id="joy"><div id="knob"></div></div>
   <button id="jump">SAUTER</button>
+  <div id="eventBanner"></div>
 </div>
+<div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Donner l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option></select><button class="adminAction" id="givePet">🐾 Offrir l’animal à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
 <div id="shop">
   <div id="panel">
     <div class="head"><h2>Boutique</h2><button id="closeShop">✕</button></div>
@@ -64,9 +75,24 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 <script>
 function boot(){
 const $ = id => document.getElementById(id);
+const adminBox=$('adminBox');
+$('adminBtn').addEventListener('click', async()=>{ try { if(!adminToken){ const key=prompt('Entre ta clé administrateur (configurée dans Render).'); if(!key) return; const d=await apiCall('/api/admin/login',{key}); adminToken=d.token; } $('adminStatus').textContent='Connecté en administrateur.'; adminBox.classList.add('open'); } catch(e){ alert(e.message==='admin_non_configure'?'La clé ADMIN_KEY doit d’abord être configurée dans Render.':e.message); } });
+$('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));
+async function adminAction(body){ try{ const d=await apiCall('/api/admin/action',body,adminToken); $('adminStatus').textContent=d.message; refreshGlobalEvent(); }catch(e){ $('adminStatus').textContent='Erreur : '+e.message; if(e.message==='admin_non_connecte') adminToken=null; } }
+$('giveCash').addEventListener('click',()=>adminAction({action:'give_cash',amount:$('adminAmount').value}));
+$('givePet').addEventListener('click',()=>adminAction({action:'give_pet',pet:$('adminPet').value}));
+$('startEvent').addEventListener('click',()=>adminAction({action:'event',kind:$('adminEvent').value,minutes:$('adminMinutes').value}));
+$('stopEvent').addEventListener('click',()=>adminAction({action:'stop_event'}));
 const SAVE_KEY = 'tondeuse3d-v1';
+let adminToken = null, activeGlobalEvent = null;
+const apiCall = async (url, body, token) => { const r = await fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}); const d=await r.json(); if(!r.ok) throw new Error(d.error||'Erreur serveur'); return d; };
+async function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; const b=document.getElementById('eventBanner'); if(b){ b.style.display=activeGlobalEvent?'block':'none'; b.textContent=activeGlobalEvent?('🎉 '+activeGlobalEvent.message+' · x'+activeGlobalEvent.multiplier):''; } }catch(e){} }
+setInterval(refreshGlobalEvent,4000); refreshGlobalEvent();
 const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,p0:0,p1:0,p2:0};
 let S = {...DEF};
+let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
+async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'':'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(1e12,Number(S.cash||0)+Number(c.value||0)); else if(['p0','p1','p2'].includes(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
+setInterval(syncAdminCommands,5000); syncAdminCommands();
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e) {}
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e) {} };
 setInterval(save, 5000);
@@ -381,6 +407,7 @@ function addXP(n){ S.xp+=n; while(S.level<50 && S.xp>=xpNeed()){ S.xp-=xpNeed();
 function cut(c){
   c.h=0.12; c.target=0.12; c.timer=Math.max(2, 7-S.regrow*0.8)*(S.p1?0.8:1);
   let v=(1+S.gain)*(1+0.5*S.mult)*ZMULT[c.zone]*(S.p0?1.15:1);
+  if(activeGlobalEvent) v*=Number(activeGlobalEvent.multiplier)||1;
   if(c.gold) v*=20;
   v=Math.round(v);
   S.cash+=v; S.cuts++; addXP((c.gold?10:1)*(S.p2?1.5:1));

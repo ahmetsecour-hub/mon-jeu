@@ -533,7 +533,535 @@ function makePetModel(def){
   g.visible=!!S[def.k]&&S.equippedPets.includes(def.k);scene.add(g);return {g,x:0,z:0,k:def.k};
 }
 const pets=PET_DEFS.map(makePetModel);
-function renderBasePets(){const el=$('basePets');if(!el)return;el.innerHTML=PET_DEFS.filter(p=>S[p.k]).map(p=>{const on=S.equippedPets.includes(p.k);return `<div class="basePet"><span style="font-size:28px">${({p0:'🐔',p1:'🐑',p2:'🐐',p3:'🐢',p4:'🦁',p5:'🦀',p6:'🐊',p7:'🐼',p8:'🦊',p9:'🦈',p10:'🐉'})[p.k]}</span><div class="grow"><b>${p.name}</b><div class="s">${p.bonus}</div></div><button data-equip="${p.k}">${on?'Déséquiper':'Équiper'}</button></div>`;}).join('')||'<p class="s">Tu n’as pas encore d’animal. Achète un œuf dans le SHOP !</p>';}
+const basePets3D=PET_DEFS.map(makePetModel);
+const baseEggGroup=new THREE.Group();
+const eggShell=new THREE.Mesh(new THREE.SphereGeometry(.8,20,16),new THREE.MeshStandardMaterial({color:0xf4df9b,roughness:.55}));eggShell.scale.set(.72,1.05,.72);eggShell.position.y=.95;baseEggGroup.add(eggShell);
+const eggStripe=new THREE.Mesh(new THREE.TorusGeometry(.62,.09,8,24),new THREE.MeshStandardMaterial({color:0x6ab8e8,roughness:.4}));eggStripe.position.y=.95;eggStripe.rotation.x=Math.PI/2;baseEggGroup.add(eggStripe);
+baseEggGroup.position.set(-52,.45,-55.5);scene.add(baseEggGroup);
+function updateBaseUI(){const level=S.baseLevel||1,cost=level===1?10000:30000;if($('baseUpgradeInfo'))$('baseUpgradeInfo').textContent=level>=3?'Niveau de base maximum atteint.':'Niveau de base '+level+' · Prochaine amélioration : '+fmt(cost)+' 
+function renderBasePets(){const el=$('basePets');if(!el)return;el.innerHTML=PET_DEFS.filter(p=>S[p.k]).map(p=>{const on=S.equippedPets.includes(p.k);return `<div class="basePet"><span style="font-size:28px">${({p0:'🐔',p1:'🐑',p2:'🐐',p3:'🐢',p4:'🦁',p5:'🦀',p6:'🐊',p7:'🐼',p8:'🦊',p9:'🦈',p10:'🐉'})[p.k]}</span><div class="grow"><b>${p.name}</b><div class="s">${p.bonus}</div></div><button data-equip="${p.k}">${on?'Déséquiper':'Équiper'}</button></div>`;}).join('')||'<p class="s">Tu n’as pas encore d’animal. Achète un œuf dans le SHOP !</p>';updateBaseUI();}
+$('basePets').addEventListener('click',e=>{const b=e.target.closest('[data-equip]');if(!b)return;const k=b.dataset.equip;if(S.equippedPets.includes(k))S.equippedPets=S.equippedPets.filter(x=>x!==k);else if(S.equippedPets.length<3)S.equippedPets.push(k);else{$('baseStatus').textContent='Tu peux équiper seulement 3 animaux à la fois.';return;}save();renderBasePets();updateEggUI();});
+
+// ---------- Contrôles ----------
+const keys={};
+addEventListener('keydown', e=>{ keys[e.code]=true; if(e.code==='Space'){ e.preventDefault(); jumpBuf=0.15; } });
+addEventListener('keyup', e=>{ keys[e.code]=false; });
+addEventListener('blur', ()=>{ for(const k in keys) keys[k]=false; });
+
+const joy=$('joy'), knob=$('knob'); let joyId=null; const joyVec={x:0,y:0};
+function moveJoy(e){
+  const r=joy.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  let dx=e.clientX-cx, dy=e.clientY-cy;
+  const R=r.width/2-28, L=Math.hypot(dx,dy);
+  if(L>R){ dx*=R/L; dy*=R/L; }
+  knob.style.transform=`translate(${dx}px,${dy}px)`;
+  joyVec.x=dx/R; joyVec.y=-dy/R;
+}
+joy.addEventListener('pointerdown', e=>{ joyId=e.pointerId; joy.setPointerCapture(e.pointerId); moveJoy(e); });
+joy.addEventListener('pointermove', e=>{ if(e.pointerId===joyId) moveJoy(e); });
+const endJoy = e=>{ if(e.pointerId!==joyId) return; joyId=null; joyVec.x=joyVec.y=0; knob.style.transform=''; };
+joy.addEventListener('pointerup', endJoy); joy.addEventListener('pointercancel', endJoy);
+$('jump').addEventListener('pointerdown', e=>{ e.preventDefault(); jumpBuf=0.15; });
+
+let yaw=0, pitch=0.45, dist=7, dragId=null, lx=0, ly=0;
+renderer.domElement.addEventListener('pointerdown', e=>{ dragId=e.pointerId; lx=e.clientX; ly=e.clientY; });
+addEventListener('pointermove', e=>{
+  if(e.pointerId!==dragId) return;
+  yaw -= (e.clientX-lx)*0.008;
+  pitch = Math.max(0.12, Math.min(1.2, pitch - (e.clientY-ly)*0.004));
+  lx=e.clientX; ly=e.clientY;
+});
+addEventListener('pointerup', ()=>{ dragId=null; });
+addEventListener('pointercancel', ()=>{ dragId=null; });
+addEventListener('wheel', e=>{ dist=Math.max(4,Math.min(14,dist+e.deltaY*0.005)); }, {passive:true});
+
+// ---------- Boutique ----------
+function renderShop(){
+  let h='';
+  const visibleGroups=SHOP.filter(g=>shopTab==="passes"?g.cat.startsWith("Game Pass"):!g.cat.startsWith("Game Pass"));
+  for(const g of visibleGroups){h+=`<h3>${g.cat}</h3>`;
+    for(const it of g.items){const l=S[it.k]||0,x=info(it,l),title=x?x.n:(it.t?it.t[l]?.n:it.n),desc=x?x.d:'Déjà obtenu / niveau maximum',icon=x?.icon||it.icon||'⭐';
+      if(g.cat==='Animaux'){const owned=!!S[it.k],lv=petLevel(it.k),upgrade=owned;h+=`<div class="animalCard"><div class="animalPic">${icon}</div><div class="animalInfo"><b>${it.n}</b><div class="s">NIVEAU ${owned?lv:0} · ${owned?'Bonus amélioré à chaque niveau':'À débloquer'}</div><div class="s">${it.d(owned?lv-1:0)}</div></div><div class="animalBtns">${!owned?`<button class="buy" data-k="${it.k}" ${S.cash<it.c(0)?'disabled':''}>${fmt(it.c(0))} $</button>`:`<button class="buy petUpgrade" data-pet="${it.k}" ${S.cash<petLevelCost(it.k)?'disabled':''}>Niv. +1<br>${fmt(petLevelCost(it.k))} $</button>`}</div></div>`;continue;}
+      if(g.cat.startsWith('Game Pass')){const icons={pass1:'👑',pass2:'💰',pass3:'⚡'};h+=`<div class="passCard"><div class="passIcon">${icons[it.k]}</div><div style="min-width:0"><b>${it.n}</b><div class="s">${desc}</div><div class="s">${S[it.k]?'Déjà obtenu':'Pass permanent'}</div></div>${x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">✓ ACTIF</span>'}</div>`;continue;}
+      if(g.cat==='Décorations'){h+=`<div class="row"><div><b>${icon} ${it.n}</b><div class="s">${it.d(0)}</div></div>${S[it.k]?'<span class="s">Installé ✓</span>':`<button class="buy" data-k="${it.k}" ${S.cash<it.c(0)?'disabled':''}>${fmt(it.c(0))} $</button>`}</div>`;continue;}
+      const sub=it.t?`Actuel : ${it.t[l].n}`:`Niveau ${l} / ${it.max}`;h+=`<div class="row"><div><b>${icon} ${it.t?it.label+' · ':''}${title}</b><div class="s">${desc}</div><div class="s">${sub}</div></div>${x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">MAX</span>'}</div>`;
+    }
+  }
+  $('list').innerHTML=h;updateEggUI();
+}
+function updateEggUI(){if($('eggCount'))$('eggCount').textContent='Œufs disponibles : '+S.eggs;if($('buyEgg'))$('buyEgg').disabled=S.cash<2500;if($('baseEggInfo'))$('baseEggInfo').textContent='Œufs dans le sac : '+S.eggs+' · Œufs posés dans la base : '+S.placedEggs;if($('placeBaseEgg'))$('placeBaseEgg').disabled=S.eggs<1;if($('hatchBaseEgg'))$('hatchBaseEgg').disabled=S.placedEggs<1;}
+function hatchEgg(fromPlaced=false){if(!fromPlaced&&S.eggs<1){$('eggResult').textContent='Aucun œuf disponible à faire éclore.';return;}if(!fromPlaced)S.eggs--;const weights=[69,25,5,1,0.5,0.3,0.15,0.05];if(activeGlobalEvent&&activeGlobalEvent.kind==='chance'){const luck=Number(activeGlobalEvent.multiplier)||4;for(let i=3;i<weights.length;i++)weights[i]*=luck;}if(S.p5)for(let i=3;i<weights.length;i++)weights[i]*=1.25;if(S.p8)for(let i=3;i<weights.length;i++)weights[i]*=1.5;const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,index=0;for(;index<weights.length-1;index++){roll-=weights[index];if(roll<=0)break;}const def=PET_DEFS[index+3];if(S[def.k]){S.cash+=5000;$('eggResult').textContent='Doublon : '+def.name+' · 5 000 $ reçus !';}else{S[def.k]=1;$('eggResult').textContent='🎉 Incroyable ! Tu as obtenu : '+def.name+' !';}save();updateHUD();updateEggUI();renderBasePets();}
+$('buyEgg').addEventListener('click',()=>{if(S.cash<2500)return;S.cash-=2500;S.eggs++;save();updateHUD();updateEggUI();$('eggResult').textContent='Un œuf a été ajouté à ton inventaire.';});
+$('placeBaseEgg').addEventListener('click',()=>{if(S.eggs<1)return;S.eggs--;S.placedEggs++;save();updateEggUI();$('baseStatus').textContent='🥚 Ton œuf est posé dans la base. Tu peux maintenant le faire éclore !';});
+$('hatchBaseEgg').addEventListener('click',()=>{if(S.placedEggs<1)return;S.placedEggs--;hatchEgg(true);$('baseStatus').textContent=$('eggResult').textContent;save();updateEggUI();});
+$('closeBase').addEventListener('click',()=>{$('baseBox').classList.remove('open');shopOpen=false;});
+$('baseBox').addEventListener('click',e=>{if(e.target.id==='baseBox'){$('baseBox').classList.remove('open');shopOpen=false;}});
+$('list').addEventListener('click', e=>{
+  const up=e.target.closest('.petUpgrade');if(up){const k=up.dataset.pet,cost=petLevelCost(k);if(!S[k]||S.cash<cost)return;S.cash-=cost;S.petLevels[k]=petLevel(k)+1;save();renderShop();updateHUD();return;}
+  const b=e.target.closest('.buy');if(!b)return;const it=ALL_ITEMS.find(i=>i.k===b.dataset.k);if(!it)return;const l=S[it.k]||0,x=info(it,l);if(!x||S.cash<x.cost)return;S.cash-=x.cost;S[it.k]++;
+  if(it.k==='mower')applyMower();if(it.k==='outfit')applyOutfit();if(DECOR_KEYS.includes(it.k))refreshDecorations();save();renderShop();updateHUD();
+});
+$('objectsTab').addEventListener('click',()=>{shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();});
+$('passesTab').addEventListener('click',()=>{shopTab="passes";$('passesTab').classList.add("active");$('objectsTab').classList.remove("active");$('shopNote').textContent="Tes trois Game Pass sont réunis ici. Ils restent identiques.";renderShop();});
+function openShop(){shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();$('shop').classList.add('open');shopOpen=true;}
+$('shopBtn').addEventListener('click',openShop);
+$('worldShopBtn').addEventListener('click',openShop);
+$('worldBaseBtn').addEventListener('click',()=>{$('baseBox').classList.add('open');shopOpen=true;renderBasePets();updateEggUI();});
+const closeShop=()=>{ $('shop').classList.remove('open'); shopOpen=false; };
+$('closeShop').addEventListener('click', closeShop);
+$('shop').addEventListener('click', e=>{ if(e.target.id==='shop') closeShop(); });
+let armed=false;
+$('reset').addEventListener('click', ()=>{
+  if(!armed){ armed=true; $('reset').textContent='Cliquer encore pour CONFIRMER'; setTimeout(()=>{armed=false;$('reset').textContent='Réinitialiser la sauvegarde';},3000); return; }
+  S={...DEF}; localStorage.removeItem(SAVE_KEY); applyAll(); renderShop(); renderBasePets(); updateHUD(); armed=false; $('reset').textContent='Réinitialiser la sauvegarde';
+});
+
+// ---------- Jeu ----------
+let T=0, px=-66, py=0, pz=0, vy=0, grounded=true, jumpBuf=0, facing=0, phase=0;
+let shopOpen=false, dirty=false, hudT=0, popT=0, flashing=false, hintT=10;
+const camDes=new THREE.Vector3(), tgtV=new THREE.Vector3();
+
+function updateHUD(){
+  $('cash').textContent = fmt(S.cash)+' $';
+  $('lvlTxt').textContent = 'Niveau '+S.level; $('xpfill').style.width = (100*S.xp/xpNeed()).toFixed(1)+'%';
+  $('stats').textContent = `Coupes : ${fmt(S.cuts)} · ${MOWERS[S.mower].n} · Zone : ${ZNAME[zoneOf({ix:Math.floor((px+HW)/CS)})]} · Œufs : ${S.eggs}`; if(typeof updateEggUI==='function')updateEggUI();
+}
+function flash(){
+  if(flashing) return;
+  flashing=true;
+  const el=$('cash'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  setTimeout(()=>{ flashing=false; }, 250);
+}
+function xpNeed(){ return Math.round(40+25*Math.pow(S.level,1.3)); }
+function addXP(n){ if(S.level>=200){S.xp=0;return;} S.xp+=n; while(S.level<200 && S.xp>=xpNeed()){ S.xp-=xpNeed(); S.level++; popup(px,2.6,pz,'⭐ Niveau '+S.level+' !',true); flash(); } if(S.level>=200)S.xp=0; }
+function cut(c){
+  c.h=0.12; c.target=0.12; c.timer=Math.max(2,7-S.regrow*0.8)*(S.p1?0.8:1)*(S.p3?0.75:1); if(activeGlobalEvent&&activeGlobalEvent.kind==='herbe')c.timer/=Number(activeGlobalEvent.multiplier)||3;
+  let petCash=1;if(S.pass1)petCash*=1.25;if(S.pass2)petCash*=2;if(S.p0)petCash*=1.15;if(S.p3)petCash*=1.25;if(S.p4)petCash*=1.5;if(S.p6)petCash*=5;if(S.p9)petCash*=2;if(S.p10)petCash*=3;let petLevelBonus=0;for(const def of PET_DEFS){if(S[def.k])petLevelBonus+=Math.max(0,petLevel(def.k)-1)*0.05;}petCash*=1+petLevelBonus;
+  let v=(1+S.gain)*(1+0.5*S.mult)*ZMULT[c.zone]*petCash;
+  if(activeGlobalEvent&&['pluie','doree','fete'].includes(activeGlobalEvent.kind))v*=Number(activeGlobalEvent.multiplier)||1;
+  if(c.gold)v*=20;
+  v=Math.round(v);
+  let xpMult=1;if(S.p2)xpMult*=1.5;if(S.p6)xpMult*=3;if(S.p7)xpMult*=1.25;xpMult*=1+petLevelBonus*.25;S.cash+=v;S.cuts++;addXP((c.gold?10:1)*xpMult);
+  flash();
+  emit(c.cx,0.4,c.cz, c.gold?0xffd54a:0x7bd84b, c.gold?30:10);
+  if(c.gold){ popup(c.cx,1.4,c.cz,`✨ +${v} $`,true); }
+  else if(popT<=0){ popup(c.cx,1.2,c.cz,`+${v} $`,false); popT=0.18; }
+}
+function tryCut(){
+  const r=MOWERS[S.mower].r, rr=r*r;
+  const i0=Math.max(0,Math.floor((px+HW-r)/CS)), i1=Math.min(CELLS-1,Math.floor((px+HW+r)/CS));
+  const j0=Math.max(0,Math.floor((pz+HW-r)/CS)), j1=Math.min(CELLS-1,Math.floor((pz+HW+r)/CS));
+  for(let iz=j0;iz<=j1;iz++) for(let ix=i0;ix<=i1;ix++){
+    const c=cells[iz*CELLS+ix];
+    if(c.locked||c.h<0.5||!zoneOpen(c.zone)) continue;
+    const ex=c.cx-px, ez=c.cz-pz;
+    if(ex*ex+ez*ez>rr) continue;
+    cut(c);
+  }
+}
+
+function update(dt){
+  T+=dt;
+  let len=0, moving=false;
+  if(!shopOpen){
+    const f=keys.KeyW||keys.KeyZ||keys.ArrowUp, b=keys.KeyS||keys.ArrowDown;
+    const l=keys.KeyA||keys.KeyQ||keys.ArrowLeft, r=keys.KeyD||keys.ArrowRight;
+    let mx=joyVec.x+(r?1:0)-(l?1:0), my=joyVec.y+(f?1:0)-(b?1:0);
+    len=Math.min(1,Math.hypot(mx,my));
+    const m=Math.hypot(mx,my)||1; mx/=m; my/=m;
+    if(len>0.05){
+      moving=true;
+      const sp=(6+0.8*S.speed)*(S.pass3?1.35:1)*len;
+      const fx=-Math.sin(yaw), fz=-Math.cos(yaw), rx=Math.cos(yaw), rz=-Math.sin(yaw);
+      const dx=rx*mx+fx*my, dz=rz*mx+fz*my;
+      px+=dx*sp*dt; pz+=dz*sp*dt;
+      const ang=Math.atan2(dx,dz);
+      const d=((ang-facing)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
+      facing+=d*Math.min(1,dt*10);
+    }
+    px=Math.max(-HW+0.6,Math.min(maxX(),px));
+    pz=Math.max(-HW+0.6,Math.min(HW-0.6,pz));
+    tryCut();
+  }
+  // Saut et gravité
+  jumpBuf=Math.max(0,jumpBuf-dt);
+  if(jumpBuf>0 && grounded){ vy=9.5; grounded=false; jumpBuf=0; }
+  vy-=28*dt; py+=vy*dt;
+  if(py<=0){ py=0; vy=0; grounded=true; }
+  char.position.set(px,py,pz);
+  char.rotation.y=facing;
+
+  pets.forEach((p,i)=>{
+    p.g.visible=!!S[p.k]&&S.equippedPets.includes(p.k); if(!p.g.visible) return;
+    const tx2=px-Math.sin(facing)*(1.6+i*0.8), tz2=pz-Math.cos(facing)*(1.6+i*0.8);
+    p.x+=(tx2-p.x)*Math.min(1,dt*3); p.z+=(tz2-p.z)*Math.min(1,dt*3);
+    p.g.position.set(p.x,Math.abs(Math.sin(T*8+i))*0.1,p.z); p.g.rotation.y=facing;
+  });
+  // Animation
+  const k=Math.min(1,dt*12);
+  let tL,tR,aL,aR;
+  if(!grounded){ tL=tR=-0.6; aL=aR=-2.3; }
+  else if(moving){
+    phase+=dt*(9+S.speed*0.4);
+    const s=Math.sin(phase);
+    tL=s*0.8; tR=-s*0.8; aL=-0.9-s*0.4; aR=-0.9+s*0.4;
+  } else { tL=tR=0; aL=aR=-0.9+Math.sin(T*2)*0.03; }
+  legL.rotation.x+=(tL-legL.rotation.x)*k; legR.rotation.x+=(tR-legR.rotation.x)*k;
+  armL.rotation.x+=(aL-armL.rotation.x)*k; armR.rotation.x+=(aR-armR.rotation.x)*k;
+
+  ring.position.set(px,0.04,pz); ring.scale.setScalar(MOWERS[S.mower].r);
+  blob.position.set(px,0.03,pz); blob.material.opacity=grounded?0.3:0.12;
+
+  // Herbe : repousse et redessin
+  for(const c of cells){
+    if(!c.locked && c.timer>0){ c.timer-=dt; if(c.timer<=0) c.target=1; }
+    const goal=c.locked?0:c.target;const growSpeed=activeGlobalEvent&&activeGlobalEvent.kind==='herbe'?4*(Number(activeGlobalEvent.multiplier)||3):4;
+    c.h+=(goal-c.h)*Math.min(1,dt*growSpeed);
+    if(Math.abs(c.h-c.drawn)>0.002){ drawCell(c); dirty=true; }
+  }
+  if(dirty){ grass.instanceMatrix.needsUpdate=true; dirty=false; }
+
+  // Particules
+  for(let i=0;i<PMAX;i++){
+    if(pLife[i]<=0) continue;
+    pLife[i]-=dt;
+    pVel[i*3+1]-=12*dt;
+    pPos[i*3]+=pVel[i*3]*dt; pPos[i*3+1]+=pVel[i*3+1]*dt; pPos[i*3+2]+=pVel[i*3+2]*dt;
+    if(pLife[i]<=0 || pPos[i*3+1]<0){ pLife[i]=0; pPos[i*3+1]=-100; }
+  }
+  pGeo.attributes.position.needsUpdate=true;
+
+  // Popups
+  for(let i=pops.length-1;i>=0;i--){
+    const o=pops[i]; o.t+=dt;
+    if(o.t>0.9){ o.el.remove(); pops.splice(i,1); continue; }
+    const v=o.p.clone().project(camera);
+    if(v.z>1){ o.el.style.display='none'; continue; }
+    o.el.style.display='';
+    o.el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;
+  }
+  popT=Math.max(0,popT-dt);
+
+  // Caméra à la troisième personne
+  const tx=px, ty=py+1.3, tz=pz, cp=Math.cos(pitch), sp2=Math.sin(pitch);
+  tgtV.set(tx,ty,tz);
+  camDes.set(tx+Math.sin(yaw)*cp*dist, ty+sp2*dist, tz+Math.cos(yaw)*cp*dist);
+  camera.position.lerp(camDes, 1-Math.exp(-dt*9));
+  camera.lookAt(tgtV);
+  const placeMarker=(id,x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);const el=$(id);if(!el)return;const visible=v.z<1&&v.z>-1&&v.x>-1.2&&v.x<1.2&&v.y>-1.2&&v.y<1.2;el.style.display=visible?'block':'none';if(visible)el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;};
+  placeMarker('worldShopBtn',0,8,39);placeMarker('worldBaseBtn',-60,5,66);
+
+  barriers.forEach(br=>{
+    const open=zoneOpen(br.b); br.wall.visible=!open;
+    br.el.textContent = open ? '✔ Passage ouvert' : '🔒 Niveau '+ZREQ[br.b]+' requis';
+    br.el.classList.toggle('open',open);
+    const v=new THREE.Vector3(br.x,4.4,0).project(camera);
+    br.el.style.display = v.z>1 ? 'none' : '';
+    br.el.style.transform = `translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;
+  });
+  // HUD
+  hudT-=dt;
+  if(hudT<=0){ hudT=0.15; updateHUD(); }
+  if(hintT>0){ hintT-=dt; if(hintT<=0) $('hint').style.opacity=0; }
+}
+
+let last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  update(dt);
+  renderer.render(scene,camera);
+}
+camera.position.set(px,5,pz+8); camera.lookAt(px,1,pz);
+updateHUD();refreshDecorations();renderDecorPanel();renderBasePets();updateEggUI();
+requestAnimationFrame(frame);
+}
+</script>
+<script>
+function showErr(m){ const d=document.createElement('div'); d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#b00;padding:20px;font:16px sans-serif;text-align:center;z-index:99'; d.textContent=m; document.body.appendChild(d); }
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+function withTimeout(p, ms){ return Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), ms))]); }
+const st=document.createElement('div');
+st.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.6);color:#fff;padding:10px 16px;border-radius:10px;font:15px sans-serif;z-index:50';
+st.textContent='Chargement du jeu 3D…';
+document.body.appendChild(st);
+(async()=>{
+  const sources=['https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js'];
+  let ok=false;
+  for(const src of sources){
+    try{ await withTimeout(loadScript(src), 8000); if(window.THREE){ ok=true; break; } }
+    catch(e){}
+  }
+  if(!ok){ st.remove(); showErr('La 3D ne peut pas se charger (connexion bloquée ou trop lente). Vérifie ton internet puis recharge la page.'); return; }
+  try{ st.textContent='Démarrage…'; boot(); st.remove(); }
+  catch(e){ st.remove(); showErr('Erreur au démarrage : '+e.message); }
+})();
+</script>
+</body>
+</html>
+;if($('upgradeBase')){$('upgradeBase').disabled=level>=3||S.cash<cost;$('upgradeBase').textContent=level>=3?'⭐ Base au maximum':'🏗️ Agrandir · '+fmt(cost)+' 
+function renderBasePets(){const el=$('basePets');if(!el)return;el.innerHTML=PET_DEFS.filter(p=>S[p.k]).map(p=>{const on=S.equippedPets.includes(p.k);return `<div class="basePet"><span style="font-size:28px">${({p0:'🐔',p1:'🐑',p2:'🐐',p3:'🐢',p4:'🦁',p5:'🦀',p6:'🐊',p7:'🐼',p8:'🦊',p9:'🦈',p10:'🐉'})[p.k]}</span><div class="grow"><b>${p.name}</b><div class="s">${p.bonus}</div></div><button data-equip="${p.k}">${on?'Déséquiper':'Équiper'}</button></div>`;}).join('')||'<p class="s">Tu n’as pas encore d’animal. Achète un œuf dans le SHOP !</p>';updateBaseUI();}
+$('basePets').addEventListener('click',e=>{const b=e.target.closest('[data-equip]');if(!b)return;const k=b.dataset.equip;if(S.equippedPets.includes(k))S.equippedPets=S.equippedPets.filter(x=>x!==k);else if(S.equippedPets.length<3)S.equippedPets.push(k);else{$('baseStatus').textContent='Tu peux équiper seulement 3 animaux à la fois.';return;}save();renderBasePets();updateEggUI();});
+
+// ---------- Contrôles ----------
+const keys={};
+addEventListener('keydown', e=>{ keys[e.code]=true; if(e.code==='Space'){ e.preventDefault(); jumpBuf=0.15; } });
+addEventListener('keyup', e=>{ keys[e.code]=false; });
+addEventListener('blur', ()=>{ for(const k in keys) keys[k]=false; });
+
+const joy=$('joy'), knob=$('knob'); let joyId=null; const joyVec={x:0,y:0};
+function moveJoy(e){
+  const r=joy.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  let dx=e.clientX-cx, dy=e.clientY-cy;
+  const R=r.width/2-28, L=Math.hypot(dx,dy);
+  if(L>R){ dx*=R/L; dy*=R/L; }
+  knob.style.transform=`translate(${dx}px,${dy}px)`;
+  joyVec.x=dx/R; joyVec.y=-dy/R;
+}
+joy.addEventListener('pointerdown', e=>{ joyId=e.pointerId; joy.setPointerCapture(e.pointerId); moveJoy(e); });
+joy.addEventListener('pointermove', e=>{ if(e.pointerId===joyId) moveJoy(e); });
+const endJoy = e=>{ if(e.pointerId!==joyId) return; joyId=null; joyVec.x=joyVec.y=0; knob.style.transform=''; };
+joy.addEventListener('pointerup', endJoy); joy.addEventListener('pointercancel', endJoy);
+$('jump').addEventListener('pointerdown', e=>{ e.preventDefault(); jumpBuf=0.15; });
+
+let yaw=0, pitch=0.45, dist=7, dragId=null, lx=0, ly=0;
+renderer.domElement.addEventListener('pointerdown', e=>{ dragId=e.pointerId; lx=e.clientX; ly=e.clientY; });
+addEventListener('pointermove', e=>{
+  if(e.pointerId!==dragId) return;
+  yaw -= (e.clientX-lx)*0.008;
+  pitch = Math.max(0.12, Math.min(1.2, pitch - (e.clientY-ly)*0.004));
+  lx=e.clientX; ly=e.clientY;
+});
+addEventListener('pointerup', ()=>{ dragId=null; });
+addEventListener('pointercancel', ()=>{ dragId=null; });
+addEventListener('wheel', e=>{ dist=Math.max(4,Math.min(14,dist+e.deltaY*0.005)); }, {passive:true});
+
+// ---------- Boutique ----------
+function renderShop(){
+  let h='';
+  const visibleGroups=SHOP.filter(g=>shopTab==="passes"?g.cat.startsWith("Game Pass"):!g.cat.startsWith("Game Pass"));
+  for(const g of visibleGroups){h+=`<h3>${g.cat}</h3>`;
+    for(const it of g.items){const l=S[it.k]||0,x=info(it,l),title=x?x.n:(it.t?it.t[l]?.n:it.n),desc=x?x.d:'Déjà obtenu / niveau maximum',icon=x?.icon||it.icon||'⭐';
+      if(g.cat==='Animaux'){const owned=!!S[it.k],lv=petLevel(it.k),upgrade=owned;h+=`<div class="animalCard"><div class="animalPic">${icon}</div><div class="animalInfo"><b>${it.n}</b><div class="s">NIVEAU ${owned?lv:0} · ${owned?'Bonus amélioré à chaque niveau':'À débloquer'}</div><div class="s">${it.d(owned?lv-1:0)}</div></div><div class="animalBtns">${!owned?`<button class="buy" data-k="${it.k}" ${S.cash<it.c(0)?'disabled':''}>${fmt(it.c(0))} $</button>`:`<button class="buy petUpgrade" data-pet="${it.k}" ${S.cash<petLevelCost(it.k)?'disabled':''}>Niv. +1<br>${fmt(petLevelCost(it.k))} $</button>`}</div></div>`;continue;}
+      if(g.cat.startsWith('Game Pass')){const icons={pass1:'👑',pass2:'💰',pass3:'⚡'};h+=`<div class="passCard"><div class="passIcon">${icons[it.k]}</div><div style="min-width:0"><b>${it.n}</b><div class="s">${desc}</div><div class="s">${S[it.k]?'Déjà obtenu':'Pass permanent'}</div></div>${x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">✓ ACTIF</span>'}</div>`;continue;}
+      if(g.cat==='Décorations'){h+=`<div class="row"><div><b>${icon} ${it.n}</b><div class="s">${it.d(0)}</div></div>${S[it.k]?'<span class="s">Installé ✓</span>':`<button class="buy" data-k="${it.k}" ${S.cash<it.c(0)?'disabled':''}>${fmt(it.c(0))} $</button>`}</div>`;continue;}
+      const sub=it.t?`Actuel : ${it.t[l].n}`:`Niveau ${l} / ${it.max}`;h+=`<div class="row"><div><b>${icon} ${it.t?it.label+' · ':''}${title}</b><div class="s">${desc}</div><div class="s">${sub}</div></div>${x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">MAX</span>'}</div>`;
+    }
+  }
+  $('list').innerHTML=h;updateEggUI();
+}
+function updateEggUI(){if($('eggCount'))$('eggCount').textContent='Œufs disponibles : '+S.eggs;if($('buyEgg'))$('buyEgg').disabled=S.cash<2500;if($('baseEggInfo'))$('baseEggInfo').textContent='Œufs dans le sac : '+S.eggs+' · Œufs posés dans la base : '+S.placedEggs;if($('placeBaseEgg'))$('placeBaseEgg').disabled=S.eggs<1;if($('hatchBaseEgg'))$('hatchBaseEgg').disabled=S.placedEggs<1;}
+function hatchEgg(fromPlaced=false){if(!fromPlaced&&S.eggs<1){$('eggResult').textContent='Aucun œuf disponible à faire éclore.';return;}if(!fromPlaced)S.eggs--;const weights=[69,25,5,1,0.5,0.3,0.15,0.05];if(activeGlobalEvent&&activeGlobalEvent.kind==='chance'){const luck=Number(activeGlobalEvent.multiplier)||4;for(let i=3;i<weights.length;i++)weights[i]*=luck;}if(S.p5)for(let i=3;i<weights.length;i++)weights[i]*=1.25;if(S.p8)for(let i=3;i<weights.length;i++)weights[i]*=1.5;const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,index=0;for(;index<weights.length-1;index++){roll-=weights[index];if(roll<=0)break;}const def=PET_DEFS[index+3];if(S[def.k]){S.cash+=5000;$('eggResult').textContent='Doublon : '+def.name+' · 5 000 $ reçus !';}else{S[def.k]=1;$('eggResult').textContent='🎉 Incroyable ! Tu as obtenu : '+def.name+' !';}save();updateHUD();updateEggUI();renderBasePets();}
+$('buyEgg').addEventListener('click',()=>{if(S.cash<2500)return;S.cash-=2500;S.eggs++;save();updateHUD();updateEggUI();$('eggResult').textContent='Un œuf a été ajouté à ton inventaire.';});
+$('placeBaseEgg').addEventListener('click',()=>{if(S.eggs<1)return;S.eggs--;S.placedEggs++;save();updateEggUI();$('baseStatus').textContent='🥚 Ton œuf est posé dans la base. Tu peux maintenant le faire éclore !';});
+$('hatchBaseEgg').addEventListener('click',()=>{if(S.placedEggs<1)return;S.placedEggs--;hatchEgg(true);$('baseStatus').textContent=$('eggResult').textContent;save();updateEggUI();});
+$('closeBase').addEventListener('click',()=>{$('baseBox').classList.remove('open');shopOpen=false;});
+$('baseBox').addEventListener('click',e=>{if(e.target.id==='baseBox'){$('baseBox').classList.remove('open');shopOpen=false;}});
+$('list').addEventListener('click', e=>{
+  const up=e.target.closest('.petUpgrade');if(up){const k=up.dataset.pet,cost=petLevelCost(k);if(!S[k]||S.cash<cost)return;S.cash-=cost;S.petLevels[k]=petLevel(k)+1;save();renderShop();updateHUD();return;}
+  const b=e.target.closest('.buy');if(!b)return;const it=ALL_ITEMS.find(i=>i.k===b.dataset.k);if(!it)return;const l=S[it.k]||0,x=info(it,l);if(!x||S.cash<x.cost)return;S.cash-=x.cost;S[it.k]++;
+  if(it.k==='mower')applyMower();if(it.k==='outfit')applyOutfit();if(DECOR_KEYS.includes(it.k))refreshDecorations();save();renderShop();updateHUD();
+});
+$('objectsTab').addEventListener('click',()=>{shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();});
+$('passesTab').addEventListener('click',()=>{shopTab="passes";$('passesTab').classList.add("active");$('objectsTab').classList.remove("active");$('shopNote').textContent="Tes trois Game Pass sont réunis ici. Ils restent identiques.";renderShop();});
+function openShop(){shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();$('shop').classList.add('open');shopOpen=true;}
+$('shopBtn').addEventListener('click',openShop);
+$('worldShopBtn').addEventListener('click',openShop);
+$('worldBaseBtn').addEventListener('click',()=>{$('baseBox').classList.add('open');shopOpen=true;renderBasePets();updateEggUI();});
+const closeShop=()=>{ $('shop').classList.remove('open'); shopOpen=false; };
+$('closeShop').addEventListener('click', closeShop);
+$('shop').addEventListener('click', e=>{ if(e.target.id==='shop') closeShop(); });
+let armed=false;
+$('reset').addEventListener('click', ()=>{
+  if(!armed){ armed=true; $('reset').textContent='Cliquer encore pour CONFIRMER'; setTimeout(()=>{armed=false;$('reset').textContent='Réinitialiser la sauvegarde';},3000); return; }
+  S={...DEF}; localStorage.removeItem(SAVE_KEY); applyAll(); renderShop(); renderBasePets(); updateHUD(); armed=false; $('reset').textContent='Réinitialiser la sauvegarde';
+});
+
+// ---------- Jeu ----------
+let T=0, px=-66, py=0, pz=0, vy=0, grounded=true, jumpBuf=0, facing=0, phase=0;
+let shopOpen=false, dirty=false, hudT=0, popT=0, flashing=false, hintT=10;
+const camDes=new THREE.Vector3(), tgtV=new THREE.Vector3();
+
+function updateHUD(){
+  $('cash').textContent = fmt(S.cash)+' $';
+  $('lvlTxt').textContent = 'Niveau '+S.level; $('xpfill').style.width = (100*S.xp/xpNeed()).toFixed(1)+'%';
+  $('stats').textContent = `Coupes : ${fmt(S.cuts)} · ${MOWERS[S.mower].n} · Zone : ${ZNAME[zoneOf({ix:Math.floor((px+HW)/CS)})]} · Œufs : ${S.eggs}`; if(typeof updateEggUI==='function')updateEggUI();
+}
+function flash(){
+  if(flashing) return;
+  flashing=true;
+  const el=$('cash'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  setTimeout(()=>{ flashing=false; }, 250);
+}
+function xpNeed(){ return Math.round(40+25*Math.pow(S.level,1.3)); }
+function addXP(n){ if(S.level>=200){S.xp=0;return;} S.xp+=n; while(S.level<200 && S.xp>=xpNeed()){ S.xp-=xpNeed(); S.level++; popup(px,2.6,pz,'⭐ Niveau '+S.level+' !',true); flash(); } if(S.level>=200)S.xp=0; }
+function cut(c){
+  c.h=0.12; c.target=0.12; c.timer=Math.max(2,7-S.regrow*0.8)*(S.p1?0.8:1)*(S.p3?0.75:1); if(activeGlobalEvent&&activeGlobalEvent.kind==='herbe')c.timer/=Number(activeGlobalEvent.multiplier)||3;
+  let petCash=1;if(S.pass1)petCash*=1.25;if(S.pass2)petCash*=2;if(S.p0)petCash*=1.15;if(S.p3)petCash*=1.25;if(S.p4)petCash*=1.5;if(S.p6)petCash*=5;if(S.p9)petCash*=2;if(S.p10)petCash*=3;let petLevelBonus=0;for(const def of PET_DEFS){if(S[def.k])petLevelBonus+=Math.max(0,petLevel(def.k)-1)*0.05;}petCash*=1+petLevelBonus;
+  let v=(1+S.gain)*(1+0.5*S.mult)*ZMULT[c.zone]*petCash;
+  if(activeGlobalEvent&&['pluie','doree','fete'].includes(activeGlobalEvent.kind))v*=Number(activeGlobalEvent.multiplier)||1;
+  if(c.gold)v*=20;
+  v=Math.round(v);
+  let xpMult=1;if(S.p2)xpMult*=1.5;if(S.p6)xpMult*=3;if(S.p7)xpMult*=1.25;xpMult*=1+petLevelBonus*.25;S.cash+=v;S.cuts++;addXP((c.gold?10:1)*xpMult);
+  flash();
+  emit(c.cx,0.4,c.cz, c.gold?0xffd54a:0x7bd84b, c.gold?30:10);
+  if(c.gold){ popup(c.cx,1.4,c.cz,`✨ +${v} $`,true); }
+  else if(popT<=0){ popup(c.cx,1.2,c.cz,`+${v} $`,false); popT=0.18; }
+}
+function tryCut(){
+  const r=MOWERS[S.mower].r, rr=r*r;
+  const i0=Math.max(0,Math.floor((px+HW-r)/CS)), i1=Math.min(CELLS-1,Math.floor((px+HW+r)/CS));
+  const j0=Math.max(0,Math.floor((pz+HW-r)/CS)), j1=Math.min(CELLS-1,Math.floor((pz+HW+r)/CS));
+  for(let iz=j0;iz<=j1;iz++) for(let ix=i0;ix<=i1;ix++){
+    const c=cells[iz*CELLS+ix];
+    if(c.locked||c.h<0.5||!zoneOpen(c.zone)) continue;
+    const ex=c.cx-px, ez=c.cz-pz;
+    if(ex*ex+ez*ez>rr) continue;
+    cut(c);
+  }
+}
+
+function update(dt){
+  T+=dt;
+  let len=0, moving=false;
+  if(!shopOpen){
+    const f=keys.KeyW||keys.KeyZ||keys.ArrowUp, b=keys.KeyS||keys.ArrowDown;
+    const l=keys.KeyA||keys.KeyQ||keys.ArrowLeft, r=keys.KeyD||keys.ArrowRight;
+    let mx=joyVec.x+(r?1:0)-(l?1:0), my=joyVec.y+(f?1:0)-(b?1:0);
+    len=Math.min(1,Math.hypot(mx,my));
+    const m=Math.hypot(mx,my)||1; mx/=m; my/=m;
+    if(len>0.05){
+      moving=true;
+      const sp=(6+0.8*S.speed)*(S.pass3?1.35:1)*len;
+      const fx=-Math.sin(yaw), fz=-Math.cos(yaw), rx=Math.cos(yaw), rz=-Math.sin(yaw);
+      const dx=rx*mx+fx*my, dz=rz*mx+fz*my;
+      px+=dx*sp*dt; pz+=dz*sp*dt;
+      const ang=Math.atan2(dx,dz);
+      const d=((ang-facing)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
+      facing+=d*Math.min(1,dt*10);
+    }
+    px=Math.max(-HW+0.6,Math.min(maxX(),px));
+    pz=Math.max(-HW+0.6,Math.min(HW-0.6,pz));
+    tryCut();
+  }
+  // Saut et gravité
+  jumpBuf=Math.max(0,jumpBuf-dt);
+  if(jumpBuf>0 && grounded){ vy=9.5; grounded=false; jumpBuf=0; }
+  vy-=28*dt; py+=vy*dt;
+  if(py<=0){ py=0; vy=0; grounded=true; }
+  char.position.set(px,py,pz);
+  char.rotation.y=facing;
+
+  pets.forEach((p,i)=>{
+    p.g.visible=!!S[p.k]&&S.equippedPets.includes(p.k); if(!p.g.visible) return;
+    const tx2=px-Math.sin(facing)*(1.6+i*0.8), tz2=pz-Math.cos(facing)*(1.6+i*0.8);
+    p.x+=(tx2-p.x)*Math.min(1,dt*3); p.z+=(tz2-p.z)*Math.min(1,dt*3);
+    p.g.position.set(p.x,Math.abs(Math.sin(T*8+i))*0.1,p.z); p.g.rotation.y=facing;
+  });
+  // Animation
+  const k=Math.min(1,dt*12);
+  let tL,tR,aL,aR;
+  if(!grounded){ tL=tR=-0.6; aL=aR=-2.3; }
+  else if(moving){
+    phase+=dt*(9+S.speed*0.4);
+    const s=Math.sin(phase);
+    tL=s*0.8; tR=-s*0.8; aL=-0.9-s*0.4; aR=-0.9+s*0.4;
+  } else { tL=tR=0; aL=aR=-0.9+Math.sin(T*2)*0.03; }
+  legL.rotation.x+=(tL-legL.rotation.x)*k; legR.rotation.x+=(tR-legR.rotation.x)*k;
+  armL.rotation.x+=(aL-armL.rotation.x)*k; armR.rotation.x+=(aR-armR.rotation.x)*k;
+
+  ring.position.set(px,0.04,pz); ring.scale.setScalar(MOWERS[S.mower].r);
+  blob.position.set(px,0.03,pz); blob.material.opacity=grounded?0.3:0.12;
+
+  // Herbe : repousse et redessin
+  for(const c of cells){
+    if(!c.locked && c.timer>0){ c.timer-=dt; if(c.timer<=0) c.target=1; }
+    const goal=c.locked?0:c.target;const growSpeed=activeGlobalEvent&&activeGlobalEvent.kind==='herbe'?4*(Number(activeGlobalEvent.multiplier)||3):4;
+    c.h+=(goal-c.h)*Math.min(1,dt*growSpeed);
+    if(Math.abs(c.h-c.drawn)>0.002){ drawCell(c); dirty=true; }
+  }
+  if(dirty){ grass.instanceMatrix.needsUpdate=true; dirty=false; }
+
+  // Particules
+  for(let i=0;i<PMAX;i++){
+    if(pLife[i]<=0) continue;
+    pLife[i]-=dt;
+    pVel[i*3+1]-=12*dt;
+    pPos[i*3]+=pVel[i*3]*dt; pPos[i*3+1]+=pVel[i*3+1]*dt; pPos[i*3+2]+=pVel[i*3+2]*dt;
+    if(pLife[i]<=0 || pPos[i*3+1]<0){ pLife[i]=0; pPos[i*3+1]=-100; }
+  }
+  pGeo.attributes.position.needsUpdate=true;
+
+  // Popups
+  for(let i=pops.length-1;i>=0;i--){
+    const o=pops[i]; o.t+=dt;
+    if(o.t>0.9){ o.el.remove(); pops.splice(i,1); continue; }
+    const v=o.p.clone().project(camera);
+    if(v.z>1){ o.el.style.display='none'; continue; }
+    o.el.style.display='';
+    o.el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;
+  }
+  popT=Math.max(0,popT-dt);
+
+  // Caméra à la troisième personne
+  const tx=px, ty=py+1.3, tz=pz, cp=Math.cos(pitch), sp2=Math.sin(pitch);
+  tgtV.set(tx,ty,tz);
+  camDes.set(tx+Math.sin(yaw)*cp*dist, ty+sp2*dist, tz+Math.cos(yaw)*cp*dist);
+  camera.position.lerp(camDes, 1-Math.exp(-dt*9));
+  camera.lookAt(tgtV);
+  const placeMarker=(id,x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);const el=$(id);if(!el)return;const visible=v.z<1&&v.z>-1&&v.x>-1.2&&v.x<1.2&&v.y>-1.2&&v.y<1.2;el.style.display=visible?'block':'none';if(visible)el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;};
+  placeMarker('worldShopBtn',0,8,39);placeMarker('worldBaseBtn',-60,5,66);
+
+  barriers.forEach(br=>{
+    const open=zoneOpen(br.b); br.wall.visible=!open;
+    br.el.textContent = open ? '✔ Passage ouvert' : '🔒 Niveau '+ZREQ[br.b]+' requis';
+    br.el.classList.toggle('open',open);
+    const v=new THREE.Vector3(br.x,4.4,0).project(camera);
+    br.el.style.display = v.z>1 ? 'none' : '';
+    br.el.style.transform = `translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;
+  });
+  // HUD
+  hudT-=dt;
+  if(hudT<=0){ hudT=0.15; updateHUD(); }
+  if(hintT>0){ hintT-=dt; if(hintT<=0) $('hint').style.opacity=0; }
+}
+
+let last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  update(dt);
+  renderer.render(scene,camera);
+}
+camera.position.set(px,5,pz+8); camera.lookAt(px,1,pz);
+updateHUD();refreshDecorations();renderDecorPanel();renderBasePets();updateEggUI();
+requestAnimationFrame(frame);
+}
+</script>
+<script>
+function showErr(m){ const d=document.createElement('div'); d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#b00;padding:20px;font:16px sans-serif;text-align:center;z-index:99'; d.textContent=m; document.body.appendChild(d); }
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+function withTimeout(p, ms){ return Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), ms))]); }
+const st=document.createElement('div');
+st.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.6);color:#fff;padding:10px 16px;border-radius:10px;font:15px sans-serif;z-index:50';
+st.textContent='Chargement du jeu 3D…';
+document.body.appendChild(st);
+(async()=>{
+  const sources=['https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js'];
+  let ok=false;
+  for(const src of sources){
+    try{ await withTimeout(loadScript(src), 8000); if(window.THREE){ ok=true; break; } }
+    catch(e){}
+  }
+  if(!ok){ st.remove(); showErr('La 3D ne peut pas se charger (connexion bloquée ou trop lente). Vérifie ton internet puis recharge la page.'); return; }
+  try{ st.textContent='Démarrage…'; boot(); st.remove(); }
+  catch(e){ st.remove(); showErr('Erreur au démarrage : '+e.message); }
+})();
+</script>
+</body>
+</html>
+;}if(basePlotGroup)basePlotGroup.scale.setScalar(1+(level-1)*.12);}
+function renderBasePets(){const el=$('basePets');if(!el)return;el.innerHTML=PET_DEFS.filter(p=>S[p.k]).map(p=>{const on=S.equippedPets.includes(p.k);return `<div class="basePet"><span style="font-size:28px">${({p0:'🐔',p1:'🐑',p2:'🐐',p3:'🐢',p4:'🦁',p5:'🦀',p6:'🐊',p7:'🐼',p8:'🦊',p9:'🦈',p10:'🐉'})[p.k]}</span><div class="grow"><b>${p.name}</b><div class="s">${p.bonus}</div></div><button data-equip="${p.k}">${on?'Déséquiper':'Équiper'}</button></div>`;}).join('')||'<p class="s">Tu n’as pas encore d’animal. Achète un œuf dans le SHOP !</p>';updateBaseUI();}
 $('basePets').addEventListener('click',e=>{const b=e.target.closest('[data-equip]');if(!b)return;const k=b.dataset.equip;if(S.equippedPets.includes(k))S.equippedPets=S.equippedPets.filter(x=>x!==k);else if(S.equippedPets.length<3)S.equippedPets.push(k);else{$('baseStatus').textContent='Tu peux équiper seulement 3 animaux à la fois.';return;}save();renderBasePets();updateEggUI();});
 
 // ---------- Contrôles ----------

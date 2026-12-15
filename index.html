@@ -558,8 +558,8 @@ function hatchEgg(fromPlaced=false){if(!fromPlaced&&S.eggs<1){$('eggResult').tex
 $('buyEgg').addEventListener('click',()=>{if(S.cash<2500)return;S.cash-=2500;S.eggs++;save();updateHUD();updateEggUI();$('eggResult').textContent='Un œuf a été ajouté à ton inventaire.';});
 $('placeBaseEgg').addEventListener('click',()=>{if(S.eggs<1)return;S.eggs--;S.placedEggs++;save();updateEggUI();$('baseStatus').textContent='🥚 Ton œuf est posé dans la base. Tu peux maintenant le faire éclore !';});
 $('hatchBaseEgg').addEventListener('click',()=>{if(S.placedEggs<1)return;S.placedEggs--;hatchEgg(true);$('baseStatus').textContent=$('eggResult').textContent;save();updateEggUI();});
-$('closeBase').addEventListener('click',()=> $('baseBox').classList.remove('open'));
-$('baseBox').addEventListener('click',e=>{if(e.target.id==='baseBox')$('baseBox').classList.remove('open');});
+$('closeBase').addEventListener('click',()=>{$('baseBox').classList.remove('open');shopOpen=false;});
+$('baseBox').addEventListener('click',e=>{if(e.target.id==='baseBox'){$('baseBox').classList.remove('open');shopOpen=false;}});
 $('list').addEventListener('click', e=>{
   const up=e.target.closest('.petUpgrade');if(up){const k=up.dataset.pet,cost=petLevelCost(k);if(!S[k]||S.cash<cost)return;S.cash-=cost;S.petLevels[k]=petLevel(k)+1;save();renderShop();updateHUD();return;}
   const b=e.target.closest('.buy');if(!b)return;const it=ALL_ITEMS.find(i=>i.k===b.dataset.k);if(!it)return;const l=S[it.k]||0,x=info(it,l);if(!x||S.cash<x.cost)return;S.cash-=x.cost;S[it.k]++;
@@ -570,7 +570,7 @@ $('passesTab').addEventListener('click',()=>{shopTab="passes";$('passesTab').cla
 function openShop(){shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();$('shop').classList.add('open');shopOpen=true;}
 $('shopBtn').addEventListener('click',openShop);
 $('worldShopBtn').addEventListener('click',openShop);
-$('worldBaseBtn').addEventListener('click',()=>{$('baseBox').classList.add('open');renderBasePets();updateEggUI();});
+$('worldBaseBtn').addEventListener('click',()=>{$('baseBox').classList.add('open');shopOpen=true;renderBasePets();updateEggUI();});
 const closeShop=()=>{ $('shop').classList.remove('open'); shopOpen=false; };
 $('closeShop').addEventListener('click', closeShop);
 $('shop').addEventListener('click', e=>{ if(e.target.id==='shop') closeShop(); });

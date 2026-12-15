@@ -36,7 +36,16 @@ const q = {
 };
 
 const sha256 = s => crypto.createHash('sha256').update(s).digest('hex');
-const PSEUDO_RE = /^[A-Za-z0-9_]{3,16}$/;\nconst adminSessions = new Map();\nconst ADMIN_KEY = process.env.ADMIN_KEY || '';\nfunction authAdmin(req) {\n  const m = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization || '');\n  if (!m) return false;\n  const expiry = adminSessions.get(sha256(m[1]));\n  if (!expiry || expiry < Date.now()) { adminSessions.delete(sha256(m[1])); return false; }\n  return true;\n}
+const PSEUDO_RE = /^[A-Za-z0-9_]{3,16}$/;
+const adminSessions = new Map();
+const ADMIN_KEY = process.env.ADMIN_KEY || '';
+function authAdmin(req) {
+  const m = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization || '');
+  if (!m) return false;
+  const expiry = adminSessions.get(sha256(m[1]));
+  if (!expiry || expiry < Date.now()) { adminSessions.delete(sha256(m[1])); return false; }
+  return true;
+}
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
   return { salt, hash: crypto.scryptSync(password, salt, 64).toString('hex') };
@@ -108,7 +117,61 @@ const server = http.createServer(async (req, res) => {
         return send(res, 401, { error: 'identifiants_incorrects' });
       return send(res, 200, { token: newSession(p.id), pseudo: p.pseudo });
     }
-    if (req.method === 'POST' && url.pathname === '/api/admin/login') {\n      const { key } = await readBody(req);\n      if (!ADMIN_KEY || typeof key !== 'string' || key.length > 200) return send(res, 503, { error: 'admin_non_configure' });\n      const a = Buffer.from(key); const b = Buffer.from(ADMIN_KEY);\n      if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return send(res, 401, { error: 'cle_incorrecte' });\n      const token = crypto.randomBytes(32).toString('hex');\n      adminSessions.set(sha256(token), Date.now() + 8 * 60 * 60 * 1000);\n      return send(res, 200, { token, expiresIn: 28800 });\n    }\n    if (req.method === 'POST' && url.pathname === '/api/admin/action') {\n      if (!authAdmin(req)) return send(res, 401, { error: 'admin_non_connecte' });\n      const body = await readBody(req);\n      if (body.action === 'give_cash') {\n        const amount = Math.floor(Number(body.amount));\n        if (!Number.isSafeInteger(amount) || amount < 1 || amount > 1000000000) return send(res, 400, { error: 'montant_invalide' });\n        const players = db.prepare('SELECT id, save FROM players').all();\n        const update = db.prepare('UPDATE players SET save = ? WHERE id = ?');\n        const apply = db.transaction(() => { for (const p of players) { const save = sanitizeSave(JSON.parse(p.save)); save.cash = Math.min(LIMITS.cash, save.cash + amount); update.run(JSON.stringify(save), p.id); } });\n        apply();\n        db.prepare('INSERT INTO global_commands (kind,value,created_at) VALUES (?,?,?)').run('cash', amount, Date.now());\n        return send(res, 200, { ok: true, affected: players.length, message: amount + ' $ ajoutés aux sauvegardes et envoyés aux joueurs.' });\n      }\n      if (body.action === 'give_pet') {\n        const field = ({ poulet: 'p0', mouton: 'p1', chevre: 'p2' })[body.pet];\n        if (!field) return send(res, 400, { error: 'animal_invalide' });\n        const players = db.prepare('SELECT id, save FROM players').all();\n        const update = db.prepare('UPDATE players SET save = ? WHERE id = ?');\n        const apply = db.transaction(() => { for (const p of players) { const save = sanitizeSave(JSON.parse(p.save)); save[field] = 1; update.run(JSON.stringify(save), p.id); } });\n        apply();\n        db.prepare('INSERT INTO global_commands (kind,value,created_at) VALUES (?,?,?)').run(field, 1, Date.now());\n        return send(res, 200, { ok: true, affected: players.length, message: 'Animal offert aux sauvegardes et envoyé aux joueurs.' });\n      }\n      if (body.action === 'event') {\n        const events = { pluie: ['Pluie d’argent', 2], doree: ['Herbe dorée', 3], fete: ['Fête du serveur', 2] };\n        const event = events[body.kind];\n        if (!event) return send(res, 400, { error: 'evenement_invalide' });\n        const minutes = Math.max(1, Math.min(60, Math.floor(Number(body.minutes) || 5)));\n        db.prepare('INSERT INTO global_events (id,kind,message,multiplier,expires_at) VALUES (1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind,message=excluded.message,multiplier=excluded.multiplier,expires_at=excluded.expires_at')\n          .run(body.kind, event[0], event[1], Date.now() + minutes * 60000);\n        return send(res, 200, { ok: true, message: event[0] + ' lancé pendant ' + minutes + ' minute(s).' });\n      }\n      if (body.action === 'stop_event') { db.prepare('DELETE FROM global_events WHERE id=1').run(); return send(res, 200, { ok: true, message: 'Événement arrêté.' }); }\n      return send(res, 400, { error: 'action_inconnue' });\n    }\n    if (req.method === 'GET' && url.pathname === '/api/commands') {\n      const after = Math.max(0, Math.floor(Number(url.searchParams.get('after')) || 0));\n      const commands = db.prepare('SELECT id,kind,value FROM global_commands WHERE id>? ORDER BY id LIMIT 100').all(after);\n      return send(res, 200, { commands });\n    }\n    if (req.method === 'GET' && url.pathname === '/api/event') {\n      let event = db.prepare('SELECT kind,message,multiplier,expires_at FROM global_events WHERE id=1').get();\n      if (event && event.expires_at <= Date.now()) { db.prepare('DELETE FROM global_events WHERE id=1').run(); event = null; }\n      return send(res, 200, { event: event || null });\n    }\n    if (req.method === 'GET' && url.pathname === '/api/save') {
+    if (req.method === 'POST' && url.pathname === '/api/admin/login') {
+      const { key } = await readBody(req);
+      if (!ADMIN_KEY || typeof key !== 'string' || key.length > 200) return send(res, 503, { error: 'admin_non_configure' });
+      const a = Buffer.from(key); const b = Buffer.from(ADMIN_KEY);
+      if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return send(res, 401, { error: 'cle_incorrecte' });
+      const token = crypto.randomBytes(32).toString('hex');
+      adminSessions.set(sha256(token), Date.now() + 8 * 60 * 60 * 1000);
+      return send(res, 200, { token, expiresIn: 28800 });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/admin/action') {
+      if (!authAdmin(req)) return send(res, 401, { error: 'admin_non_connecte' });
+      const body = await readBody(req);
+      if (body.action === 'give_cash') {
+        const amount = Math.floor(Number(body.amount));
+        if (!Number.isSafeInteger(amount) || amount < 1 || amount > 1000000000) return send(res, 400, { error: 'montant_invalide' });
+        const players = db.prepare('SELECT id, save FROM players').all();
+        const update = db.prepare('UPDATE players SET save = ? WHERE id = ?');
+        const apply = db.transaction(() => { for (const p of players) { const save = sanitizeSave(JSON.parse(p.save)); save.cash = Math.min(LIMITS.cash, save.cash + amount); update.run(JSON.stringify(save), p.id); } });
+        apply();
+        db.prepare('INSERT INTO global_commands (kind,value,created_at) VALUES (?,?,?)').run('cash', amount, Date.now());
+        return send(res, 200, { ok: true, affected: players.length, message: amount + ' $ ajoutés aux sauvegardes et envoyés aux joueurs.' });
+      }
+      if (body.action === 'give_pet') {
+        const field = ({ poulet: 'p0', mouton: 'p1', chevre: 'p2' })[body.pet];
+        if (!field) return send(res, 400, { error: 'animal_invalide' });
+        const players = db.prepare('SELECT id, save FROM players').all();
+        const update = db.prepare('UPDATE players SET save = ? WHERE id = ?');
+        const apply = db.transaction(() => { for (const p of players) { const save = sanitizeSave(JSON.parse(p.save)); save[field] = 1; update.run(JSON.stringify(save), p.id); } });
+        apply();
+        db.prepare('INSERT INTO global_commands (kind,value,created_at) VALUES (?,?,?)').run(field, 1, Date.now());
+        return send(res, 200, { ok: true, affected: players.length, message: 'Animal offert aux sauvegardes et envoyé aux joueurs.' });
+      }
+      if (body.action === 'event') {
+        const events = { pluie: ['Pluie d’argent', 2], doree: ['Herbe dorée', 3], fete: ['Fête du serveur', 2] };
+        const event = events[body.kind];
+        if (!event) return send(res, 400, { error: 'evenement_invalide' });
+        const minutes = Math.max(1, Math.min(60, Math.floor(Number(body.minutes) || 5)));
+        db.prepare('INSERT INTO global_events (id,kind,message,multiplier,expires_at) VALUES (1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind,message=excluded.message,multiplier=excluded.multiplier,expires_at=excluded.expires_at')
+          .run(body.kind, event[0], event[1], Date.now() + minutes * 60000);
+        return send(res, 200, { ok: true, message: event[0] + ' lancé pendant ' + minutes + ' minute(s).' });
+      }
+      if (body.action === 'stop_event') { db.prepare('DELETE FROM global_events WHERE id=1').run(); return send(res, 200, { ok: true, message: 'Événement arrêté.' }); }
+      return send(res, 400, { error: 'action_inconnue' });
+    }
+    if (req.method === 'GET' && url.pathname === '/api/commands') {
+      const after = Math.max(0, Math.floor(Number(url.searchParams.get('after')) || 0));
+      const commands = db.prepare('SELECT id,kind,value FROM global_commands WHERE id>? ORDER BY id LIMIT 100').all(after);
+      return send(res, 200, { commands });
+    }
+    if (req.method === 'GET' && url.pathname === '/api/event') {
+      let event = db.prepare('SELECT kind,message,multiplier,expires_at FROM global_events WHERE id=1').get();
+      if (event && event.expires_at <= Date.now()) { db.prepare('DELETE FROM global_events WHERE id=1').run(); event = null; }
+      return send(res, 200, { event: event || null });
+    }
+    if (req.method === 'GET' && url.pathname === '/api/save') {
       const p = authPlayer(req);
       if (!p) return send(res, 401, { error: 'non_connecte' });
       return send(res, 200, { pseudo: p.pseudo, save: sanitizeSave(JSON.parse(p.save)) });

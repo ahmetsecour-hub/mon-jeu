@@ -1,0 +1,8 @@
+{
+  "name": "tondeuse-serveur",
+  "version": "0.1.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node --no-warnings server.js" },
+  "engines": { "node": ">=22.13" }
+}

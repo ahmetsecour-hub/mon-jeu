@@ -20,7 +20,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .lbl{position:absolute;left:0;top:0;background:#c0392b;color:#fff;font-weight:800;padding:6px 10px;border-radius:10px;white-space:nowrap;font-size:15px}
 .lbl.open{background:#27ae60}
 button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
-#shopBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;background:#f39c12;color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 60px);right:14px;background:#34495e;color:#fff;font-weight:800;padding:8px 12px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}\n#adminBox{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:20}\n#adminBox.open{display:flex}\n#adminPanel{background:#fff;color:#222;width:min(440px,94vw);max-height:88vh;overflow:auto;border-radius:18px;padding:18px;box-sizing:border-box}\n#adminPanel button,#adminPanel select,#adminPanel input{font:inherit;padding:10px;border-radius:9px;border:1px solid #ddd;margin:4px 0}\n.adminAction{display:block;width:100%;background:#2463a6;color:white;font-weight:700;border:0!important}\n#adminStatus{font-size:13px;color:#245b2b;min-height:20px;margin-top:8px}\n#eventBanner{position:fixed;top:calc(env(safe-area-inset-top,0px) + 105px);left:50%;transform:translateX(-50%);background:#6d3fc0;color:#fff;padding:7px 12px;border-radius:12px;font-weight:800;display:none;z-index:5;pointer-events:none;white-space:nowrap}\n#shopBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;background:#f39c12;color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 #joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 #jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:96px;height:96px;border-radius:50%;background:rgba(255,200,40,.9);color:#333;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none}
@@ -48,7 +48,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <div id="cash">0 $</div>
   <div id="stats"></div>
   <div id="lvl"><span id="lvlTxt">Niveau 1</span><div id="xpbar"><div id="xpfill"></div></div></div>
-  <button id="shopBtn">🛒 Boutique</button>
+  <button id="shopBtn">🛒 Boutique</button>\n  <button id="adminBtn">⚙ Admin</button>
   <div id="hint">ZQSD / flèches pour marcher · Espace pour sauter · glisser pour tourner</div>
   <div id="joy"><div id="knob"></div></div>
   <button id="jump">SAUTER</button>
@@ -63,8 +63,8 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 
 <script>
 function boot(){
-const $ = id => document.getElementById(id);
-const SAVE_KEY = 'tondeuse3d-v1';
+const $ = id => document.getElementById(id);\nconst adminBox=$('adminBox');\n$('adminBtn').addEventListener('click', async()=>{ try { if(!adminToken){ const key=prompt('Entre ta clé administrateur (configurée dans Render).'); if(!key) return; const d=await apiCall('/api/admin/login',{key}); adminToken=d.token; } $('adminStatus').textContent='Connecté en administrateur.'; adminBox.classList.add('open'); } catch(e){ alert(e.message==='admin_non_configure'?'La clé ADMIN_KEY doit d’abord être configurée dans Render.':e.message); } });\n$('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));\nasync function adminAction(body){ try{ const d=await apiCall('/api/admin/action',body,adminToken); $('adminStatus').textContent=d.message; refreshGlobalEvent(); }catch(e){ $('adminStatus').textContent='Erreur : '+e.message; if(e.message==='admin_non_connecte') adminToken=null; } }\n$('giveCash').addEventListener('click',()=>adminAction({action:'give_cash',amount:$('adminAmount').value}));\n$('givePet').addEventListener('click',()=>adminAction({action:'give_pet',pet:$('adminPet').value}));\n$('startEvent').addEventListener('click',()=>adminAction({action:'event',kind:$('adminEvent').value,minutes:$('adminMinutes').value}));\n$('stopEvent').addEventListener('click',()=>adminAction({action:'stop_event'}));
+const SAVE_KEY = 'tondeuse3d-v1';\nlet adminToken = null, activeGlobalEvent = null;\nconst apiCall = async (url, body, token) => { const r = await fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}); const d=await r.json(); if(!r.ok) throw new Error(d.error||'Erreur serveur'); return d; };\nasync function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; const b=document.getElementById('eventBanner'); if(b){ b.style.display=activeGlobalEvent?'block':'none'; b.textContent=activeGlobalEvent?('🎉 '+activeGlobalEvent.message+' · x'+activeGlobalEvent.multiplier):''; } }catch(e){} }\nsetInterval(refreshGlobalEvent,4000); refreshGlobalEvent();
 const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,p0:0,p1:0,p2:0};
 let S = {...DEF};
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e) {}

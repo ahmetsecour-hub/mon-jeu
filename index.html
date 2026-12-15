@@ -23,7 +23,15 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 #adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 60px);right:14px;background:#34495e;color:#fff;font-weight:800;padding:8px 12px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 #adminBox{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:20}
 #adminBox.open{display:flex}
-#adminPanel{background:#fff;color:#222;width:min(440px,94vw);max-height:88vh;overflow:auto;border-radius:18px;padding:18px;box-sizing:border-box}
+#adminPanel{background:linear-gradient(145deg,#17263b,#243b55);color:#f4f8ff;width:min(460px,94vw);max-height:90vh;overflow:auto;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.42)}
+#adminPanel h2{font-size:23px;letter-spacing:.2px}
+#adminPanel p,#adminPanel label{color:#c8d6e8}
+#adminPanel label{display:block;font-size:13px;font-weight:800;margin-top:12px}
+#adminPanel input,#adminPanel select{width:100%;box-sizing:border-box;background:#f7faff;color:#17263b;border:1px solid #c8d6e8}
+#adminPanel .head button{background:#405772;color:#fff;border:0;border-radius:10px;padding:8px 12px}
+#adminPanel .adminAction{margin-top:7px;padding:12px;border-radius:12px;background:linear-gradient(100deg,#2479d3,#32a5c8);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+#adminStatus{color:#9ff0b2;background:rgba(0,0,0,.18);border-radius:10px;padding:9px;min-height:20px;margin-top:12px}
+#adminPanel .adminAction:disabled{opacity:.55;filter:grayscale(.6)}
 #adminPanel button,#adminPanel select,#adminPanel input{font:inherit;padding:10px;border-radius:9px;border:1px solid #ddd;margin:4px 0}
 .adminAction{display:block;width:100%;background:#2463a6;color:white;font-weight:700;border:0!important}
 #adminStatus{font-size:13px;color:#245b2b;min-height:20px;margin-top:8px}
@@ -38,7 +46,15 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 @keyframes rise{to{opacity:0;margin-top:-50px}}
 #shop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;pointer-events:auto}
 #shop.open{display:flex}
-#panel{background:#fff;color:#222;width:min(460px,94vw);max-height:86vh;overflow:auto;border-radius:18px;padding:16px 18px;box-sizing:border-box}
+#panel{background:linear-gradient(150deg,#fff,#f0f7ff);color:#1d2b3a;width:min(480px,94vw);max-height:88vh;overflow:auto;border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:19px 20px;box-sizing:border-box;box-shadow:0 22px 65px rgba(0,0,0,.3)}
+#panel h2{font-size:24px;color:#18324b}
+#panel h3{color:#66819b;margin-top:20px}
+.row{padding:12px 4px;border-bottom:1px solid #e3ebf2}
+.buy{background:linear-gradient(110deg,#16a765,#26c58a);box-shadow:0 3px 8px rgba(20,130,80,.18)}
+.passCard{display:flex;align-items:center;gap:12px;padding:13px;margin:9px 0;border-radius:15px;background:linear-gradient(110deg,#eaf3ff,#fff);border:1px solid #d5e5f5}
+.passIcon{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:25px;background:#d9eaff}
+.passCard b{display:block;color:#193b5b}.passCard .s{margin-top:3px}
+.passCard .buy{margin-left:auto}
 #panel h2{margin:0;font-size:22px}
 #panel h3{margin:16px 0 4px;font-size:14px;text-transform:uppercase;color:#888;letter-spacing:.5px}
 .head{display:flex;justify-content:space-between;align-items:center}
@@ -77,9 +93,9 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 function boot(){
 const $ = id => document.getElementById(id);
 const adminBox=$('adminBox');
-$('adminBtn').addEventListener('click', async()=>{ try { if(!adminToken){ const key=prompt('Entre ta clé administrateur (configurée dans Render).'); if(!key) return; const d=await apiCall('/api/admin/login',{key}); adminToken=d.token; } $('adminStatus').textContent='Connecté en administrateur.'; adminBox.classList.add('open'); } catch(e){ alert(e.message==='admin_non_configure'?'La clé ADMIN_KEY doit d’abord être configurée dans Render.':e.message); } });
+$('adminBtn').addEventListener('click', async()=>{ const btn=$('adminBtn'); try { if(!adminToken){ const key=prompt('Entre ta clé administrateur.'); if(!key) return; btn.disabled=true; btn.textContent='Connexion…'; const d=await apiCall('/api/admin/login',{key:key.trim()}); adminToken=d.token; sessionStorage.setItem('tondeuse-admin-session',adminToken); } $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.'; adminBox.classList.add('open'); } catch(e){ adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Clé incorrecte. Vérifie les chiffres et réessaie.':e.message); } finally{btn.disabled=false;btn.textContent='⚙ Admin';} });
 $('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));
-async function adminAction(body){ try{ const d=await apiCall('/api/admin/action',body,adminToken); $('adminStatus').textContent=d.message; await syncAdminCommands(); refreshGlobalEvent(); }catch(e){ $('adminStatus').textContent='Erreur : '+e.message; if(e.message==='admin_non_connecte') adminToken=null; } }
+async function adminAction(body){ const buttons=[...$('adminPanel').querySelectorAll('.adminAction')];buttons.forEach(b=>b.disabled=true);$('adminStatus').textContent='⏳ Envoi de la commande…';try{ const d=await apiCall('/api/admin/action',body,adminToken);$('adminStatus').textContent='✓ '+d.message+(Number.isFinite(d.affected)?' ('+d.affected+' comptes enregistrés)':'');await syncAdminCommands();await refreshGlobalEvent(); }catch(e){$('adminStatus').textContent='⚠ '+e.message;if(e.message==='admin_non_connecte'){adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');}}finally{buttons.forEach(b=>b.disabled=false);} }
 $('giveCash').addEventListener('click',()=>adminAction({action:'give_cash',amount:$('adminAmount').value}));
 $('givePet').addEventListener('click',()=>adminAction({action:'give_pet',pet:$('adminPet').value}));
 $('giveAllPets').addEventListener('click',()=>adminAction({action:'give_all_new_pets'}));
@@ -87,12 +103,12 @@ $('giveEggs').addEventListener('click',()=>adminAction({action:'give_eggs',amoun
 $('startEvent').addEventListener('click',()=>adminAction({action:'event',kind:$('adminEvent').value,minutes:$('adminMinutes').value}));
 $('stopEvent').addEventListener('click',()=>adminAction({action:'stop_event'}));
 const SAVE_KEY = 'tondeuse3d-v1';
-let adminToken = null, activeGlobalEvent = null;
-const apiCall = async (url, body, token) => { const r = await fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}); const d=await r.json(); if(!r.ok) throw new Error(d.error||'Erreur serveur'); return d; };
+let adminToken = sessionStorage.getItem('tondeuse-admin-session') || null, activeGlobalEvent = null;
+const apiCall = async (url, body, token) => { let last; for(let attempt=0;attempt<2;attempt++){ try{ const ctl=new AbortController(); const timer=setTimeout(()=>ctl.abort(),12000); const r=await fetch(url,{method:body?'POST':'GET',signal:ctl.signal,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}); clearTimeout(timer); let d; try{d=await r.json();}catch(e){throw new Error('Réponse serveur illisible');} if(!r.ok) throw new Error(d.error||('Erreur HTTP '+r.status)); return d; }catch(e){last=e;if(attempt===0 && (e.name==='AbortError'||e instanceof TypeError)){await new Promise(r=>setTimeout(r,900));continue;}break;} } throw new Error(last&&last.name==='AbortError'?'Le serveur met trop de temps à répondre. Réessaie.':last&&last.message==='Failed to fetch'?'Connexion au serveur impossible. Vérifie Internet puis réessaie.':(last&&last.message)||'Erreur réseau'); };
 async function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; updateEventBanner(); }catch(e){} }
 function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activeGlobalEvent){b.style.display='none';return;} const ms=Math.max(0,activeGlobalEvent.expires_at-Date.now()); const total=Math.ceil(ms/1000); const mm=String(Math.floor(total/60)).padStart(2,'0'), ss=String(total%60).padStart(2,'0'); const label=activeGlobalEvent.kind==='chance'?'🍀 Chance du serveur':activeGlobalEvent.kind==='herbe'?'🌱 Herbe rapide':'🎉 '+activeGlobalEvent.message; b.style.display=ms>0?'block':'none'; b.textContent=label+' x'+activeGlobalEvent.multiplier+' · '+mm+':'+ss; if(ms<=0) activeGlobalEvent=null; }
 setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
-const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
+const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
 const commandSince = Date.now();
@@ -138,7 +154,12 @@ const SHOP = [
     {k:'p1', n:'Mouton', max:1, c:()=>900, d:()=>"Herbe qui repousse 20 % plus vite"},
     {k:'p2', n:'Chèvre', max:1, c:()=>1800, d:()=>"+50 % d'expérience"}
   ]},
-  {cat:'Visuel', items:[{k:'outfit', t:OUTFITS, label:'Tenue'}]}
+  {cat:'Visuel', items:[{k:'outfit', t:OUTFITS, label:'Tenue'}]},
+  {cat:'Game Pass · achats avec ton Cash', items:[
+    {k:'pass1',n:'VIP Royal',max:1,c:()=>50000,d:()=> 'Badge VIP doré et bonus de +25 % de Cash'},
+    {k:'pass2',n:'Double Cash',max:1,c:()=>100000,d:()=> 'Tous tes gains de tonte sont doublés'},
+    {k:'pass3',n:'Turbo Player',max:1,c:()=>150000,d:()=> 'Tu cours 35 % plus vite'}
+  ]}
 ];
 const PET_DEFS = [
   {k:'p0',name:'Poulet',color:0xf5d36a,bonus:'+15 % de Cash'},
@@ -186,14 +207,20 @@ const fenceMat = new THREE.MeshStandardMaterial({color:0xf5f5f5});
 [[0,HW+0.3,CELLS*CS+0.6,0.12],[0,-HW-0.3,CELLS*CS+0.6,0.12]].forEach(([x,z,w,d])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,0.8,d),fenceMat);m.position.set(x,0.4,z);scene.add(m);});
 [[HW+0.3,0],[-HW-0.3,0]].forEach(([x,z])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.8,CELLS*CS+0.6),fenceMat);m.position.set(x,0.4,z);scene.add(m);});
 function house(x,z,c){
-  const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(8,6,7), new THREE.MeshStandardMaterial({color:c}));
-  body.position.y = 3; g.add(body);
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(6.6,4,4), new THREE.MeshStandardMaterial({color:0x8b3a2b}));
-  roof.rotation.y = Math.PI/4; roof.position.y = 8; g.add(roof);
-  const door = new THREE.Mesh(new THREE.BoxGeometry(1.4,2.4,0.1), new THREE.MeshStandardMaterial({color:0x5a3a1a}));
-  door.position.set(0,1.2,3.55); g.add(door);
-  g.position.set(x,0,z); scene.add(g);
+  const g=new THREE.Group(), wall=new THREE.MeshStandardMaterial({color:c,roughness:.86}), roofMat=new THREE.MeshStandardMaterial({color:0x713b36,roughness:.8}), trim=new THREE.MeshStandardMaterial({color:0xf8e7c7}), glass=new THREE.MeshStandardMaterial({color:0x79c9e8,metalness:.18,roughness:.25}), doorMat=new THREE.MeshStandardMaterial({color:0x503322});
+  const add=(geo,m,px,py,pz)=>{const o=new THREE.Mesh(geo,m);o.position.set(px,py,pz);g.add(o);return o;};
+  add(new THREE.BoxGeometry(8,6,7),wall,0,3,0);
+  const roof=add(new THREE.ConeGeometry(6.7,3.8,4),roofMat,0,7.8,0);roof.rotation.y=Math.PI/4;
+  add(new THREE.BoxGeometry(1.35,2.5,.16),doorMat,0,1.25,3.58);
+  add(new THREE.BoxGeometry(1.48,.13,.2),trim,0,2.55,3.62);
+  for(const px of [-2.25,2.25]){
+    add(new THREE.BoxGeometry(1.35,1.45,.12),glass,px,3.65,3.58);
+    add(new THREE.BoxGeometry(1.55,.12,.18),trim,px,3.65,3.68);
+    add(new THREE.BoxGeometry(.12,1.55,.18),trim,px,3.65,3.68);
+    add(new THREE.BoxGeometry(1.55,.12,.18),trim,px,2.9,3.68);
+  }
+  add(new THREE.BoxGeometry(8.35,.25,7.35),trim,0,.16,0);
+  g.position.set(x,0,z);scene.add(g);
 }
 function tree(x,z){
   const g = new THREE.Group();
@@ -204,6 +231,8 @@ function tree(x,z){
   g.position.set(x,0,z); scene.add(g);
 }
 house(-70,-22,0xf0e0c0); house(-48,22,0xf5d6a8); house(-28,-20,0xd8f0c8); house(-6,22,0xfff0b0);
+// Petites boutiques et lampadaires pour donner de la vie au village de départ.
+for(let i=0;i<5;i++){const x=-68+i*13;const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,4.2,8),new THREE.MeshStandardMaterial({color:0x34495e}));pole.position.set(x,2.1,34);scene.add(pole);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.28,10,8),new THREE.MeshStandardMaterial({color:0xffe6a1,emissive:0x886022,emissiveIntensity:.7}));lamp.position.set(x,4.25,34);scene.add(lamp);}
 for(let i=0;i<24;i++){ tree(-74+Math.random()*82,-32+Math.random()*64); }
 // Tokyo : bambous, lanternes et porte torii.
 function bamboo(x,z){ const g=new THREE.Group(), stem=new THREE.MeshStandardMaterial({color:0x3f8d43}), joint=new THREE.MeshStandardMaterial({color:0x244f2b}); const h=7+Math.random()*4; const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,h,8),stem); trunk.position.y=h/2; g.add(trunk); for(let y=1.2;y<h;y+=1.35){const ring=new THREE.Mesh(new THREE.TorusGeometry(0.18,0.035,5,10),joint);ring.rotation.x=Math.PI/2;ring.position.y=y;g.add(ring);} for(let i=0;i<4;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(0.18,2,5),new THREE.MeshStandardMaterial({color:0x2d7136}));leaf.position.set((Math.random()-.5)*1.5,h-0.3,(Math.random()-.5)*1.5);leaf.rotation.z=(Math.random()-.5)*1.4;leaf.rotation.x=Math.PI/2;g.add(leaf);}g.position.set(x,0,z);scene.add(g); }
@@ -337,7 +366,76 @@ for(let b=1;b<7;b++){
   const el=document.createElement('div'); el.className='lbl'; $('hud').appendChild(el);
   barriers.push({b,x,wall,el});
 }
-function makePetModel(def){const g=new THREE.Group();const main=new THREE.MeshStandardMaterial({color:def.color}),dark=new THREE.MeshStandardMaterial({color:0x252525});const ball=(geo,mat,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);g.add(m);return m;};ball(new THREE.SphereGeometry(0.42,10,8),main,0,0.45,0,1.15,0.75,1.35);ball(new THREE.SphereGeometry(0.27,10,8),main,0,0.75,0.38);ball(new THREE.SphereGeometry(0.055,8,6),dark,-0.1,0.8,0.61);ball(new THREE.SphereGeometry(0.055,8,6),dark,0.1,0.8,0.61);if(def.k==='p3')ball(new THREE.SphereGeometry(0.38,10,8),new THREE.MeshStandardMaterial({color:0x39734b}),0,0.68,-0.05,1.2,0.6,1.2);if(def.k==='p4')ball(new THREE.SphereGeometry(0.36,10,8),new THREE.MeshStandardMaterial({color:0xd18a21}),0,0.72,0.34,1.3,1.2,1.2);if(def.k==='p5'){for(const side of [-1,1])ball(new THREE.SphereGeometry(0.2,8,6),main,side*0.58,0.42,0.15,1,0.7,0.8);}if(def.k==='p6'){ball(new THREE.BoxGeometry(0.55,0.22,0.6),main,0,0.67,0.72);const gold=new THREE.MeshStandardMaterial({color:0xffd34d});ball(new THREE.CylinderGeometry(0.22,0.32,0.16,7),gold,0,1.04,0.35);for(let n=0;n<3;n++)ball(new THREE.ConeGeometry(0.09,0.32,5),gold,(n-1)*0.18,1.27,0.35);}if(def.k==='p7'){ball(new THREE.SphereGeometry(0.14,8,6),dark,-0.2,0.82,0.57);ball(new THREE.SphereGeometry(0.14,8,6),dark,0.2,0.82,0.57);}if(def.k==='p8')ball(new THREE.ConeGeometry(0.22,0.9,7),main,0,0.68,-0.72);if(def.k==='p9')ball(new THREE.ConeGeometry(0.32,0.9,4),main,0,0.93,-0.1);if(def.k==='p10'){for(const side of [-1,1]){const wing=ball(new THREE.ConeGeometry(0.45,1.1,4),new THREE.MeshStandardMaterial({color:0x6330a0}),side*0.48,0.65,-0.1);wing.rotation.z=side*0.9;}}for(const side of [-1,1])ball(new THREE.CylinderGeometry(0.08,0.09,0.35,6),main,side*0.23,0.15,-0.08);g.visible=!!S[def.k];scene.add(g);return {g,x:0,z:0,k:def.k};}
+function makePetModel(def){
+  const g=new THREE.Group();
+  const mat=(color,roughness=0.78,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const bodyMat=mat(def.color), dark=mat(0x252b31), white=mat(0xffffff), belly=mat(0xf1dfbd), gold=mat(0xffd34d,.32,.55);
+  const add=(geo,m,x,y,z,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o;};
+  const sphere=(m,x,y,z,sx,sy,sz)=>add(new THREE.SphereGeometry(1,16,12),m,x,y,z,sx,sy,sz);
+  const cone=(m,x,y,z,r,h,rot=0)=>{const o=add(new THREE.ConeGeometry(r,h,8),m,x,y,z);o.rotation.z=rot;return o;};
+  const legMat=def.k==='p1'?white:bodyMat;
+  const legs=def.k==='p5'?6:4;
+  if(def.k==='p0'){
+    sphere(bodyMat,0,.48,0,.48,.42,.55);sphere(bodyMat,0,.86,.27,.34,.34,.34);
+    sphere(mat(0xf28b32),0,.38,.55,.18,.12,.17);
+    for(const s of [-1,1]){sphere(white,s*.12,.91,.55,.095,.1,.05);sphere(dark,s*.12,.91,.6,.045,.055,.025);cone(bodyMat,s*.23,1.12,.25,.13,.28,s*.3);}
+    for(const s of [-1,1])add(new THREE.CylinderGeometry(.045,.055,.3,8),mat(0xe4a52e),s*.2,.16,.05);
+    sphere(mat(0xe0a12a),0,.55,-.49,.18,.24,.13);
+  }else if(def.k==='p1'){
+    sphere(white,0,.5,0,.56,.52,.57);sphere(white,0,.88,.3,.34,.34,.34);
+    for(const s of [-1,1]){sphere(dark,s*.19,.88,.56,.1,.14,.05);sphere(mat(0xe6a0a0),s*.3,.84,.34,.09,.13,.05);}
+    for(let i=0;i<5;i++){const x=(i-2)*.18;sphere(white,x,.91,-.24,.17,.17,.17);}
+    for(const s of [-1,1])add(new THREE.CylinderGeometry(.07,.08,.28,8),dark,s*.22,.16,0);
+  }else if(def.k==='p2'){
+    sphere(bodyMat,0,.5,0,.48,.42,.55);sphere(bodyMat,0,.84,.28,.34,.34,.32);
+    for(const s of [-1,1]){cone(bodyMat,s*.23,1.18,.22,.11,.5,s*.16);sphere(dark,s*.12,.88,.56,.045,.05,.03);}
+    sphere(white,0,.68,.57,.23,.09,.05);
+    for(const s of [-1,1])add(new THREE.CylinderGeometry(.07,.08,.3,8),bodyMat,s*.22,.16,0);
+  }else if(def.k==='p3'){
+    sphere(mat(0x277b45),0,.45,0,.62,.2,.72);sphere(mat(0x42b965),0,.65,0,.55,.22,.62);
+    sphere(mat(0x48c66a),0,.65,.56,.22,.22,.25);
+    for(const s of [-1,1]){sphere(white,s*.1,.71,.75,.07,.07,.04);sphere(dark,s*.1,.71,.78,.035,.04,.02);sphere(bodyMat,s*.47,.28,.42,.18,.13,.22);sphere(bodyMat,s*.47,.28,-.38,.18,.13,.22);}
+    for(let i=0;i<6;i++){const ang=i*Math.PI/3;const spot=sphere(mat(0x236b3d),Math.cos(ang)*.28,.84,Math.sin(ang)*.3,.09,.035,.09);}
+  }else if(def.k==='p4'){
+    sphere(mat(0xd99a2b),0,.48,0,.53,.42,.65);sphere(mat(0xe8b84d),0,.82,.38,.38,.36,.38);
+    sphere(mat(0x9d5425),0,.85,.67,.23,.15,.13);
+    for(const s of [-1,1]){sphere(white,s*.15,.9,.68,.08,.08,.04);sphere(dark,s*.15,.9,.72,.04,.05,.025);cone(mat(0xe8b84d),s*.22,1.12,.34,.13,.32,s*.45);sphere(mat(0x9b5b23),s*.4,.66,-.08,.22,.28,.22);}
+    for(let i=0;i<7;i++){const ang=(i/6)*Math.PI*1.25;const mane=sphere(mat(0xb66b1e),Math.cos(ang)*.35,.86+Math.sin(ang)*.2,.27,.16,.18,.13);}
+    for(const s of [-1,1])add(new THREE.CylinderGeometry(.08,.1,.34,8),mat(0xc58b2a),s*.23,.17,0);
+  }else if(def.k==='p5'){
+    sphere(bodyMat,0,.48,0,.6,.24,.48);sphere(mat(0xff7660),0,.52,.34,.18,.08,.08);
+    for(let i=0;i<3;i++){const x=(i-1)*.35;const l=add(new THREE.CylinderGeometry(.07,.11,.65,7),bodyMat,x,.27,-.08);l.rotation.z=(i-1)*-.45;const r=add(new THREE.CylinderGeometry(.07,.11,.65,7),bodyMat,x,.27,-.08);r.rotation.z=(i-1)*.45;}
+    for(const s of [-1,1]){const claw=sphere(bodyMat,s*.58,.35,.08,.2,.15,.2);cone(bodyMat,s*.7,.5,.12,.13,.35,s*.65);add(new THREE.CylinderGeometry(.025,.025,.32,6),dark,s*.2,.91,.18);sphere(white,s*.2,1.08,.18,.11,.12,.1);sphere(dark,s*.2,1.1,.26,.05,.06,.04);}
+  }else if(def.k==='p6'){
+    sphere(bodyMat,0,.45,0,.72,.35,.62);sphere(mat(0x22683c),0,.67,.52,.65,.22,.28);sphere(bodyMat,0,.75,.68,.42,.25,.36);
+    for(let i=0;i<5;i++){const x=(i-2)*.19;cone(mat(0x174d31),x,.95,.48,.09,.24);}
+    for(const s of [-1,1]){sphere(white,s*.18,.82,.94,.09,.09,.05);sphere(mat(0xffd34d),s*.18,.82,.99,.045,.05,.025);add(new THREE.CylinderGeometry(.1,.13,.28,8),bodyMat,s*.42,.16,-.1);}
+    const crown=add(new THREE.CylinderGeometry(.22,.31,.2,7),gold,0,1.1,.45);for(let i=0;i<5;i++){const ang=i/5*Math.PI*2;cone(gold,Math.cos(ang)*.23,1.34,.45+Math.sin(ang)*.23,.09,.28);}
+    const tail=add(new THREE.ConeGeometry(.18,.95,7),bodyMat,0,.4,-.92);tail.rotation.x=-Math.PI/2;
+  }else if(def.k==='p7'){
+    sphere(white,0,.5,0,.58,.5,.62);sphere(white,0,.88,.36,.37,.36,.35);
+    for(const s of [-1,1]){sphere(dark,s*.22,1.08,.34,.14,.17,.12);sphere(dark,s*.15,.91,.67,.07,.08,.04);sphere(dark,s*.28,.91,.65,.06,.07,.04);sphere(dark,s*.4,.48,.05,.2,.28,.18);}
+    sphere(dark,0,.83,.69,.08,.06,.05);
+    for(const s of [-1,1])add(new THREE.CylinderGeometry(.08,.1,.3,8),dark,s*.22,.17,0);
+  }else if(def.k==='p8'){
+    sphere(bodyMat,0,.48,0,.48,.36,.62);sphere(bodyMat,0,.78,.42,.3,.29,.3);
+    for(const s of [-1,1]){cone(bodyMat,s*.2,1.13,.37,.14,.52,s*.15);sphere(dark,s*.12,.84,.68,.045,.05,.03);sphere(white,s*.12,.84,.71,.02,.025,.015);}
+    const tail=sphere(bodyMat,0,.42,-.65,.22,.23,.65);tail.rotation.x=-.5;sphere(white,0,.42,-1.15,.2,.2,.22);
+    for(const s of [-1,1])add(new THREE.CylinderGeometry(.07,.09,.3,8),mat(0x9c4e1f),s*.2,.16,0);
+  }else if(def.k==='p9'){
+    sphere(bodyMat,0,.48,0,.62,.28,.8);sphere(bodyMat,0,.58,.68,.36,.22,.38);
+    const fin=cone(bodyMat,0,.9,-.08,.38,.9);fin.rotation.x=Math.PI/2;
+    const tail=add(new THREE.ConeGeometry(.28,.8,4),bodyMat,0,.5,-.88);tail.rotation.x=Math.PI/2;
+    for(const s of [-1,1]){sphere(white,s*.16,.66,.94,.07,.07,.04);sphere(dark,s*.16,.66,.98,.035,.04,.02);const side=add(new THREE.ConeGeometry(.2,.65,4),bodyMat,s*.48,.48,-.05);side.rotation.z=s*.9;}
+  }else if(def.k==='p10'){
+    sphere(bodyMat,0,.5,0,.5,.4,.65);sphere(bodyMat,0,.84,.42,.34,.32,.34);
+    for(const s of [-1,1]){const horn=cone(gold,s*.22,1.2,.34,.1,.42,s*.35);sphere(white,s*.13,.91,.7,.07,.08,.04);sphere(dark,s*.13,.91,.74,.035,.04,.02);const wing=add(new THREE.ConeGeometry(.45,1.15,5),mat(0x6330a0),s*.5,.66,-.12);wing.rotation.z=s*1.05;wing.rotation.x=.45;}
+    const tail=add(new THREE.ConeGeometry(.13,1.1,6),bodyMat,0,.38,-.88);tail.rotation.x=-Math.PI/2;
+    for(const s of [-1,1])add(new THREE.CylinderGeometry(.07,.09,.3,8),bodyMat,s*.2,.17,0);
+  }
+  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  g.visible=!!S[def.k];scene.add(g);return {g,x:0,z:0,k:def.k};
+}
 const pets=PET_DEFS.map(makePetModel);
 
 // ---------- Contrôles ----------
@@ -384,6 +482,7 @@ function renderShop(){
       const sub = it.t ? `Actuel : ${it.t[l].n}` : `Niveau ${l} / ${it.max}`;
       const desc = x ? x.d : 'Niveau maximum atteint';
       const label = it.t ? it.label+' · ' : '';
+      if(g.cat.startsWith('Game Pass')){const icons={pass1:'👑',pass2:'💰',pass3:'⚡'};h+=`<div class="passCard"><div class="passIcon">${icons[it.k]}</div><div style="min-width:0"><b>${it.n}</b><div class="s">${desc}</div><div class="s">${S[it.k]?'Déjà obtenu':'Pass permanent'}</div></div>${x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">✓ ACTIF</span>'}</div>`;continue;}
       h+=`<div class="row"><div><b>${label}${title}</b><div class="s">${desc}</div><div class="s">${sub}</div></div>`+
          (x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">MAX</span>')+`</div>`;
     }
@@ -434,7 +533,7 @@ function xpNeed(){ return Math.round(40+25*Math.pow(S.level,1.3)); }
 function addXP(n){ if(S.level>=200){S.xp=0;return;} S.xp+=n; while(S.level<200 && S.xp>=xpNeed()){ S.xp-=xpNeed(); S.level++; popup(px,2.6,pz,'⭐ Niveau '+S.level+' !',true); flash(); } if(S.level>=200)S.xp=0; }
 function cut(c){
   c.h=0.12; c.target=0.12; c.timer=Math.max(2,7-S.regrow*0.8)*(S.p1?0.8:1)*(S.p3?0.75:1); if(activeGlobalEvent&&activeGlobalEvent.kind==='herbe')c.timer/=Number(activeGlobalEvent.multiplier)||3;
-  let petCash=1;if(S.p0)petCash*=1.15;if(S.p3)petCash*=1.25;if(S.p4)petCash*=1.5;if(S.p6)petCash*=5;if(S.p9)petCash*=2;if(S.p10)petCash*=3;
+  let petCash=1;if(S.pass1)petCash*=1.25;if(S.pass2)petCash*=2;if(S.p0)petCash*=1.15;if(S.p3)petCash*=1.25;if(S.p4)petCash*=1.5;if(S.p6)petCash*=5;if(S.p9)petCash*=2;if(S.p10)petCash*=3;
   let v=(1+S.gain)*(1+0.5*S.mult)*ZMULT[c.zone]*petCash;
   if(activeGlobalEvent&&['pluie','doree','fete'].includes(activeGlobalEvent.kind))v*=Number(activeGlobalEvent.multiplier)||1;
   if(c.gold)v*=20;
@@ -469,7 +568,7 @@ function update(dt){
     const m=Math.hypot(mx,my)||1; mx/=m; my/=m;
     if(len>0.05){
       moving=true;
-      const sp=(6+0.8*S.speed)*len;
+      const sp=(6+0.8*S.speed)*(S.pass3?1.35:1)*len;
       const fx=-Math.sin(yaw), fz=-Math.cos(yaw), rx=Math.cos(yaw), rz=-Math.sin(yaw);
       const dx=rx*mx+fx*my, dz=rz*mx+fz*my;
       px+=dx*sp*dt; pz+=dz*sp*dt;

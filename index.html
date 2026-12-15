@@ -20,7 +20,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .lbl{position:absolute;left:0;top:0;background:#c0392b;color:#fff;font-weight:800;padding:6px 10px;border-radius:10px;white-space:nowrap;font-size:15px}
 .lbl.open{background:#27ae60}
 button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
-#adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 70px);left:14px;width:34px;height:34px;padding:0;border-radius:50%;background:#34495e;color:#fff;font-size:0;box-shadow:0 3px 9px rgba(0,0,0,.25)}#adminBtn:before{content:"⚙";font-size:18px}
+#adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 62px);right:14px;left:auto;width:auto;height:auto;padding:11px 15px;border-radius:13px;background:linear-gradient(120deg,#8b1e2d,#e14b32);color:#fff;font-size:13px;font-weight:950;letter-spacing:.5px;box-shadow:0 5px 16px #0005;border:1px solid #ffb1a0}#adminBtn:before{content:none}
 #adminBox{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:20}
 #adminBox.open{display:flex}
 #adminPanel{background:linear-gradient(145deg,#17263b,#243b55);color:#f4f8ff;width:min(460px,94vw);max-height:90vh;overflow:auto;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.42)}
@@ -43,7 +43,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .animalCard{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border-radius:15px;background:linear-gradient(110deg,#eaf5ff,#fff);border:1px solid #d5e5f5}
 .animalPic{width:58px;height:58px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 25%,#fff,#d8eaff);box-shadow:inset 0 0 0 1px #bcd4eb}
 .animalInfo{flex:1;min-width:0}.animalInfo b{display:block;color:#193b5b}.animalInfo .s{margin-top:3px}.animalBtns{display:flex;flex-direction:column;gap:5px}.animalBtns button{font-size:11px;padding:7px 8px;white-space:nowrap}
-#shopBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;background:#f39c12;color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#shopBtn{display:none}.worldMarker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff;border-radius:14px;padding:9px 13px;color:#fff;font-weight:950;letter-spacing:.4px;box-shadow:0 5px 18px #0006;text-shadow:0 2px 3px #0007;white-space:nowrap}.worldMarker.shop{background:linear-gradient(120deg,#e58a16,#ffc84b);color:#382000}.worldMarker.base{background:linear-gradient(120deg,#287cce,#54b6ed)}#baseBox{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:18}#baseBox.open{display:flex}#basePanel{background:linear-gradient(150deg,#f5fff7,#e6f4ff);color:#1d3448;width:min(520px,94vw);max-height:88vh;overflow:auto;border-radius:22px;padding:18px;box-sizing:border-box;box-shadow:0 22px 65px #0006}#basePanel h2{margin:0;color:#17446a}.basePet{display:flex;align-items:center;gap:10px;padding:9px;margin:7px 0;background:#fff;border:1px solid #d8e6f2;border-radius:13px}.basePet .grow{flex:1;min-width:0}.basePet button{padding:8px 10px;border-radius:9px;background:#277fbd;color:white;font-weight:800}.basePet button:disabled{opacity:.5}.baseActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.baseActions button{padding:10px 12px;border-radius:10px;background:#208c65;color:white;font-weight:850}
 #joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 #jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:96px;height:96px;border-radius:50%;background:rgba(255,200,40,.9);color:#333;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none}
@@ -80,8 +80,9 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <div id="stats"></div>
   <div id="lvl"><span id="lvlTxt">Niveau 1</span><div id="xpbar"><div id="xpfill"></div></div></div>
   <button id="shopBtn">🛒 Boutique</button>
-  <button id="adminBtn">⚙ Admin</button>
-  <button id="decorBtn">🌷 Déco</button>
+  <button id="worldShopBtn" class="worldMarker shop">🛍️ SHOP</button>
+  <button id="worldBaseBtn" class="worldMarker base">🏡 MA BASE</button>
+  <button id="adminBtn">🚨 ADMIN ABUSE</button>
   <div id="dailyUpdate">🔔 UPDATE<br>TOUS LES JOURS<br>À 16H30</div>
   <div id="hint">ZQSD / flèches pour marcher · Espace pour sauter · glisser pour tourner</div>
   <div id="joy"><div id="knob"></div></div>
@@ -90,13 +91,14 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 </div>
 <div id="decorPanel"><div class="head"><h3>🌼 Décorations</h3><button id="decorClose">✕</button></div><div class="s" style="color:#d5e6f4">Décore les côtés de ton terrain !</div><div id="decorList"></div></div>
 <div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Envoyer l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal (surcheaté)</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les 8 nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
+<div id="baseBox"><div id="basePanel"><div class="head"><h2>🏡 Ma base</h2><button id="closeBase">✕</button></div><p class="s">Pose tes œufs ici, fais-les éclore et choisis les animaux qui t’accompagnent.</p><div id="baseEggInfo" class="shopNote"></div><div class="baseActions"><button id="placeBaseEgg">🥚 Poser un œuf</button><button id="hatchBaseEgg">✨ Faire éclore</button></div><div id="baseStatus" class="shopNote">Bienvenue dans ta base !</div><h3>🐾 Mes animaux</h3><div id="basePets"></div><p class="shopNote">Tu peux équiper jusqu’à 3 animaux à la fois.</p></div></div>
 <div id="shop">
   <div id="panel">
     <div class="head"><h2>Boutique</h2><button id="closeShop">✕</button></div>
     <div class="shopTabs"><button class="shopTab active" id="objectsTab">🛍️ Objets</button><button class="shopTab" id="passesTab">💎 Game Pass</button></div>
     <div class="shopNote" id="shopNote">Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.</div>
     <div id="list"></div>
-    <div id="eggBox" style="margin-top:16px;padding:12px;background:#fff8df;border-radius:12px"><h3 style="margin-top:0">🥚 Œufs mystères</h3><div id="eggCount" class="s">Œufs : 0</div><button class="buy" id="buyEgg">Acheter un œuf · 2 500 $</button> <button class="buy" id="openEgg">Ouvrir un œuf</button><div id="eggResult" class="s" style="margin-top:8px"></div></div>
+    <div id="eggBox" style="margin-top:16px;padding:12px;background:#fff8df;border-radius:12px"><h3 style="margin-top:0">🥚 Œufs mystères</h3><div id="eggCount" class="s">Œufs : 0</div><button class="buy" id="buyEgg">Acheter un œuf · 2 500 $</button><div class="s" style="margin-top:8px">Rends-toi dans ta base pour poser et ouvrir tes œufs.</div></div>
     <button id="reset">Réinitialiser la sauvegarde</button>
   </div>
 </div>
@@ -106,7 +108,7 @@ function boot(){
 const $ = id => document.getElementById(id);
 let shopTab="objects";
 const adminBox=$('adminBox');
-$('adminBtn').addEventListener('click', async()=>{ const btn=$('adminBtn'); try { if(!adminToken){ const key=prompt('Entre ta clé administrateur.'); if(!key) return; btn.disabled=true; btn.textContent='Connexion…'; const d=await apiCall('/api/admin/login',{key:key.trim()}); adminToken=d.token; sessionStorage.setItem('tondeuse-admin-session',adminToken); } $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.'; adminBox.classList.add('open'); } catch(e){ adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Clé incorrecte. Vérifie les chiffres et réessaie.':e.message); } finally{btn.disabled=false;btn.textContent='⚙ Admin';} });
+$('adminBtn').addEventListener('click', async()=>{ const btn=$('adminBtn'); try { if(!adminToken){ const key=prompt('Entre ta clé administrateur.'); if(!key) return; btn.disabled=true; btn.textContent='Connexion…'; const d=await apiCall('/api/admin/login',{key:key.trim()}); adminToken=d.token; sessionStorage.setItem('tondeuse-admin-session',adminToken); } $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.'; adminBox.classList.add('open'); } catch(e){ adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Clé incorrecte. Vérifie les chiffres et réessaie.':e.message); } finally{btn.disabled=false;btn.textContent='🚨 ADMIN ABUSE';} });
 $('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));
 async function adminAction(body){ const buttons=[...$('adminPanel').querySelectorAll('.adminAction')];buttons.forEach(b=>b.disabled=true);$('adminStatus').textContent='⏳ Envoi de la commande…';try{ const d=await apiCall('/api/admin/action',body,adminToken);$('adminStatus').textContent='✓ '+d.message+(Number.isFinite(d.affected)?' ('+d.affected+' comptes enregistrés)':'');await syncAdminCommands();await refreshGlobalEvent(); }catch(e){$('adminStatus').textContent='⚠ '+e.message;if(e.message==='admin_non_connecte'){adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');}}finally{buttons.forEach(b=>b.disabled=false);} }
 $('giveCash').addEventListener('click',()=>adminAction({action:'give_cash',amount:$('adminAmount').value}));
@@ -123,14 +125,14 @@ function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activ
 setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
 function updateDailyUpdate(){const el=$('dailyUpdate');if(!el)return;const now=new Date(),target=new Date(now);target.setHours(16,30,0,0);if(now>=target)target.setDate(target.getDate()+1);const sec=Math.max(0,Math.floor((target-now)/1000)),hh=String(Math.floor(sec/3600)).padStart(2,'0'),mm=String(Math.floor(sec%3600/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');el.innerHTML='🔔 UPDATE<br>TOUS LES JOURS À 16H30<br><small>Prochaine : '+hh+':'+mm+':'+ss+'</small>';}
 setInterval(updateDailyUpdate,1000);updateDailyUpdate();
-const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,petLevels:{},decorations:[],decorFlower:0,decorBench:0,decorFountain:0,decorStatue:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
+const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,placedEggs:0,equippedPets:[],pass1:0,pass2:0,pass3:0,petLevels:{},decorations:[],decorFlower:0,decorBench:0,decorFountain:0,decorStatue:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
 const commandSince = Date.now();
 async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'?since='+commandSince:'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(1e12,Number(S.cash||0)+Number(c.value||0)); else if(c.kind==='eggs') S.eggs=Math.min(1000000,Number(S.eggs||0)+Number(c.value||0)); else if(/^p([0-9]|10)$/.test(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); if(typeof updateEggUI==='function') updateEggUI(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
 setInterval(syncAdminCommands,5000); syncAdminCommands();
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e) {}
-S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0)); S.petLevels=S.petLevels&&typeof S.petLevels==='object'?S.petLevels:{}; S.decorations=Array.isArray(S.decorations)?S.decorations:[];
+S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0)); S.placedEggs=Math.max(0,Math.floor(Number(S.placedEggs)||0)); S.equippedPets=Array.isArray(S.equippedPets)?S.equippedPets.filter(k=>/^p([0-9]|10)$/.test(k)).slice(0,3):[]; S.petLevels=S.petLevels&&typeof S.petLevels==='object'?S.petLevels:{}; S.decorations=Array.isArray(S.decorations)?S.decorations:[];
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e) {} };
 setInterval(save, 5000);
 addEventListener('pagehide', save);
@@ -270,6 +272,22 @@ function tree(x,z){
   g.position.set(x,0,z); scene.add(g);
 }
 house(-70,-22,0xf0e0c0); house(-48,22,0xf5d6a8); house(-28,-20,0xd8f0c8); house(-6,22,0xfff0b0);
+// Grand hub en T : avenue centrale, rue horizontale et rangée de bases.
+const roadMat=new THREE.MeshStandardMaterial({color:0x626b73,roughness:.92});
+const roadLine=new THREE.MeshStandardMaterial({color:0xf7df91,roughness:.7});
+function road(w,d,x,z){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),roadMat);m.rotation.x=-Math.PI/2;m.position.set(x,.035,z);scene.add(m);return m;}
+road(12,120,0,-5);road(150,12,0,55);
+for(let z=-62;z<48;z+=12){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.22,.025,5),roadLine);stripe.position.set(0,.07,z);scene.add(stripe);}
+for(let x=-70;x<72;x+=12){const stripe=new THREE.Mesh(new THREE.BoxGeometry(5,.025,.22),roadLine);stripe.position.set(x,.07,55);scene.add(stripe);}
+const baseXs=[-60,-36,-12,12,36,60],baseColors=[0x4c91d5,0x55a86b,0xb17ad6,0xe29b45,0x4ab6b0,0xd66c78];
+baseXs.forEach((x,i)=>{const pad=new THREE.Mesh(new THREE.BoxGeometry(15,.28,12),new THREE.MeshStandardMaterial({color:0x9ca9a2,roughness:.9}));pad.position.set(x,.16,68);scene.add(pad);const border=new THREE.Mesh(new THREE.BoxGeometry(15,.35,12),new THREE.MeshStandardMaterial({color:baseColors[i]}));border.position.set(x,.08,68);scene.add(border);house(x,68,baseColors[i]);});
+const shopBuilding=new THREE.Group();
+const shopWall=new THREE.Mesh(new THREE.BoxGeometry(13,7,10),new THREE.MeshStandardMaterial({color:0xf5bd56,roughness:.8}));shopWall.position.y=3.5;shopBuilding.add(shopWall);
+const shopRoof=new THREE.Mesh(new THREE.ConeGeometry(10,4,4),new THREE.MeshStandardMaterial({color:0x9b3d2c,roughness:.8}));shopRoof.position.y=9;shopRoof.rotation.y=Math.PI/4;shopBuilding.add(shopRoof);
+const shopDoor=new THREE.Mesh(new THREE.BoxGeometry(2.2,3.8,.18),new THREE.MeshStandardMaterial({color:0x4b3324}));shopDoor.position.set(0,1.9,5.1);shopBuilding.add(shopDoor);
+const shopSign=new THREE.Mesh(new THREE.BoxGeometry(8,1.7,.3),new THREE.MeshStandardMaterial({color:0x174d75,emissive:0x0b2438}));shopSign.position.set(0,6.1,5.15);shopBuilding.add(shopSign);
+shopBuilding.position.set(0,0,38);scene.add(shopBuilding);
+// La zone de bases et les deux routes sont sans herbe à couper.
 // Petites boutiques et lampadaires pour donner de la vie au village de départ.
 for(let i=0;i<5;i++){const x=-68+i*13;const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,4.2,8),new THREE.MeshStandardMaterial({color:0x34495e}));pole.position.set(x,2.1,34);scene.add(pole);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.28,10,8),new THREE.MeshStandardMaterial({color:0xffe6a1,emissive:0x886022,emissiveIntensity:.7}));lamp.position.set(x,4.25,34);scene.add(lamp);}
 for(let i=0;i<24;i++){ tree(-74+Math.random()*82,-32+Math.random()*64); }
@@ -297,7 +315,7 @@ const dummy = new THREE.Object3D(), col = new THREE.Color();
 const cells = [];
 for (let iz=0; iz<CELLS; iz++) for (let ix=0; ix<CELLS; ix++) {
   const c = {ix, iz, cx:(ix-CELLS/2+0.5)*CS, cz:(iz-CELLS/2+0.5)*CS, h:1, target:1, timer:0, gold:Math.random()<0.05, locked:false, drawn:-1, base:cells.length*BPC};
-  c.zone = zoneOf(c); c.locked = false; c.h = 1;
+  c.zone = zoneOf(c); c.locked = (Math.abs(c.cx)<6.2 && c.cz<55) || Math.abs(c.cz-55)<6.2 || c.cz>61; c.h = c.locked?0.02:1; c.target=c.h;
   cells.push(c);
   const zc = new THREE.Color(ZCOL[c.zone]);
   for (let k=0;k<BPC;k++) {
@@ -482,9 +500,11 @@ function makePetModel(def){
     for(const s of [-1,1])add(new THREE.CylinderGeometry(.07,.09,.3,8),bodyMat,s*.2,.17,0);
   }
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-  g.visible=!!S[def.k];scene.add(g);return {g,x:0,z:0,k:def.k};
+  g.visible=!!S[def.k]&&S.equippedPets.includes(def.k);scene.add(g);return {g,x:0,z:0,k:def.k};
 }
 const pets=PET_DEFS.map(makePetModel);
+function renderBasePets(){const el=$('basePets');if(!el)return;el.innerHTML=PET_DEFS.filter(p=>S[p.k]).map(p=>{const on=S.equippedPets.includes(p.k);return `<div class="basePet"><span style="font-size:28px">${({p0:'🐔',p1:'🐑',p2:'🐐',p3:'🐢',p4:'🦁',p5:'🦀',p6:'🐊',p7:'🐼',p8:'🦊',p9:'🦈',p10:'🐉'})[p.k]}</span><div class="grow"><b>${p.name}</b><div class="s">${p.bonus}</div></div><button data-equip="${p.k}">${on?'Déséquiper':'Équiper'}</button></div>`;}).join('')||'<p class="s">Tu n’as pas encore d’animal. Achète un œuf dans le SHOP !</p>';}
+$('basePets').addEventListener('click',e=>{const b=e.target.closest('[data-equip]');if(!b)return;const k=b.dataset.equip;if(S.equippedPets.includes(k))S.equippedPets=S.equippedPets.filter(x=>x!==k);else if(S.equippedPets.length<3)S.equippedPets.push(k);else{$('baseStatus').textContent='Tu peux équiper seulement 3 animaux à la fois.';return;}save();renderBasePets();updateEggUI();});
 
 // ---------- Contrôles ----------
 const keys={};
@@ -533,10 +553,13 @@ function renderShop(){
   }
   $('list').innerHTML=h;updateEggUI();
 }
-function updateEggUI(){if(!$('eggCount'))return;$('eggCount').textContent='Œufs disponibles : '+S.eggs;$('buyEgg').disabled=S.cash<2500;$('openEgg').disabled=S.eggs<1;}
-function hatchEgg(){if(S.eggs<1){$('eggResult').textContent='Tu n’as pas d’œuf.';return;}S.eggs--;const weights=[69,25,5,1,0.5,0.3,0.15,0.05];if(activeGlobalEvent&&activeGlobalEvent.kind==='chance'){const luck=Number(activeGlobalEvent.multiplier)||4;for(let i=3;i<weights.length;i++)weights[i]*=luck;}if(S.p5)for(let i=3;i<weights.length;i++)weights[i]*=1.25;if(S.p8)for(let i=3;i<weights.length;i++)weights[i]*=1.5;const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,index=0;for(;index<weights.length-1;index++){roll-=weights[index];if(roll<=0)break;}const def=PET_DEFS[index+3];if(S[def.k]){S.cash+=5000;$('eggResult').textContent='Doublon : '+def.name+' · 5 000 $ reçus !';}else{S[def.k]=1;$('eggResult').textContent='🎉 Incroyable ! Tu as obtenu : '+def.name+' !';}save();updateHUD();updateEggUI();}
+function updateEggUI(){if($('eggCount'))$('eggCount').textContent='Œufs disponibles : '+S.eggs;if($('buyEgg'))$('buyEgg').disabled=S.cash<2500;if($('baseEggInfo'))$('baseEggInfo').textContent='Œufs dans le sac : '+S.eggs+' · Œufs posés dans la base : '+S.placedEggs;if($('placeBaseEgg'))$('placeBaseEgg').disabled=S.eggs<1;if($('hatchBaseEgg'))$('hatchBaseEgg').disabled=S.placedEggs<1;}
+function hatchEgg(){if(S.eggs<1){$('eggResult').textContent='Aucun œuf disponible à faire éclore.';return;}S.eggs--;const weights=[69,25,5,1,0.5,0.3,0.15,0.05];if(activeGlobalEvent&&activeGlobalEvent.kind==='chance'){const luck=Number(activeGlobalEvent.multiplier)||4;for(let i=3;i<weights.length;i++)weights[i]*=luck;}if(S.p5)for(let i=3;i<weights.length;i++)weights[i]*=1.25;if(S.p8)for(let i=3;i<weights.length;i++)weights[i]*=1.5;const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,index=0;for(;index<weights.length-1;index++){roll-=weights[index];if(roll<=0)break;}const def=PET_DEFS[index+3];if(S[def.k]){S.cash+=5000;$('eggResult').textContent='Doublon : '+def.name+' · 5 000 $ reçus !';}else{S[def.k]=1;$('eggResult').textContent='🎉 Incroyable ! Tu as obtenu : '+def.name+' !';}save();updateHUD();updateEggUI();}
 $('buyEgg').addEventListener('click',()=>{if(S.cash<2500)return;S.cash-=2500;S.eggs++;save();updateHUD();updateEggUI();$('eggResult').textContent='Un œuf a été ajouté à ton inventaire.';});
-$('openEgg').addEventListener('click',hatchEgg);
+$('placeBaseEgg').addEventListener('click',()=>{if(S.eggs<1)return;S.eggs--;S.placedEggs++;save();updateEggUI();$('baseStatus').textContent='🥚 Ton œuf est posé dans la base. Tu peux maintenant le faire éclore !';});
+$('hatchBaseEgg').addEventListener('click',()=>{if(S.placedEggs<1)return;S.placedEggs--;hatchEgg();$('baseStatus').textContent=$('eggResult').textContent;save();updateEggUI();});
+$('closeBase').addEventListener('click',()=> $('baseBox').classList.remove('open'));
+$('baseBox').addEventListener('click',e=>{if(e.target.id==='baseBox')$('baseBox').classList.remove('open');});
 $('list').addEventListener('click', e=>{
   const up=e.target.closest('.petUpgrade');if(up){const k=up.dataset.pet,cost=petLevelCost(k);if(!S[k]||S.cash<cost)return;S.cash-=cost;S.petLevels[k]=petLevel(k)+1;save();renderShop();updateHUD();return;}
   const b=e.target.closest('.buy');if(!b)return;const it=ALL_ITEMS.find(i=>i.k===b.dataset.k);if(!it)return;const l=S[it.k]||0,x=info(it,l);if(!x||S.cash<x.cost)return;S.cash-=x.cost;S[it.k]++;
@@ -544,14 +567,17 @@ $('list').addEventListener('click', e=>{
 });
 $('objectsTab').addEventListener('click',()=>{shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();});
 $('passesTab').addEventListener('click',()=>{shopTab="passes";$('passesTab').classList.add("active");$('objectsTab').classList.remove("active");$('shopNote').textContent="Tes trois Game Pass sont réunis ici. Ils restent identiques.";renderShop();});
-$('shopBtn').addEventListener('click', ()=>{ shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop(); $('shop').classList.add('open'); shopOpen=true; });
+function openShop(){shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();$('shop').classList.add('open');shopOpen=true;}
+$('shopBtn').addEventListener('click',openShop);
+$('worldShopBtn').addEventListener('click',openShop);
+$('worldBaseBtn').addEventListener('click',()=>{$('baseBox').classList.add('open');renderBasePets();updateEggUI();});
 const closeShop=()=>{ $('shop').classList.remove('open'); shopOpen=false; };
 $('closeShop').addEventListener('click', closeShop);
 $('shop').addEventListener('click', e=>{ if(e.target.id==='shop') closeShop(); });
 let armed=false;
 $('reset').addEventListener('click', ()=>{
   if(!armed){ armed=true; $('reset').textContent='Cliquer encore pour CONFIRMER'; setTimeout(()=>{armed=false;$('reset').textContent='Réinitialiser la sauvegarde';},3000); return; }
-  S={...DEF}; localStorage.removeItem(SAVE_KEY); applyAll(); renderShop(); updateHUD(); armed=false; $('reset').textContent='Réinitialiser la sauvegarde';
+  S={...DEF}; localStorage.removeItem(SAVE_KEY); applyAll(); renderShop(); renderBasePets(); updateHUD(); armed=false; $('reset').textContent='Réinitialiser la sauvegarde';
 });
 
 // ---------- Jeu ----------
@@ -630,7 +656,7 @@ function update(dt){
   char.rotation.y=facing;
 
   pets.forEach((p,i)=>{
-    p.g.visible=!!S[p.k]; if(!p.g.visible) return;
+    p.g.visible=!!S[p.k]&&S.equippedPets.includes(p.k); if(!p.g.visible) return;
     const tx2=px-Math.sin(facing)*(1.6+i*0.8), tz2=pz-Math.cos(facing)*(1.6+i*0.8);
     p.x+=(tx2-p.x)*Math.min(1,dt*3); p.z+=(tz2-p.z)*Math.min(1,dt*3);
     p.g.position.set(p.x,Math.abs(Math.sin(T*8+i))*0.1,p.z); p.g.rotation.y=facing;
@@ -686,6 +712,8 @@ function update(dt){
   camDes.set(tx+Math.sin(yaw)*cp*dist, ty+sp2*dist, tz+Math.cos(yaw)*cp*dist);
   camera.position.lerp(camDes, 1-Math.exp(-dt*9));
   camera.lookAt(tgtV);
+  const placeMarker=(id,x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);const el=$(id);if(!el)return;const visible=v.z<1&&v.z>-1&&v.x>-1.2&&v.x<1.2&&v.y>-1.2&&v.y<1.2;el.style.display=visible?'block':'none';if(visible)el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;};
+  placeMarker('worldShopBtn',0,8,39);placeMarker('worldBaseBtn',-60,5,66);
 
   barriers.forEach(br=>{
     const open=zoneOpen(br.b); br.wall.visible=!open;
@@ -709,7 +737,7 @@ function frame(now){
   renderer.render(scene,camera);
 }
 camera.position.set(px,5,pz+8); camera.lookAt(px,1,pz);
-updateHUD();refreshDecorations();renderDecorPanel();
+updateHUD();refreshDecorations();renderDecorPanel();renderBasePets();updateEggUI();
 requestAnimationFrame(frame);
 }
 </script>

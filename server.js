@@ -25,6 +25,19 @@ CREATE TABLE IF NOT EXISTS sessions (
   player_id INTEGER NOT NULL REFERENCES players(id),
   created_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS global_events (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  kind TEXT NOT NULL,
+  message TEXT NOT NULL,
+  multiplier REAL NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS global_commands (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  kind TEXT NOT NULL,
+  value INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
 `);
 
 const q = {
@@ -162,9 +175,12 @@ const server = http.createServer(async (req, res) => {
       return send(res, 400, { error: 'action_inconnue' });
     }
     if (req.method === 'GET' && url.pathname === '/api/commands') {
-      const after = Math.max(0, Math.floor(Number(url.searchParams.get('after')) || 0));
+      const rawAfter = url.searchParams.get('after');
+      const latest = Number(db.prepare('SELECT COALESCE(MAX(id),0) AS id FROM global_commands').get().id);
+      if (rawAfter === null) return send(res, 200, { commands: [], latest });
+      const after = Math.max(0, Math.floor(Number(rawAfter) || 0));
       const commands = db.prepare('SELECT id,kind,value FROM global_commands WHERE id>? ORDER BY id LIMIT 100').all(after);
-      return send(res, 200, { commands });
+      return send(res, 200, { commands, latest });
     }
     if (req.method === 'GET' && url.pathname === '/api/event') {
       let event = db.prepare('SELECT kind,message,multiplier,expires_at FROM global_events WHERE id=1').get();

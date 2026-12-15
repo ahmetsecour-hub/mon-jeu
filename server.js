@@ -76,9 +76,9 @@ function newSession(playerId) {
 
 // Valeurs de sauvegarde autorisées (le reste est ignoré).
 const PET_FIELDS = Array.from({ length: 11 }, (_, i) => 'p' + i);
-const NUM_FIELDS = ['cash', 'cuts', 'level', 'xp', 'speed', 'gain', 'mult', 'regrow', 'mower', 'outfit', 'eggs', 'placedEggs', ...PET_FIELDS];
-const LIMITS = { cash: 1e12, cuts: 1e12, level: 200, xp: 1e9, speed: 10, gain: 20, mult: 10, regrow: 6, mower: 3, outfit: 3, eggs: 1000000, placedEggs: 1000000, ...Object.fromEntries(PET_FIELDS.map(k => [k, 1])) };
-function defaultSave() { return { cash: 0, cuts: 0, level: 1, xp: 0, speed: 0, gain: 0, mult: 0, regrow: 0, mower: 0, outfit: 0, eggs: 0, placedEggs: 0, equippedPets: [], ...Object.fromEntries(PET_FIELDS.map(k => [k, 0])) }; }
+const NUM_FIELDS = ['cash', 'cuts', 'level', 'xp', 'speed', 'gain', 'mult', 'regrow', 'mower', 'outfit', 'eggs', 'placedEggs', 'baseLevel', ...PET_FIELDS];
+const LIMITS = { cash: 1e12, cuts: 1e12, level: 200, xp: 1e9, speed: 10, gain: 20, mult: 10, regrow: 6, mower: 3, outfit: 3, eggs: 1000000, placedEggs: 1000000, baseLevel: 3, ...Object.fromEntries(PET_FIELDS.map(k => [k, 1])) };
+function defaultSave() { return { cash: 0, cuts: 0, level: 1, xp: 0, speed: 0, gain: 0, mult: 0, regrow: 0, mower: 0, outfit: 0, eggs: 0, placedEggs: 0, baseLevel: 1, equippedPets: [], ...Object.fromEntries(PET_FIELDS.map(k => [k, 0])) }; }
 function sanitizeSave(input) {
   const out = defaultSave();
   for (const k of NUM_FIELDS) {

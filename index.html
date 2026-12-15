@@ -317,7 +317,7 @@ const safeBoard=new THREE.Group();
 const boardBack=new THREE.Mesh(new THREE.BoxGeometry(26,5,.7),new THREE.MeshStandardMaterial({color:0x155c43,roughness:.6}));boardBack.position.y=8;safeBoard.add(boardBack);
 const boardFace=new THREE.Mesh(new THREE.PlaneGeometry(24,3.8),new THREE.MeshBasicMaterial({map:signTexture('ZONE DE SÉCURITÉ','#155c43'),side:THREE.DoubleSide}));boardFace.position.set(0,8,.38);safeBoard.add(boardFace);
 for(const x of [-10,10]){const post=new THREE.Mesh(new THREE.BoxGeometry(.8,8,.8),safeEdgeMat);post.position.set(x,4,0);safeBoard.add(post);}
-safeBoard.position.set(0,0,-61.3);scene.add(safeBoard);
+safeBoard.position.set(0,0,-62.4);scene.add(safeBoard);
 const speedPad=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.5,.35,32),new THREE.MeshStandardMaterial({color:0x32d17b,emissive:0x0d6737,emissiveIntensity:.7,roughness:.35}));speedPad.position.set(18,.35,-69);scene.add(speedPad);
 const speedRing=new THREE.Mesh(new THREE.TorusGeometry(2.6,.18,8,32),new THREE.MeshStandardMaterial({color:0xc8ff67,emissive:0x4b9e20,emissiveIntensity:.8}));speedRing.rotation.x=Math.PI/2;speedRing.position.set(18,.65,-69);scene.add(speedRing);
 for(let i=0;i<24;i++){ tree(-74+Math.random()*82,-32+Math.random()*64); }
@@ -627,7 +627,7 @@ const camDes=new THREE.Vector3(), tgtV=new THREE.Vector3();
 function updateHUD(){
   $('cash').textContent = fmt(S.cash)+' $';
   $('lvlTxt').textContent = 'Niveau '+S.level; $('xpfill').style.width = (100*S.xp/xpNeed()).toFixed(1)+'%';
-  $('stats').textContent = `Coupes : ${fmt(S.cuts)} · ${MOWERS[S.mower].n} · Zone : ${ZNAME[zoneOf({ix:Math.floor((px+HW)/CS)})]} · Œufs : ${S.eggs}`; if(typeof updateEggUI==='function')updateEggUI();
+  $('stats').textContent = `Coupes : ${fmt(S.cuts)} · ${MOWERS[S.mower].n} · Zone : ${ZNAME[zoneOf({ix:Math.floor((px+HW)/CS)})]} · Œufs : ${S.eggs}`; if(typeof updateEggUI==='function')updateEggUI();if(typeof updateBaseUI==='function')updateBaseUI();
 }
 function flash(){
   if(flashing) return;

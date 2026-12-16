@@ -36,16 +36,16 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .adminAction{display:block;width:100%;background:#2463a6;color:white;font-weight:700;border:0!important}
 #adminStatus{font-size:13px;color:#245b2b;min-height:20px;margin-top:8px}
 #eventBanner{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:50%;transform:translateX(-50%);background:#6d3fc0;color:#fff;padding:8px 13px;border-radius:12px;font-weight:800;display:none;z-index:5;pointer-events:none;white-space:nowrap;max-width:92vw;font-size:13px;text-align:center}
-#shopBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;background:#f39c12;color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#shopBtn{background:#f39c12}.leftTool,.rightTool{position:absolute;z-index:6;color:#fff;font-weight:800;padding:8px 10px;border-radius:11px;box-shadow:0 4px 12px #0004;font-size:12px;max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.leftTool{left:10px}.rightTool{right:10px}.leftTool:nth-of-type(1){top:calc(env(safe-area-inset-top,0px) + 110px)}#shopBtn{top:calc(env(safe-area-inset-top,0px) + 110px)}#objectBtn{top:calc(env(safe-area-inset-top,0px) + 151px);background:#8e5bb7}#inventoryBtn{top:calc(env(safe-area-inset-top,0px) + 192px);background:#247c69}#indexAnimalsBtn{top:calc(env(safe-area-inset-top,0px) + 233px);background:#2866a8}#indexMowersBtn{top:calc(env(safe-area-inset-top,0px) + 274px);background:#456d9b}#adminBtn{top:calc(env(safe-area-inset-top,0px) + 14px);background:#34495e}#eventsBtn{top:calc(env(safe-area-inset-top,0px) + 55px);background:#7c4ab3}#adminCommandsBtn{top:calc(env(safe-area-inset-top,0px) + 96px);background:#2866a8}#quantityBtn{top:calc(env(safe-area-inset-top,0px) + 137px);background:#b27a20}#administratorBtn{top:calc(env(safe-area-inset-top,0px) + 178px);background:#b23b3b}#accountBox{z-index:60}#accountBox .accountPanel{width:min(420px,94vw)}#accountBox input,#administratorBox input,#administratorBox select,#quantityBox input{box-sizing:border-box;width:100%;padding:11px;border:1px solid #ccd5df;border-radius:9px;margin:5px 0 10px;font:inherit}#accountBox label,#administratorBox label,#quantityBox label{display:block;font-weight:800;font-size:13px;margin-top:8px}#accountBox .accountActions{display:flex;gap:8px;flex-wrap:wrap}#accountBox button{padding:11px 14px;border-radius:10px;background:#2878b8;color:#fff;font-weight:800}#accountStatus,#playersStatus,#quantityStatus{padding:9px;margin-top:10px;min-height:18px;background:#eaf1f7;border-radius:8px;color:#24384a;font-size:13px}#administratorBox,#quantityBox{z-index:35}
 #joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 #jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:96px;height:96px;border-radius:50%;background:rgba(255,200,40,.9);color:#333;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none}
 #jump:active{transform:scale(.93)}
-#interact{position:absolute;right:36px;bottom:calc(env(safe-area-inset-bottom,0px) + 132px);background:#2878b8;color:#fff;font-weight:900;padding:12px 16px;border-radius:14px;box-shadow:0 4px 12px #0004}#interact:active{transform:scale(.95)}
+
 .pop{position:absolute;left:0;top:0;font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);font-size:16px;white-space:nowrap;animation:rise .9s forwards;pointer-events:none}
 .pop.gold{color:#ffd54a;font-size:20px}
 @keyframes rise{to{opacity:0;margin-top:-50px}}
-#inventoryBtn,#indexBtn{position:absolute;right:14px;color:#fff;font-weight:800;padding:9px 13px;border-radius:12px;box-shadow:0 4px 12px #0004}#inventoryBtn{top:calc(env(safe-area-inset-top,0px) + 72px);background:#247c69}#indexBtn{top:calc(env(safe-area-inset-top,0px) + 128px);background:#2866a8}.modalBox{position:fixed;inset:0;background:#05121eae;display:none;align-items:center;justify-content:center;z-index:20;padding:12px;box-sizing:border-box}.modalBox.open{display:flex}.modalPanel{background:linear-gradient(145deg,#fff,#edf6ff);color:#1d2b3a;width:min(520px,96vw);max-height:86vh;overflow:auto;border-radius:22px;padding:17px;box-sizing:border-box}.tabs{display:flex;gap:8px;margin:14px 0}.tab{flex:1;background:#dce9f4;color:#24415b;border-radius:12px;padding:10px;font-weight:800}.tab.active{background:#247c69;color:#fff}.invCard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 5px;border-bottom:1px solid #dce5ec}.invCard small{display:block;color:#63788b;margin-top:3px}.invAction{background:#247c69;color:white;border-radius:10px;padding:8px 11px;font-weight:800}.invAction:disabled{opacity:.4}.indexGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.indexCard{background:#f0f5f8;border:1px solid #dce5ec;border-radius:12px;padding:11px}.indexCard.locked{opacity:.55;filter:grayscale(1)}#shop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;pointer-events:auto}
+#paidShopBtn{top:calc(env(safe-area-inset-top,0px) + 192px);background:#9862c5}#inventoryBtn{top:calc(env(safe-area-inset-top,0px) + 233px);background:#247c69}#indexAnimalsBtn{top:calc(env(safe-area-inset-top,0px) + 274px);background:#2866a8}#indexMowersBtn{top:calc(env(safe-area-inset-top,0px) + 315px);background:#456d9b}.modalBox{position:fixed;inset:0;background:#05121eae;display:none;align-items:center;justify-content:center;z-index:20;padding:12px;box-sizing:border-box}.modalBox.open{display:flex}.modalPanel{background:linear-gradient(145deg,#fff,#edf6ff);color:#1d2b3a;width:min(520px,96vw);max-height:86vh;overflow:auto;border-radius:22px;padding:17px;box-sizing:border-box}.tabs{display:flex;gap:8px;margin:14px 0}.tab{flex:1;background:#dce9f4;color:#24415b;border-radius:12px;padding:10px;font-weight:800}.tab.active{background:#247c69;color:#fff}.invCard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 5px;border-bottom:1px solid #dce5ec}.invCard small{display:block;color:#63788b;margin-top:3px}.invAction{background:#247c69;color:white;border-radius:10px;padding:8px 11px;font-weight:800}.invAction:disabled{opacity:.4}.indexGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.indexCard{background:#f0f5f8;border:1px solid #dce5ec;border-radius:12px;padding:11px}.indexCard.locked{opacity:.55;filter:grayscale(1)}#shop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;pointer-events:auto}
 #shop.open{display:flex}
 #panel{background:linear-gradient(150deg,#fff,#f0f7ff);color:#1d2b3a;width:min(480px,94vw);max-height:88vh;overflow:auto;border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:19px 20px;box-sizing:border-box;box-shadow:0 22px 65px rgba(0,0,0,.3)}
 #panel h2{font-size:24px;color:#18324b}
@@ -65,6 +65,23 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .buy{background:#2ecc71;color:#fff;padding:9px 12px;border-radius:10px;font-weight:700;white-space:nowrap}
 .buy:disabled{background:#bbb}
 #reset{margin-top:16px;background:#fdecea;color:#c0392b;padding:9px;border-radius:10px;width:100%;font-weight:700}
+
+/* Finition des panneaux : ouverture fluide, profondeur et états interactifs. */
+@keyframes panelEnter{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+#adminBox.open #adminPanel,#administratorBox.open .modalPanel,#quantityBox.open .modalPanel,#accountBox.open .modalPanel{animation:panelEnter .22s ease-out}
+#adminBox{background:radial-gradient(circle at 50% 12%,rgba(36,123,180,.32),rgba(3,10,20,.88))}
+#adminPanel{background:linear-gradient(145deg,#101d32 0%,#1d3554 55%,#263d5a 100%);border:1px solid rgba(135,196,255,.35);box-shadow:0 24px 80px rgba(0,0,0,.58),inset 0 1px rgba(255,255,255,.1)}
+#adminPanel h2,#administratorBox h2,#quantityBox h2{font-weight:900;letter-spacing:.3px}
+#adminPanel h3{margin:20px 0 8px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.16);color:#9edbff}
+#adminPanel .adminAction,#administratorBox .adminAction,#quantityBox .adminAction{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;background:linear-gradient(105deg,#176dc0,#249db8);box-shadow:0 5px 16px rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.16)!important}
+#adminPanel .adminAction:hover,#administratorBox .adminAction:hover,#quantityBox .adminAction:hover{filter:brightness(1.13);transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#adminPanel .adminAction:active,#administratorBox .adminAction:active,#quantityBox .adminAction:active{transform:scale(.985)}
+#administratorBox .modalPanel,#quantityBox .modalPanel{background:linear-gradient(145deg,#17263b,#243b55);color:#f4f8ff;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 70px rgba(0,0,0,.48)}
+#administratorBox p,#quantityBox p{color:#c8d6e8}
+#administratorBox label,#quantityBox label{color:#c8d6e8}
+.leftTool,.rightTool{transition:transform .15s ease,filter .15s ease}
+.leftTool:active,.rightTool:active{transform:scale(.96);filter:brightness(1.15)}
+@media(max-width:420px){.leftTool,.rightTool{font-size:11px;padding:7px 8px;max-width:132px}.leftTool{left:7px}.rightTool{right:7px}#lvl{min-width:105px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -73,17 +90,31 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <div id="cash">0 $</div>
   <div id="stats"></div>
   <div id="lvl"><span id="lvlTxt">Niveau 1</span><div id="xpbar"><div id="xpfill"></div></div></div>
-  <button id="shopBtn">🛒 Boutique</button><button id="inventoryBtn">🎒 Inventaire</button><button id="indexBtn">📖 Index</button>
-  <button id="adminBtn">⚙ Admin</button>
+  <button id="shopBtn" class="leftTool">🛒 Boutique</button>
+  <button id="objectBtn" class="leftTool">🎁 Objets</button>
+  <button id="paidShopBtn" class="leftTool">💎 Game Pass</button>
+  <button id="inventoryBtn" class="leftTool">🎒 Inventaire</button>
+  <button id="indexAnimalsBtn" class="leftTool">🐾 Index animaux</button>
+  <button id="indexMowersBtn" class="leftTool">🚜 Index tondeuses</button>
+  <button id="adminBtn" class="rightTool" style="display:none">⚡ Admin Abuse</button>
+  <button id="eventsBtn" class="rightTool" style="display:none">🎉 Événements</button>
+  <button id="adminCommandsBtn" class="rightTool" style="display:none">🛠 Commandes Admin</button>
+  <button id="quantityBtn" class="rightTool" style="display:none">👑 QUANTITÉ</button>
+  <button id="administratorBtn" class="rightTool" style="display:none">🛡 Administrateur</button>
   <div id="hint">ZQSD / flèches pour marcher · Espace pour sauter · glisser pour tourner</div>
   <div id="joy"><div id="knob"></div></div>
-  <button id="jump">SAUTER</button><button id="interact">F · INTERAGIR</button>
+  <button id="jump">SAUTER</button>
   <div id="eventBanner"></div>
 </div>
-<div id="inventoryBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>🎒 Inventaire</h2><button id="inventoryClose">✕</button></div><div class="tabs"><button class="tab active" data-tab="animals">🐾 Animaux</button><button class="tab" data-tab="mowers">🚜 Tondeuses</button></div><div id="inventoryContent"></div></div></div><div id="indexBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>📖 Index</h2><button id="indexClose">✕</button></div><div id="indexContent"></div></div></div><div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Envoyer l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal (surcheaté)</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option><option value="aigle_royal">Aigle royal (exclusif)</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les 8 nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
+<div id="accountBox" class="modalBox open"><div class="modalPanel accountPanel"><h2>🎮 Compte joueur</h2><p>Connecte-toi ou crée un compte pour sauvegarder ta progression sur le serveur.</p><label for="accountPseudo">Pseudo</label><input id="accountPseudo" maxlength="16" autocomplete="username" placeholder="Ton pseudo"><label for="accountPassword">Mot de passe</label><input id="accountPassword" type="password" minlength="8" autocomplete="current-password" placeholder="8 caractères minimum"><div class="accountActions"><button id="accountLogin">Se connecter</button><button id="accountRegister">Créer un compte</button></div><div id="accountStatus" role="status"></div></div></div>
+<div id="inventoryBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>🎒 Inventaire</h2><button id="inventoryClose">✕</button></div><div class="tabs"><button class="tab active" data-tab="animals">🐾 Animaux</button><button class="tab" data-tab="mowers">🚜 Tondeuses</button></div><div id="inventoryContent"></div></div></div>
+<div id="indexBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>📖 Index</h2><button id="indexClose">✕</button></div><div id="indexContent"></div></div></div>
+<div id="adminBox"><div id="adminPanel"><div class="head"><h2>⚡ Admin Abuse</h2><button id="adminClose">✕</button></div><p>Commandes et événements réservés au propriétaire.</p><h3>Commandes Admin</h3><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option><option value="aigle_royal">Aigle royal</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><h3>Événements</h3><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
+<div id="administratorBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>🛡 Panneau Administrateur</h2><button id="administratorClose">✕</button></div><p>Gestion des joueurs et des bannissements.</p><button id="refreshPlayers" class="adminAction">Actualiser les joueurs</button><label for="playerSelect">Joueur</label><select id="playerSelect"></select><label for="banDuration">Durée du bannissement</label><select id="banDuration"><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="60">1 heure</option><option value="180">3 heures</option><option value="1440">24 heures</option><option value="0">Permanent</option></select><label for="banReason">Motif</label><input id="banReason" maxlength="300" placeholder="Motif du bannissement"><button id="banPlayer" class="adminAction">⛔ Bannir le joueur</button><button id="unbanPlayer" class="adminAction">Débannir le joueur</button><div id="playersStatus"></div></div></div>
+<div id="quantityBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>👑 QUANTITÉ</h2><button id="quantityClose">✕</button></div><p>Panneau personnel du propriétaire.</p><label for="quantityCash">Argent à ajouter</label><input id="quantityCash" type="number" min="0" value="0"><button id="quantityAddCash" class="adminAction">Ajouter l’argent</button><label for="quantityEggs">Œufs à ajouter</label><input id="quantityEggs" type="number" min="0" value="0"><button id="quantityAddEggs" class="adminAction">Ajouter les œufs</button><label for="quantityLevel">Niveau (1 à 100 000)</label><input id="quantityLevel" type="number" min="1" max="100000" value="1"><button id="quantitySetLevel" class="adminAction">Modifier le niveau</button><button id="quantityPets" class="adminAction">Débloquer tous les animaux</button><button id="quantityMowers" class="adminAction">Débloquer toutes les tondeuses</button><button id="quantityItems" class="adminAction">Débloquer objets et équipements</button><div id="quantityStatus"></div></div></div>
 <div id="shop">
   <div id="panel">
-    <div class="head"><h2>Boutique</h2><button id="closeShop">✕</button></div>
+    <div class="head"><h2 id="shopTitle">Boutique principale</h2><button id="closeShop">✕</button></div>
     <div id="list"></div>
     <div id="eggBox" style="margin-top:16px;padding:12px;background:#fff8df;border-radius:12px"><h3 style="margin-top:0">🥚 Œufs mystères</h3><div id="eggCount" class="s">Œufs : 0</div><button class="buy" id="buyEgg">Acheter un œuf · 2 500 $</button> <button class="buy" id="openEgg">Ouvrir un œuf</button><div id="eggResult" class="s" style="margin-top:8px"></div></div>
     <button id="reset">Réinitialiser la sauvegarde</button>
@@ -94,10 +125,70 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 function boot(){
 const $ = id => document.getElementById(id);
 const adminBox=$('adminBox');
-$('adminBtn').addEventListener('click', async()=>{ const btn=$('adminBtn'); try { if(!adminToken){ const key=prompt('Entre ta clé administrateur.'); if(!key) return; btn.disabled=true; btn.textContent='Connexion…'; const d=await apiCall('/api/admin/login',{key:key.trim()}); adminToken=d.token; sessionStorage.setItem('tondeuse-admin-session',adminToken); } $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.'; adminBox.classList.add('open'); } catch(e){ adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Clé incorrecte. Vérifie les chiffres et réessaie.':e.message); } finally{btn.disabled=false;btn.textContent='⚙ Admin';} });
+async function ensureAdminSession(){
+  if(adminToken){
+    try{await apiCall('/api/admin/players',null,adminToken);return true;}
+    catch(e){adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');}
+  }
+  const key=prompt('Entre le même code secret que ton panneau propriétaire.');
+  if(!key) return false;
+  const data=await apiCall('/api/admin/login',{key:key.trim()},playerToken);
+  adminToken=data.token; sessionStorage.setItem('tondeuse-admin-session',adminToken);
+  return true;
+}
+$('adminBtn').addEventListener('click', async()=>{try{if(await ensureAdminSession()){ $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.';adminBox.classList.add('open');}}catch(e){adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='proprietaire_uniquement'?'Accès réservé au compte propriétaire.':e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Code incorrect.':e.message);}});
+$('eventsBtn').addEventListener('click',async()=>{try{if(await ensureAdminSession()){adminBox.classList.add('open');$('adminEvent').scrollIntoView({block:'center'});}}catch(e){alert(e.message);}});
+$('adminCommandsBtn').addEventListener('click',async()=>{try{if(await ensureAdminSession()){adminBox.classList.add('open');$('adminPet').scrollIntoView({block:'center'});}}catch(e){alert(e.message);}});
+$('administratorBtn').addEventListener('click',async()=>{try{if(await ensureAdminSession()){$('administratorBox').classList.add('open');await refreshPlayers();}}catch(e){alert(e.message);}});
+$('quantityBtn').addEventListener('click',async()=>{try{if(await ensureAdminSession())$('quantityBox').classList.add('open');}catch(e){alert(e.message);}});
+$('administratorClose').addEventListener('click',()=>$('administratorBox').classList.remove('open'));
+$('quantityClose').addEventListener('click',()=>$('quantityBox').classList.remove('open'));
+async function refreshPlayers(){
+  $('playersStatus').textContent='Chargement des joueurs…';
+  try{
+    const data=await apiCall('/api/admin/players',null,adminToken);
+    const select=$('playerSelect');select.innerHTML='';
+    for(const p of data.players){
+      const o=document.createElement('option');o.value=p.id;
+      o.textContent=p.pseudo+(p.online?' · En ligne':' · Hors ligne')+(p.banned?' · BANNI':'');
+      o.dataset.banned=p.banned?'1':'0';o.dataset.reason=p.reason||'';o.dataset.expiresAt=p.expiresAt||'';
+      select.appendChild(o);
+    }
+    $('playersStatus').textContent=data.players.length+' joueur(s) enregistré(s).';
+  }catch(e){$('playersStatus').textContent=e.message;}
+}
+$('refreshPlayers').addEventListener('click',refreshPlayers);
+$('playerSelect').addEventListener('change',()=>{
+  const option=$('playerSelect').selectedOptions[0];
+  if(option&&option.dataset.banned==='1'){
+    const expiry=option.dataset.expiresAt?new Date(Number(option.dataset.expiresAt)).toLocaleString('fr-FR'):'Permanent';
+    $('playersStatus').textContent='Motif du bannissement : '+option.dataset.reason+' · Fin : '+expiry;
+  }
+});
+$('banPlayer').addEventListener('click',async()=>{
+  const playerId=Number($('playerSelect').value),reason=$('banReason').value.trim(),minutes=Number($('banDuration').value);
+  if(!playerId||!reason){$('playersStatus').textContent='Choisis un joueur et indique un motif.';return;}
+  try{const d=await apiCall('/api/admin/ban',{playerId,minutes,reason},adminToken);$('playersStatus').textContent=d.message;await refreshPlayers();}
+  catch(e){$('playersStatus').textContent=e.message;}
+});
+$('unbanPlayer').addEventListener('click',async()=>{
+  const playerId=Number($('playerSelect').value);if(!playerId)return;
+  try{const d=await apiCall('/api/admin/unban',{playerId},adminToken);$('playersStatus').textContent=d.message;await refreshPlayers();}
+  catch(e){$('playersStatus').textContent=e.message;}
+});
+async function quantityAction(body){
+  $('quantityStatus').textContent='Mise à jour…';
+  try{const d=await apiCall('/api/owner/action',body,adminToken);Object.assign(S,d.save);S.placedPets=Array.isArray(S.placedPets)?S.placedPets:[];save();updateHUD();renderShop();renderIndex();renderInventory();$('quantityStatus').textContent='✓ Quantités mises à jour.';}
+  catch(e){$('quantityStatus').textContent=e.message;}
+}
+$('quantityAddCash').addEventListener('click',()=>quantityAction({action:'add_cash',amount:$('quantityCash').value}));
+$('quantityAddEggs').addEventListener('click',()=>quantityAction({action:'add_eggs',amount:$('quantityEggs').value}));
+$('quantitySetLevel').addEventListener('click',()=>quantityAction({action:'set_level',level:$('quantityLevel').value}));
+$('quantityPets').addEventListener('click',()=>quantityAction({action:'unlock_all_pets'}));
+$('quantityMowers').addEventListener('click',()=>quantityAction({action:'unlock_all_mowers'}));
+$('quantityItems').addEventListener('click',()=>quantityAction({action:'unlock_all_items'}));
 $('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));
 async function adminAction(body){ const buttons=[...$('adminPanel').querySelectorAll('.adminAction')];buttons.forEach(b=>b.disabled=true);$('adminStatus').textContent='⏳ Envoi de la commande…';try{ const d=await apiCall('/api/admin/action',body,adminToken);$('adminStatus').textContent='✓ '+d.message+(Number.isFinite(d.affected)?' ('+d.affected+' comptes enregistrés)':'');await syncAdminCommands();await refreshGlobalEvent(); }catch(e){$('adminStatus').textContent='⚠ '+e.message;if(e.message==='admin_non_connecte'){adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');}}finally{buttons.forEach(b=>b.disabled=false);} }
-$('giveCash').addEventListener('click',()=>adminAction({action:'give_cash',amount:$('adminAmount').value}));
 $('givePet').addEventListener('click',()=>adminAction({action:'give_pet',pet:$('adminPet').value}));
 $('giveAllPets').addEventListener('click',()=>adminAction({action:'give_all_new_pets'}));
 $('giveEggs').addEventListener('click',()=>adminAction({action:'give_eggs',amount:$('adminEggAmount').value}));
@@ -106,6 +197,64 @@ $('stopEvent').addEventListener('click',()=>adminAction({action:'stop_event'}));
 const SAVE_KEY = 'tondeuse3d-v1';
 let adminToken = sessionStorage.getItem('tondeuse-admin-session') || null, activeGlobalEvent = null;
 const apiCall = async (url, body, token) => { let last; for(let attempt=0;attempt<2;attempt++){ try{ const ctl=new AbortController(); const timer=setTimeout(()=>ctl.abort(),12000); const r=await fetch(url,{method:body?'POST':'GET',signal:ctl.signal,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}); clearTimeout(timer); let d; try{d=await r.json();}catch(e){throw new Error('Réponse serveur illisible');} if(!r.ok) throw new Error(d.error||('Erreur HTTP '+r.status)); return d; }catch(e){last=e;if(attempt===0 && (e.name==='AbortError'||e instanceof TypeError)){await new Promise(r=>setTimeout(r,900));continue;}break;} } throw new Error(last&&last.name==='AbortError'?'Le serveur met trop de temps à répondre. Réessaie.':last&&last.message==='Failed to fetch'?'Connexion au serveur impossible. Vérifie Internet puis réessaie.':(last&&last.message)||'Erreur réseau'); };
+let playerToken = localStorage.getItem('tondeuse-player-token') || null;
+let playerPseudo = localStorage.getItem('tondeuse-player-pseudo') || '';
+let accountOpen = true;
+let saveRemoteTimer = null;
+async function saveRemoteNow(){
+  if(!playerToken) return;
+  try {
+    const response=await fetch('/api/save', { method:'PUT', headers:{'Content-Type':'application/json',Authorization:'Bearer '+playerToken}, body:JSON.stringify({save:S}), keepalive:true });
+    if(response.status===401){
+      playerToken=null;playerPseudo='';
+      localStorage.removeItem('tondeuse-player-token');localStorage.removeItem('tondeuse-player-pseudo');
+      sessionStorage.removeItem('tondeuse-admin-session');adminToken=null;
+      accountOpen=true;$('accountBox').classList.add('open');
+      $('accountStatus').textContent='Session terminée ou compte banni. Reconnecte-toi pour continuer.';
+    }
+  } catch(e) {}
+}
+async function prepareAccount(){
+  const box=$('accountBox');
+  if(!playerToken){ accountOpen=true; box.classList.add('open'); return; }
+  try {
+    const remote=await apiCall('/api/save',null,playerToken);
+    if(remote.hasSave){ Object.assign(S,remote.save); }
+    else { await saveRemoteNow(); }
+    S.placedPets=Array.isArray(S.placedPets)?S.placedPets:[];
+    localStorage.setItem(SAVE_KEY,JSON.stringify(S));
+    accountOpen=false; box.classList.remove('open');
+    const status=await apiCall('/api/owner/status',null,playerToken);
+    const owner=!!status.isOwner;
+    ['adminBtn','eventsBtn','adminCommandsBtn','quantityBtn','administratorBtn'].forEach(id=>$(id).style.display=owner?'block':'none');
+  } catch(e) {
+    playerToken=null; playerPseudo=''; localStorage.removeItem('tondeuse-player-token'); localStorage.removeItem('tondeuse-player-pseudo');
+    sessionStorage.removeItem('tondeuse-admin-session');
+    accountOpen=true; box.classList.add('open');
+    $('accountStatus').textContent='Session expirée ou compte indisponible. Connecte-toi à nouveau.';
+  }
+}
+async function accountAction(mode){
+  const pseudo=$('accountPseudo').value.trim(), password=$('accountPassword').value;
+  $('accountStatus').textContent='Connexion au serveur…';
+  $('accountLogin').disabled=$('accountRegister').disabled=true;
+  try{
+    const route=mode==='register'?'/api/register':'/api/login';
+    const data=await apiCall(route,{pseudo,password});
+    playerToken=data.token; playerPseudo=data.pseudo;
+    localStorage.setItem('tondeuse-player-token',playerToken);
+    localStorage.setItem('tondeuse-player-pseudo',playerPseudo);
+    sessionStorage.removeItem('tondeuse-admin-session');
+    adminToken=null;
+    await prepareAccount();
+    updateHUD(); renderShop(); renderInventory(); renderIndex();
+    $('accountPassword').value='';
+  }catch(e){ $('accountStatus').textContent=e.message==='compte_banni'?'Ce compte est temporairement banni.':e.message; }
+  finally{$('accountLogin').disabled=$('accountRegister').disabled=false;}
+}
+$('accountLogin').addEventListener('click',()=>accountAction('login'));
+$('accountRegister').addEventListener('click',()=>accountAction('register'));
+$('accountPassword').addEventListener('keydown',e=>{if(e.key==='Enter')accountAction('login');});
 async function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; updateEventBanner(); }catch(e){} }
 function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activeGlobalEvent){b.style.display='none';return;} const ms=Math.max(0,activeGlobalEvent.expires_at-Date.now()); const total=Math.ceil(ms/1000); const mm=String(Math.floor(total/60)).padStart(2,'0'), ss=String(total%60).padStart(2,'0'); const label=activeGlobalEvent.kind==='chance'?'🍀 Chance du serveur':activeGlobalEvent.kind==='herbe'?'🌱 Herbe rapide':'🎉 '+activeGlobalEvent.message; b.style.display=ms>0?'block':'none'; b.textContent=label+' x'+activeGlobalEvent.multiplier+' · '+mm+':'+ss; if(ms<=0) activeGlobalEvent=null; }
 setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
@@ -113,14 +262,17 @@ const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
 const commandSince = Date.now();
-async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'?since='+commandSince:'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(1e12,Number(S.cash||0)+Number(c.value||0)); else if(c.kind==='eggs') S.eggs=Math.min(1000000,Number(S.eggs||0)+Number(c.value||0)); else if(/^p(?:[0-9]|1[01])$/.test(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); if(typeof updateEggUI==='function') updateEggUI(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
+async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'?since='+commandSince:'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(Number.MAX_SAFE_INTEGER,Number(S.cash||0)+Number(c.value||0)); else if(c.kind==='eggs') S.eggs=Math.min(1000000,Number(S.eggs||0)+Number(c.value||0)); else if(/^p(?:[0-9]|1[01])$/.test(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); if(typeof updateEggUI==='function') updateEggUI(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
 setInterval(syncAdminCommands,5000); syncAdminCommands();
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e) {}
 S.placedPets=Array.isArray(S.placedPets)?S.placedPets:[];
-S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0));
-const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e) {} };
+S.level=Math.max(1,Math.min(100000,Math.floor(Number(S.level)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0));
+const save = () => {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e) {}
+  if(playerToken){ clearTimeout(saveRemoteTimer); saveRemoteTimer=setTimeout(saveRemoteNow,700); }
+};
 setInterval(save, 5000);
-addEventListener('pagehide', save);
+addEventListener('pagehide',()=>{save();saveRemoteNow();});
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 const fmt = n => Math.floor(n).toLocaleString('fr-FR');
 
@@ -158,8 +310,8 @@ const SHOP = [
   ]},
   {cat:'Visuel', items:[{k:'outfit', t:OUTFITS, label:'Tenue'}]},
   {cat:'Game Pass · achats avec ton Cash', items:[
-    {k:'pass4',n:'Aigle royal',max:1,c:()=>2000000,d:()=> 'Animal exclusif avec couronne + 100 000 $ offerts'},
-    {k:'pass5',n:'VIP',max:1,c:()=>1000000,d:()=> 'Tondeuse +50 % de portée et efficacité de coupe doublée'}
+    {k:'pass4',n:'Aigle royal',max:1,c:()=>2000000000000,d:()=> 'Aigle exclusif avec couronne + 10 000 000 000 000 $ offerts'},
+    {k:'pass5',n:'VIP',max:1,c:()=>1000000000000,d:()=> 'Tondeuse améliorée de 50 %, efficacité de coupe doublée + 5 000 000 000 000 $ offerts'}
   ]}
 ];
 const PET_DEFS = [
@@ -251,23 +403,6 @@ const mapMats={
   glow:new THREE.MeshStandardMaterial({color:0x8df5ff,emissive:0x168ca8,emissiveIntensity:.8})
 };
 function mapBox(parent,geo,material,x,y,z){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
-function makeMarket(x,z,title,awningMat){
-  const g=new THREE.Group();
-  mapBox(g,new THREE.BoxGeometry(8,1.8,3.8),mapMats.wood,x,1.0,z);
-  mapBox(g,new THREE.BoxGeometry(8.35,.24,4.1),mapMats.woodLight,x,2.0,z);
-  mapBox(g,new THREE.BoxGeometry(8.8,.22,4.5),awningMat,x,4.15,z);
-  for(let i=0;i<7;i++){
-    const stripe=mapBox(g,new THREE.BoxGeometry(1.25,.25,4.52),i%2?mapMats.cream:awningMat,x-3.75+i*1.25,4.16,z);
-  }
-  for(const dx of [-3.65,3.65]) mapBox(g,new THREE.CylinderGeometry(.13,.16,3.9,8),mapMats.woodLight,x+dx,2.15,z);
-  mapBox(g,new THREE.BoxGeometry(7.5,.75,.16),mapMats.woodLight,x,1.45,z+1.98);
-  const sign=mapBox(g,new THREE.BoxGeometry(7.6,.9,.22),awningMat,x,5.0,z);
-  g.position.set(0,0,0);
-  scene.add(g);
-  const label=document.createElement('div');label.className='lbl';label.textContent=title;$('hud').appendChild(label);
-  g.userData.label=label;g.userData.labelPos=new THREE.Vector3(x,5.9,z);
-  marketLabels.push(g);
-}
 const marketLabels=[];
 // Place rectangulaire centrale aménagée dans la zone verte.
 const hubX=-48,hubZ=0;
@@ -301,26 +436,6 @@ function makePen(x,z,animalName,accent){
 makePen(-68,9,'ENCLOS • ANIMAUX',0x36b96b);
 makePen(-52,9,'ENCLOS • ANIMAUX',0x4c9fe8);
 makePen(-36,9,'ENCLOS • ANIMAUX',0xd6a33b);
-
-// Deux longs murs de terre encadrent le parcours, avec une bordure verte.
-for(const side of [-1,1]){
-  const z=side*18;
-  for(let x=-74;x<76;x+=8){
-    const wall=mapBox(scene,new THREE.BoxGeometry(8.1,5.2,1.2),((Math.floor((x+74)/8)%2)===0?mapMats.earth:mapMats.earthAlt),x,2.6,z);
-    mapBox(scene,new THREE.BoxGeometry(8.15,.42,1.35),mapMats.grassTop,x,5.35,z);
-  }
-}
-// Chemin central en dalles, découpé en secteurs colorés comme le parcours de référence.
-const pathColors=[0xf1d58b,0x1d263c,0x2d7ee7,0xd7b34d,0x292d35,0xf2eee0,0x78d83e];
-for(let zone=0;zone<7;zone++){
-  const center=-77+(zone+.5)*(154/7);
-  const pad=new THREE.Mesh(new THREE.BoxGeometry(21.5,.12,5.8),new THREE.MeshStandardMaterial({color:pathColors[zone],roughness:.75}));
-  pad.position.set(center,.04,0);scene.add(pad);
-  for(const side of [-1,1]){
-    const post=mapBox(scene,new THREE.BoxGeometry(.45,1.1,.45),mapMats.woodLight,center,0.55,side*3.5);
-    const cap=mapBox(scene,new THREE.BoxGeometry(.7,.18,.7),mapMats.yellow,center,1.15,side*3.5);
-  }
-}
 
 // Tokyo : bambous, lanternes et porte torii.
 function bamboo(x,z){ const g=new THREE.Group(), stem=new THREE.MeshStandardMaterial({color:0x3f8d43}), joint=new THREE.MeshStandardMaterial({color:0x244f2b}); const h=7+Math.random()*4; const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,h,8),stem); trunk.position.y=h/2; g.add(trunk); for(let y=1.2;y<h;y+=1.35){const ring=new THREE.Mesh(new THREE.TorusGeometry(0.18,0.035,5,10),joint);ring.rotation.x=Math.PI/2;ring.position.y=y;g.add(ring);} for(let i=0;i<4;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(0.18,2,5),new THREE.MeshStandardMaterial({color:0x2d7136}));leaf.position.set((Math.random()-.5)*1.5,h-0.3,(Math.random()-.5)*1.5);leaf.rotation.z=(Math.random()-.5)*1.4;leaf.rotation.x=Math.PI/2;g.add(leaf);}g.position.set(x,0,z);scene.add(g); }
@@ -534,12 +649,18 @@ const pets=PET_DEFS.map(makePetModel);
 const PEN_SPOTS=[[-72,7],[-68,7],[-64,7],[-72,11],[-68,11],[-64,11],[-56,7],[-52,7],[-48,7],[-56,11],[-52,11],[-48,11],[-40,7],[-36,7],[-32,7]];
 function petIsPlaced(k){return S.placedPets.includes(k);}
 function renderInventory(tab='animals'){const root=$('inventoryContent');if(!root)return;if(tab==='animals'){root.innerHTML=PET_DEFS.map(p=>{const own=!!S[p.k],placed=petIsPlaced(p.k);return '<div class="invCard"><div><b>'+(own?'🐾 ':'🔒 ')+p.name+'</b><small>'+(own?p.bonus:'Pas encore débloqué')+'</small></div><button class="invAction" data-pet="'+p.k+'" '+(!own?'disabled':'')+'>'+(placed?'Récupérer':'Placer dans un enclos')+'</button></div>';}).join('');}else{root.innerHTML=MOWERS.map((m,i)=>'<div class="invCard"><div><b>'+(i<=S.mower?'🚜 ':'🔒 ')+m.n+'</b><small>'+m.d+'</small></div><span>'+(i===S.mower?'Équipée':i<S.mower?'Possédée':'À débloquer')+'</span></div>').join('');}}
-function renderIndex(){$('indexContent').innerHTML='<h3>🐾 Animaux</h3><div class="indexGrid">'+PET_DEFS.map(p=>'<div class="indexCard '+(!S[p.k]?'locked':'')+'"><b>'+(S[p.k]?'✅ ':'❔ ')+p.name+'</b><small style="display:block;margin-top:5px">'+(S[p.k]?p.bonus:'À découvrir')+'</small></div>').join('')+'</div><h3>🚜 Tondeuses</h3><div class="indexGrid">'+MOWERS.map((m,i)=>'<div class="indexCard '+(i>S.mower?'locked':'')+'"><b>'+(i<=S.mower?'✅ ':'❔ ')+m.n+'</b><small style="display:block;margin-top:5px">'+m.d+'</small></div>').join('')+'</div>';}
+function renderIndex(tab='animals'){
+  let html='';
+  if(tab==='animals'||tab==='all') html+='<h3>🐾 Animaux</h3><div class="indexGrid">'+PET_DEFS.map(p=>'<div class="indexCard '+(!S[p.k]?'locked':'')+'"><b>'+(S[p.k]?'✅ ':'❔ ')+p.name+'</b><small style="display:block;margin-top:5px">'+(S[p.k]?p.bonus:'À découvrir')+'</small></div>').join('')+'</div>';
+  if(tab==='mowers'||tab==='all') html+='<h3>🚜 Tondeuses</h3><div class="indexGrid">'+MOWERS.map((m,i)=>'<div class="indexCard '+(i>S.mower?'locked':'')+'"><b>'+(i<=S.mower?'✅ ':'❔ ')+m.n+'</b><small style="display:block;margin-top:5px">'+m.d+'</small></div>').join('')+'</div>';
+  $('indexContent').innerHTML=html;
+}
 $('inventoryBtn').addEventListener('click',()=>{shopOpen=true;$('inventoryBox').classList.add('open');renderInventory();});
 $('inventoryClose').addEventListener('click',()=>{$('inventoryBox').classList.remove('open');shopOpen=false;});
 $('inventoryBox').addEventListener('click',e=>{if(e.target.id==='inventoryBox'){$('inventoryBox').classList.remove('open');shopOpen=false;}const t=e.target.closest('[data-tab]');if(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));renderInventory(t.dataset.tab);}});
 $('inventoryContent').addEventListener('click',e=>{const b=e.target.closest('[data-pet]');if(!b)return;const k=b.dataset.pet;if(!S[k])return;if(petIsPlaced(k))S.placedPets=S.placedPets.filter(x=>x!==k);else S.placedPets.push(k);save();renderInventory();renderIndex();});
-$('indexBtn').addEventListener('click',()=>{shopOpen=true;$('indexBox').classList.add('open');renderIndex();});
+$('indexAnimalsBtn').addEventListener('click',()=>{shopOpen=true;$('indexBox').classList.add('open');renderIndex('animals');});
+$('indexMowersBtn').addEventListener('click',()=>{shopOpen=true;$('indexBox').classList.add('open');renderIndex('mowers');});
 $('indexClose').addEventListener('click',()=>{$('indexBox').classList.remove('open');shopOpen=false;});
 $('indexBox').addEventListener('click',e=>{if(e.target.id==='indexBox'){$('indexBox').classList.remove('open');shopOpen=false;}});
 
@@ -577,9 +698,13 @@ addEventListener('pointercancel', ()=>{ dragId=null; });
 addEventListener('wheel', e=>{ dist=Math.max(4,Math.min(14,dist+e.deltaY*0.005)); }, {passive:true});
 
 // ---------- Boutique ----------
-function renderShop(){
+function renderShop(mode='main'){
   let h='';
+  $('shopTitle').textContent=mode==='objects'?'Boutique d’objets':mode==='passes'?'Boutique payante · Game Pass':'Boutique principale';
   for(const g of SHOP){
+    if(mode==='objects' && !['Animaux','Visuel'].includes(g.cat)) continue;
+    if(mode==='passes' && !g.cat.startsWith('Game Pass')) continue;
+    if(mode==='main' && g.cat.startsWith('Game Pass')) continue;
     h+=`<h3>${g.cat}</h3>`;
     for(const it of g.items){
       const l=S[it.k], x=info(it,l);
@@ -603,14 +728,17 @@ $('list').addEventListener('click', e=>{
   const it=ALL_ITEMS.find(i=>i.k===b.dataset.k); if(!it)return; const l=S[it.k], x=info(it,l);
   if(!x||S.cash<x.cost) return;
   S.cash-=x.cost; S[it.k]++;
-  if(it.k==='pass4'){S.p11=1;S.cash+=100000;}
-  if(it.k==='pass5'){S.mower=Math.max(S.mower,3);}
+  if(it.k==='pass4'){S.p11=1;S.cash+=10000000000000;}
+  if(it.k==='pass5'){S.mower=Math.max(S.mower,3);S.cash+=5000000000000;}
   if(it.k==='mower') applyMower();
   if(it.k==='land') applyLand();
   if(it.k==='outfit') applyOutfit();
   save(); renderShop(); updateHUD(); renderIndex(); renderInventory();
 });
-$('shopBtn').addEventListener('click', ()=>{ renderShop(); $('shop').classList.add('open'); shopOpen=true; });
+function openShop(mode){renderShop(mode);$('shop').classList.add('open');shopOpen=true;}
+$('shopBtn').addEventListener('click',()=>openShop('main'));
+$('objectBtn').addEventListener('click',()=>openShop('objects'));
+$('paidShopBtn').addEventListener('click',()=>openShop('passes'));
 const closeShop=()=>{ $('shop').classList.remove('open'); shopOpen=false; };
 $('closeShop').addEventListener('click', closeShop);
 $('shop').addEventListener('click', e=>{ if(e.target.id==='shop') closeShop(); });
@@ -623,8 +751,16 @@ $('reset').addEventListener('click', ()=>{
 // ---------- Jeu ----------
 let T=0, px=-66, py=0, pz=0, vy=0, grounded=true, jumpBuf=0, facing=0, phase=0;
 let shopOpen=false, dirty=false, hudT=0, popT=0, flashing=false, hintT=10;
-function interact(){if(shopOpen)return;if(px>-78&&px<-24&&pz>4&&pz<16){$('inventoryBox').classList.add('open');renderInventory();shopOpen=true;}else if(px>-84&&px<-15&&pz>-15&&pz<4){renderShop();$('shop').classList.add('open');shopOpen=true;}}
-$('interact').addEventListener('click',interact);
+function interact(){
+  if(shopOpen||accountOpen)return;
+  if(px>-78&&px<-24&&pz>4&&pz<16){$('inventoryBox').classList.add('open');renderInventory();shopOpen=true;return;}
+  if(pz>-15&&pz<1){
+    if(px>-80&&px<-60){openShop('main');return;}
+    if(px>-60&&px<-40){openShop('objects');return;}
+    if(px>-40&&px<-15){openShop('passes');return;}
+  }
+}
+
 const camDes=new THREE.Vector3(), tgtV=new THREE.Vector3();
 
 function updateHUD(){
@@ -639,7 +775,7 @@ function flash(){
   setTimeout(()=>{ flashing=false; }, 250);
 }
 function xpNeed(){ return Math.round(40+25*Math.pow(S.level,1.3)); }
-function addXP(n){ if(S.level>=200){S.xp=0;return;} S.xp+=n; while(S.level<200 && S.xp>=xpNeed()){ S.xp-=xpNeed(); S.level++; popup(px,2.6,pz,'⭐ Niveau '+S.level+' !',true); flash(); } if(S.level>=200)S.xp=0; }
+function addXP(n){ if(S.level>=100000){S.xp=0;return;} S.xp+=n; while(S.level<100000 && S.xp>=xpNeed()){ S.xp-=xpNeed(); S.level++; popup(px,2.6,pz,'⭐ Niveau '+S.level+' !',true); flash(); } if(S.level>=100000)S.xp=0; }
 function cut(c){
   c.h=0.12; c.target=0.12; c.timer=Math.max(2,7-S.regrow*0.8)*(S.p1?0.8:1)*(S.p3?0.75:1); if(activeGlobalEvent&&activeGlobalEvent.kind==='herbe')c.timer/=Number(activeGlobalEvent.multiplier)||3;
   let petCash=1;if(S.pass1)petCash*=1.25;if(S.pass2)petCash*=2;if(S.pass5)petCash*=2;if(S.p0)petCash*=1.15;if(S.p3)petCash*=1.25;if(S.p4)petCash*=1.5;if(S.p6)petCash*=5;if(S.p9)petCash*=2;if(S.p10)petCash*=3;
@@ -669,7 +805,7 @@ function tryCut(){
 function update(dt){
   T+=dt;
   let len=0, moving=false;
-  if(!shopOpen){
+  if(!shopOpen && !accountOpen){
     const f=keys.KeyW||keys.KeyZ||keys.ArrowUp, b=keys.KeyS||keys.ArrowDown;
     const l=keys.KeyA||keys.KeyQ||keys.ArrowLeft, r=keys.KeyD||keys.ArrowRight;
     let mx=joyVec.x+(r?1:0)-(l?1:0), my=joyVec.y+(f?1:0)-(b?1:0);
@@ -779,6 +915,7 @@ function frame(now){
 }
 camera.position.set(px,5,pz+8); camera.lookAt(px,1,pz);
 updateHUD();renderIndex();renderInventory();
+prepareAccount();
 requestAnimationFrame(frame);
 }
 </script>

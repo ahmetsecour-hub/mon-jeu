@@ -23,7 +23,8 @@ CREATE TABLE IF NOT EXISTS players (
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash TEXT PRIMARY KEY,
   player_id INTEGER NOT NULL REFERENCES players(id),
-  created_at INTEGER NOT NULL
+  created_at INTEGER NOT NULL,
+  last_seen INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS global_events (
   id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -38,26 +39,44 @@ CREATE TABLE IF NOT EXISTS global_commands (
   value INTEGER NOT NULL,
   created_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS bans (
+  player_id INTEGER PRIMARY KEY REFERENCES players(id),
+  reason TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER,
+  created_by INTEGER NOT NULL REFERENCES players(id)
+);
 `);
+try { db.exec('ALTER TABLE sessions ADD COLUMN last_seen INTEGER NOT NULL DEFAULT 0'); } catch {}
 
 const q = {
   byPseudo: db.prepare('SELECT * FROM players WHERE pseudo = ?'),
   insert: db.prepare('INSERT INTO players (pseudo, pass_salt, pass_hash, created_at) VALUES (?, ?, ?, ?)'),
-  session: db.prepare('INSERT INTO sessions (token_hash, player_id, created_at) VALUES (?, ?, ?)'),
+  session: db.prepare('INSERT INTO sessions (token_hash, player_id, created_at, last_seen) VALUES (?, ?, ?, ?)'),
+  touchSession: db.prepare('UPDATE sessions SET last_seen = ? WHERE token_hash = ?'),
+  activeSessions: db.prepare('SELECT player_id, MAX(last_seen) AS last_seen FROM sessions GROUP BY player_id'),
   getSession: db.prepare('SELECT p.* FROM sessions s JOIN players p ON p.id = s.player_id WHERE s.token_hash = ?'),
   saveOf: db.prepare('UPDATE players SET save = ? WHERE id = ?'),
+  byId: db.prepare('SELECT * FROM players WHERE id = ?'),
+  allPlayers: db.prepare('SELECT id, pseudo FROM players ORDER BY pseudo COLLATE NOCASE'),
+  banOf: db.prepare('SELECT * FROM bans WHERE player_id = ?'),
+  saveBan: db.prepare('INSERT INTO bans (player_id,reason,created_at,expires_at,created_by) VALUES (?,?,?,?,?) ON CONFLICT(player_id) DO UPDATE SET reason=excluded.reason,created_at=excluded.created_at,expires_at=excluded.expires_at,created_by=excluded.created_by'),
+  deleteBan: db.prepare('DELETE FROM bans WHERE player_id = ?'),
+  allBans: db.prepare('SELECT * FROM bans'),
 };
 
 const sha256 = s => crypto.createHash('sha256').update(s).digest('hex');
 const PSEUDO_RE = /^[A-Za-z0-9_]{3,16}$/;
 const adminSessions = new Map();
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
+const OWNER_PSEUDO = (process.env.OWNER_PSEUDO || '').trim().toLowerCase();
 function authAdmin(req) {
   const m = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization || '');
   if (!m) return false;
-  const expiry = adminSessions.get(sha256(m[1]));
-  if (!expiry || expiry < Date.now()) { adminSessions.delete(sha256(m[1])); return false; }
-  return true;
+  const key = sha256(m[1]);
+  const session = adminSessions.get(key);
+  if (!session || session.expiresAt < Date.now()) { adminSessions.delete(key); return false; }
+  return session;
 }
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
@@ -70,15 +89,17 @@ function checkPassword(password, salt, hash) {
 }
 function newSession(playerId) {
   const token = crypto.randomBytes(32).toString('hex');
-  q.session.run(sha256(token), playerId, Date.now());
+  const now = Date.now();
+  q.session.run(sha256(token), playerId, now, now);
   return token;
 }
 
 // Valeurs de sauvegarde autorisées (le reste est ignoré).
 const PET_FIELDS = Array.from({ length: 12 }, (_, i) => 'p' + i);
-const NUM_FIELDS = ['cash', 'cuts', 'level', 'xp', 'speed', 'gain', 'mult', 'regrow', 'mower', 'outfit', 'eggs', 'pass4', 'pass5', ...PET_FIELDS];
-const LIMITS = { cash: 1e12, cuts: 1e12, level: 200, xp: 1e9, speed: 10, gain: 20, mult: 10, regrow: 6, mower: 3, outfit: 3, eggs: 1000000, pass4:1, pass5:1, ...Object.fromEntries(PET_FIELDS.map(k => [k, 1])) };
-function defaultSave() { return { cash: 0, cuts: 0, level: 1, xp: 0, speed: 0, gain: 0, mult: 0, regrow: 0, mower: 0, outfit: 0, eggs: 0, pass4:0, pass5:0, ...Object.fromEntries(PET_FIELDS.map(k => [k, 0])) }; }
+const NUM_FIELDS = ['cash', 'cuts', 'level', 'xp', 'speed', 'gain', 'mult', 'regrow', 'mower', 'outfit', 'land', 'eggs', 'pass1', 'pass2', 'pass3', 'pass4', 'pass5', ...PET_FIELDS];
+const MAX_SAFE = Number.MAX_SAFE_INTEGER;
+const LIMITS = { cash: MAX_SAFE, cuts: MAX_SAFE, level: 100000, xp: MAX_SAFE, speed: 10, gain: 20, mult: 10, regrow: 6, mower: 3, outfit: 3, land: 2, eggs: 1000000000, pass1:1, pass2:1, pass3:1, pass4:1, pass5:1, ...Object.fromEntries(PET_FIELDS.map(k => [k, 1])) };
+function defaultSave() { return { cash: 0, cuts: 0, level: 1, xp: 0, speed: 0, gain: 0, mult: 0, regrow: 0, mower: 0, outfit: 0, land: 0, eggs: 0, pass1:0, pass2:0, pass3:0, pass4:0, pass5:0, placedPets: [], items: [], ...Object.fromEntries(PET_FIELDS.map(k => [k, 0])) }; }
 function sanitizeSave(input) {
   const out = defaultSave();
   for (const k of NUM_FIELDS) {
@@ -86,6 +107,10 @@ function sanitizeSave(input) {
     if (Number.isFinite(v) && v >= 0) out[k] = Math.min(v, LIMITS[k]);
   }
   out.level = Math.max(1, Math.floor(out.level));
+  const pets = input && Array.isArray(input.placedPets) ? input.placedPets : [];
+  out.placedPets = [...new Set(pets.filter(k => PET_FIELDS.includes(k)))];
+  const items = input && Array.isArray(input.items) ? input.items : [];
+  out.items = [...new Set(items.filter(k => typeof k === 'string' && /^[a-z0-9_-]{1,40}$/i.test(k)))].slice(0, 100);
   return out;
 }
 
@@ -107,7 +132,15 @@ function readBody(req) {
 }
 function authPlayer(req) {
   const m = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization || '');
-  return m ? q.getSession.get(sha256(m[1])) : undefined;
+  if (!m) return undefined;
+  const tokenHash = sha256(m[1]);
+  const p = q.getSession.get(tokenHash);
+  if (!p) return undefined;
+  const ban = q.banOf.get(p.id);
+  if (ban && (ban.expires_at === null || ban.expires_at > Date.now())) return undefined;
+  if (ban) q.deleteBan.run(p.id);
+  q.touchSession.run(Date.now(), tokenHash);
+  return p;
 }
 
 const server = http.createServer(async (req, res) => {
@@ -129,30 +162,108 @@ const server = http.createServer(async (req, res) => {
       const p = typeof pseudo === 'string' ? q.byPseudo.get(pseudo) : undefined;
       if (!p || typeof password !== 'string' || !checkPassword(password, p.pass_salt, p.pass_hash))
         return send(res, 401, { error: 'identifiants_incorrects' });
+      const ban = q.banOf.get(p.id);
+      if (ban && (ban.expires_at === null || ban.expires_at > Date.now())) {
+        return send(res, 403, { error: 'compte_banni', reason: ban.reason, expiresAt: ban.expires_at });
+      }
+      if (ban) q.deleteBan.run(p.id);
       return send(res, 200, { token: newSession(p.id), pseudo: p.pseudo });
     }
+    if (req.method === 'GET' && url.pathname === '/api/owner/status') {
+      const player = authPlayer(req);
+      if (!player) return send(res, 401, { error: 'non_connecte' });
+      return send(res, 200, { isOwner: !!OWNER_PSEUDO && player.pseudo.toLowerCase() === OWNER_PSEUDO });
+    }
     if (req.method === 'POST' && url.pathname === '/api/admin/login') {
+      const owner = authPlayer(req);
+      if (!OWNER_PSEUDO || !owner || owner.pseudo.toLowerCase() !== OWNER_PSEUDO)
+        return send(res, 403, { error: 'proprietaire_uniquement' });
       const { key } = await readBody(req);
       if (!ADMIN_KEY || typeof key !== 'string' || key.length > 200) return send(res, 503, { error: 'admin_non_configure' });
       const a = Buffer.from(key); const b = Buffer.from(ADMIN_KEY);
       if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return send(res, 401, { error: 'cle_incorrecte' });
       const token = crypto.randomBytes(32).toString('hex');
-      adminSessions.set(sha256(token), Date.now() + 8 * 60 * 60 * 1000);
+      adminSessions.set(sha256(token), { expiresAt: Date.now() + 8 * 60 * 60 * 1000, playerId: owner.id });
       return send(res, 200, { token, expiresIn: 28800 });
+    }
+    if (req.method === 'GET' && url.pathname === '/api/admin/players') {
+      const admin = authAdmin(req);
+      if (!admin) return send(res, 401, { error: 'admin_non_connecte' });
+      const bans = new Map(q.allBans.all().map(b => [b.player_id, b]));
+      const seen = new Map(q.activeSessions.all().map(x => [x.player_id, x.last_seen]));
+      const players = q.allPlayers.all().map(p => {
+        const ban = bans.get(p.id);
+        const active = !!ban && (ban.expires_at === null || ban.expires_at > Date.now());
+        if (ban && !active) q.deleteBan.run(p.id);
+        return { id: p.id, pseudo: p.pseudo, online: (seen.get(p.id) || 0) > Date.now() - 90000, banned: active, reason: active ? ban.reason : null, expiresAt: active ? ban.expires_at : null };
+      });
+      return send(res, 200, { players });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/admin/ban') {
+      const admin = authAdmin(req);
+      if (!admin) return send(res, 401, { error: 'admin_non_connecte' });
+      const body = await readBody(req);
+      const playerId = Math.floor(Number(body.playerId));
+      const minutes = Number(body.minutes);
+      const reason = typeof body.reason === 'string' ? body.reason.trim().slice(0, 300) : '';
+      if (!Number.isSafeInteger(playerId) || playerId < 1 || ![0,10,30,60,180,1440].includes(minutes) || !reason)
+        return send(res, 400, { error: 'parametres_bannissement_invalides' });
+      if (playerId === admin.playerId) return send(res, 400, { error: 'impossible_de_se_bannir' });
+      if (!q.byId.get(playerId)) return send(res, 404, { error: 'joueur_introuvable' });
+      const now = Date.now(), expiresAt = minutes === 0 ? null : now + minutes * 60000;
+      q.saveBan.run(playerId, reason, now, expiresAt, admin.playerId);
+      return send(res, 200, { ok: true, message: 'Bannissement enregistré.' });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/admin/unban') {
+      const admin = authAdmin(req);
+      if (!admin) return send(res, 401, { error: 'admin_non_connecte' });
+      const body = await readBody(req);
+      const playerId = Math.floor(Number(body.playerId));
+      if (!Number.isSafeInteger(playerId) || playerId < 1) return send(res, 400, { error: 'joueur_invalide' });
+      q.deleteBan.run(playerId);
+      return send(res, 200, { ok: true, message: 'Bannissement retiré.' });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/owner/action') {
+      const admin = authAdmin(req);
+      if (!admin) return send(res, 401, { error: 'admin_non_connecte' });
+      const owner = q.byId.get(admin.playerId);
+      if (!owner || !OWNER_PSEUDO || owner.pseudo.toLowerCase() !== OWNER_PSEUDO)
+        return send(res, 403, { error: 'proprietaire_uniquement' });
+      const body = await readBody(req);
+      const save = sanitizeSave(JSON.parse(owner.save));
+      if (body.action === 'add_cash') {
+        const amount = Math.floor(Number(body.amount));
+        if (!Number.isSafeInteger(amount) || amount < 0) return send(res, 400, { error: 'montant_invalide' });
+        save.cash = Math.min(LIMITS.cash, save.cash + amount);
+      } else if (body.action === 'add_eggs') {
+        const amount = Math.floor(Number(body.amount));
+        if (!Number.isSafeInteger(amount) || amount < 0) return send(res, 400, { error: 'nombre_oeufs_invalide' });
+        save.eggs = Math.min(LIMITS.eggs, save.eggs + amount);
+      } else if (body.action === 'unlock_all_pets') {
+        for (const field of PET_FIELDS) save[field] = 1;
+      } else if (body.action === 'unlock_all_mowers') {
+        save.mower = 3;
+      } else if (body.action === 'unlock_all_items') {
+        save.speed = 10; save.gain = 20; save.mult = 10; save.regrow = 6; save.outfit = 3; save.land = 2;
+      } else if (body.action === 'set_level') {
+        const level = Math.floor(Number(body.level));
+        if (!Number.isSafeInteger(level) || level < 1 || level > 100000) return send(res, 400, { error: 'niveau_invalide' });
+        save.level = level;
+      } else if (body.action === 'set_cash') {
+        const amount = Math.floor(Number(body.amount));
+        if (!Number.isSafeInteger(amount) || amount < 0) return send(res, 400, { error: 'montant_invalide' });
+        save.cash = Math.min(LIMITS.cash, amount);
+      } else if (body.action === 'set_eggs') {
+        const amount = Math.floor(Number(body.amount));
+        if (!Number.isSafeInteger(amount) || amount < 0) return send(res, 400, { error: 'nombre_oeufs_invalide' });
+        save.eggs = Math.min(LIMITS.eggs, amount);
+      } else return send(res, 400, { error: 'action_inconnue' });
+      q.saveOf.run(JSON.stringify(save), owner.id);
+      return send(res, 200, { ok: true, save });
     }
     if (req.method === 'POST' && url.pathname === '/api/admin/action') {
       if (!authAdmin(req)) return send(res, 401, { error: 'admin_non_connecte' });
       const body = await readBody(req);
-      if (body.action === 'give_cash') {
-        const amount = Math.floor(Number(body.amount));
-        if (!Number.isSafeInteger(amount) || amount < 1 || amount > 1000000000) return send(res, 400, { error: 'montant_invalide' });
-        const players = db.prepare('SELECT id, save FROM players').all();
-        const update = db.prepare('UPDATE players SET save = ? WHERE id = ?');
-        const apply = db.transaction(() => { for (const p of players) { const save = sanitizeSave(JSON.parse(p.save)); save.cash = Math.min(LIMITS.cash, save.cash + amount); update.run(JSON.stringify(save), p.id); } });
-        apply();
-        db.prepare('INSERT INTO global_commands (kind,value,created_at) VALUES (?,?,?)').run('cash', amount, Date.now());
-        return send(res, 200, { ok: true, affected: players.length, message: amount + ' $ ajoutés aux sauvegardes et envoyés aux joueurs.' });
-      }
       if (body.action === 'give_pet') {
         const field = ({ poulet: 'p0', mouton: 'p1', chevre: 'p2', tortue: 'p3', lion: 'p4', crabe: 'p5', crocodile_royal: 'p6', panda: 'p7', renard: 'p8', requin: 'p9', dragon: 'p10', aigle_royal: 'p11' })[body.pet];
         if (!field) return send(res, 400, { error: 'animal_invalide' });
@@ -218,7 +329,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname === '/api/save') {
       const p = authPlayer(req);
       if (!p) return send(res, 401, { error: 'non_connecte' });
-      return send(res, 200, { pseudo: p.pseudo, save: sanitizeSave(JSON.parse(p.save)) });
+      return send(res, 200, { pseudo: p.pseudo, hasSave: p.save !== '{}', save: sanitizeSave(JSON.parse(p.save)) });
     }
     if (req.method === 'PUT' && url.pathname === '/api/save') {
       const p = authPlayer(req);

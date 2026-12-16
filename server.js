@@ -169,6 +169,11 @@ const server = http.createServer(async (req, res) => {
       if (ban) q.deleteBan.run(p.id);
       return send(res, 200, { token: newSession(p.id), pseudo: p.pseudo });
     }
+    if (req.method === 'GET' && url.pathname === '/api/owner/status') {
+      const player = authPlayer(req);
+      if (!player) return send(res, 401, { error: 'non_connecte' });
+      return send(res, 200, { isOwner: !!OWNER_PSEUDO && player.pseudo.toLowerCase() === OWNER_PSEUDO });
+    }
     if (req.method === 'POST' && url.pathname === '/api/admin/login') {
       const owner = authPlayer(req);
       if (!OWNER_PSEUDO || !owner || owner.pseudo.toLowerCase() !== OWNER_PSEUDO)

@@ -20,7 +20,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .lbl{position:absolute;left:0;top:0;background:#c0392b;color:#fff;font-weight:800;padding:6px 10px;border-radius:10px;white-space:nowrap;font-size:15px}
 .lbl.open{background:#27ae60}
 button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
-#adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 62px);right:14px;left:auto;width:auto;height:auto;padding:11px 15px;border-radius:13px;background:linear-gradient(120deg,#8b1e2d,#e14b32);color:#fff;font-size:13px;font-weight:950;letter-spacing:.5px;box-shadow:0 5px 16px #0005;border:1px solid #ffb1a0}#adminBtn:before{content:none}
+#adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 70px);left:14px;width:34px;height:34px;padding:0;border-radius:50%;background:#34495e;color:#fff;font-size:0;box-shadow:0 3px 9px rgba(0,0,0,.25)}#adminBtn:before{content:"⚙";font-size:18px}
 #adminBox{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:20}
 #adminBox.open{display:flex}
 #adminPanel{background:linear-gradient(145deg,#17263b,#243b55);color:#f4f8ff;width:min(460px,94vw);max-height:90vh;overflow:auto;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.42)}
@@ -43,10 +43,10 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .animalCard{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border-radius:15px;background:linear-gradient(110deg,#eaf5ff,#fff);border:1px solid #d5e5f5}
 .animalPic{width:58px;height:58px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 25%,#fff,#d8eaff);box-shadow:inset 0 0 0 1px #bcd4eb}
 .animalInfo{flex:1;min-width:0}.animalInfo b{display:block;color:#193b5b}.animalInfo .s{margin-top:3px}.animalBtns{display:flex;flex-direction:column;gap:5px}.animalBtns button{font-size:11px;padding:7px 8px;white-space:nowrap}
-#paidShopBtn{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 112px);pointer-events:auto;background:linear-gradient(120deg,#6b36c8,#a66cff);color:#fff;font-weight:950;padding:10px 13px;border-radius:13px;border:2px solid #e0c8ff;box-shadow:0 5px 16px #0005;font-size:13px;letter-spacing:.2px}#paidShopBtn:active{transform:scale(.96)}#shopBtn{display:block;position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 108px);transform:translateX(-50%);background:linear-gradient(120deg,#e58a16,#ffd45c);color:#392400;padding:11px 18px;border-radius:14px;border:2px solid #fff2b8;font-weight:950;font-size:14px;box-shadow:0 5px 16px #0006;z-index:16;white-space:nowrap}#shopBtn:active{transform:translateX(-50%) scale(.96)}.worldMarker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff;border-radius:14px;padding:9px 13px;color:#fff;font-weight:950;letter-spacing:.4px;box-shadow:0 5px 18px #0006;text-shadow:0 2px 3px #0007;white-space:nowrap}.worldMarker.shop{background:linear-gradient(120deg,#e58a16,#ffc84b);color:#382000}.worldMarker.base{background:linear-gradient(120deg,#287cce,#54b6ed)}.worldMarker.boost{background:linear-gradient(120deg,#18a86b,#65dc91);color:#082e1b}#baseBox{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:18}#baseBox.open{display:flex}#basePanel{background:linear-gradient(150deg,#f5fff7,#e6f4ff);color:#1d3448;width:min(520px,94vw);max-height:88vh;overflow:auto;border-radius:22px;padding:18px;box-sizing:border-box;box-shadow:0 22px 65px #0006}#basePanel h2{margin:0;color:#17446a}.basePet{display:flex;align-items:center;gap:10px;padding:9px;margin:7px 0;background:#fff;border:1px solid #d8e6f2;border-radius:13px}.basePet .grow{flex:1;min-width:0}.basePet button{padding:8px 10px;border-radius:9px;background:#277fbd;color:white;font-weight:800}.basePet button:disabled{opacity:.5}.baseActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.baseActions button{padding:10px 12px;border-radius:10px;background:#208c65;color:white;font-weight:850}
-#joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:138px;height:138px;border-radius:50%;background:rgba(20,35,48,.42);border:3px solid rgba(255,255,255,.82);box-shadow:0 5px 18px #0005;pointer-events:auto;touch-action:none;z-index:15}
+#shopBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;background:#f39c12;color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
-#jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:100px;height:100px;border-radius:50%;background:linear-gradient(145deg,#ffe66b,#f5a623);border:3px solid #fff;color:#3b2b08;font-weight:950;font-size:15px;box-shadow:0 5px 18px #0006;touch-action:none;z-index:15}
+#jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:96px;height:96px;border-radius:50%;background:rgba(255,200,40,.9);color:#333;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none}
 #jump:active{transform:scale(.93)}
 .pop{position:absolute;left:0;top:0;font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);font-size:16px;white-space:nowrap;animation:rise .9s forwards;pointer-events:none}
 .pop.gold{color:#ffd54a;font-size:20px}
@@ -79,12 +79,9 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <div id="cash">0 $</div>
   <div id="stats"></div>
   <div id="lvl"><span id="lvlTxt">Niveau 1</span><div id="xpbar"><div id="xpfill"></div></div></div>
-  <button id="shopBtn">✨ BOUTIQUE OBJETS</button>
-  <button id="worldShopBtn" class="worldMarker shop">🛍️ SHOP</button>
-  <button id="worldBaseBtn" class="worldMarker base">🏡 MA BASE</button>
-  <button id="worldSpeedBtn" class="worldMarker boost">⚡ BOOST DE VITESSE</button>
-  <button id="paidShopBtn">💎 BOUTIQUE PAYANTE</button>
-  <button id="adminBtn">🚨 ADMIN ABUSE</button>
+  <button id="shopBtn">🛒 Boutique</button>
+  <button id="adminBtn">⚙ Admin</button>
+  <button id="decorBtn">🌷 Déco</button>
   <div id="dailyUpdate">🔔 UPDATE<br>TOUS LES JOURS<br>À 16H30</div>
   <div id="hint">ZQSD / flèches pour marcher · Espace pour sauter · glisser pour tourner</div>
   <div id="joy"><div id="knob"></div></div>
@@ -93,14 +90,13 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 </div>
 <div id="decorPanel"><div class="head"><h3>🌼 Décorations</h3><button id="decorClose">✕</button></div><div class="s" style="color:#d5e6f4">Décore les côtés de ton terrain !</div><div id="decorList"></div></div>
 <div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Envoyer l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal (surcheaté)</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les 8 nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
-<div id="baseBox"><div id="basePanel"><div class="head"><h2>🏡 Ma base</h2><button id="closeBase">✕</button></div><p class="s">Pose tes œufs ici, fais-les éclore et choisis les animaux qui t’accompagnent.</p><div id="baseEggInfo" class="shopNote"></div><div class="baseActions"><button id="placeBaseEgg">🥚 Poser un œuf</button><button id="hatchBaseEgg">✨ Faire éclore</button></div><div id="baseUpgradeInfo" class="shopNote"></div><div class="baseActions"><button id="upgradeBase">🏗️ Améliorer ma base</button></div><div id="baseStatus" class="shopNote">Bienvenue dans ta base !</div><h3>🐾 Mes animaux</h3><div id="basePets"></div><p class="shopNote">Tu peux équiper jusqu’à 3 animaux à la fois.</p></div></div>
 <div id="shop">
   <div id="panel">
     <div class="head"><h2>Boutique</h2><button id="closeShop">✕</button></div>
     <div class="shopTabs"><button class="shopTab active" id="objectsTab">🛍️ Objets</button><button class="shopTab" id="passesTab">💎 Game Pass</button></div>
     <div class="shopNote" id="shopNote">Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.</div>
     <div id="list"></div>
-    <div id="eggBox" style="margin-top:16px;padding:12px;background:#fff8df;border-radius:12px"><h3 style="margin-top:0">🥚 Œufs mystères</h3><div id="eggCount" class="s">Œufs : 0</div><button class="buy" id="buyEgg">Acheter un œuf · 2 500 $</button><div class="s" style="margin-top:8px">Rends-toi dans ta base pour poser et ouvrir tes œufs.</div></div>
+    <div id="eggBox" style="margin-top:16px;padding:12px;background:#fff8df;border-radius:12px"><h3 style="margin-top:0">🥚 Œufs mystères</h3><div id="eggCount" class="s">Œufs : 0</div><button class="buy" id="buyEgg">Acheter un œuf · 2 500 $</button> <button class="buy" id="openEgg">Ouvrir un œuf</button><div id="eggResult" class="s" style="margin-top:8px"></div></div>
     <button id="reset">Réinitialiser la sauvegarde</button>
   </div>
 </div>
@@ -110,7 +106,7 @@ function boot(){
 const $ = id => document.getElementById(id);
 let shopTab="objects";
 const adminBox=$('adminBox');
-$('adminBtn').addEventListener('click', async()=>{ const btn=$('adminBtn'); try { if(!adminToken){ const key=prompt('Entre ta clé administrateur.'); if(!key) return; btn.disabled=true; btn.textContent='Connexion…'; const d=await apiCall('/api/admin/login',{key:key.trim()}); adminToken=d.token; sessionStorage.setItem('tondeuse-admin-session',adminToken); } $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.'; adminBox.classList.add('open'); } catch(e){ adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Clé incorrecte. Vérifie les chiffres et réessaie.':e.message); } finally{btn.disabled=false;btn.textContent='🚨 ADMIN ABUSE';} });
+$('adminBtn').addEventListener('click', async()=>{ const btn=$('adminBtn'); try { if(!adminToken){ const key=prompt('Entre ta clé administrateur.'); if(!key) return; btn.disabled=true; btn.textContent='Connexion…'; const d=await apiCall('/api/admin/login',{key:key.trim()}); adminToken=d.token; sessionStorage.setItem('tondeuse-admin-session',adminToken); } $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.'; adminBox.classList.add('open'); } catch(e){ adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Clé incorrecte. Vérifie les chiffres et réessaie.':e.message); } finally{btn.disabled=false;btn.textContent='⚙ Admin';} });
 $('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));
 async function adminAction(body){ const buttons=[...$('adminPanel').querySelectorAll('.adminAction')];buttons.forEach(b=>b.disabled=true);$('adminStatus').textContent='⏳ Envoi de la commande…';try{ const d=await apiCall('/api/admin/action',body,adminToken);$('adminStatus').textContent='✓ '+d.message+(Number.isFinite(d.affected)?' ('+d.affected+' comptes enregistrés)':'');await syncAdminCommands();await refreshGlobalEvent(); }catch(e){$('adminStatus').textContent='⚠ '+e.message;if(e.message==='admin_non_connecte'){adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');}}finally{buttons.forEach(b=>b.disabled=false);} }
 $('giveCash').addEventListener('click',()=>adminAction({action:'give_cash',amount:$('adminAmount').value}));
@@ -127,14 +123,14 @@ function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activ
 setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
 function updateDailyUpdate(){const el=$('dailyUpdate');if(!el)return;const now=new Date(),target=new Date(now);target.setHours(16,30,0,0);if(now>=target)target.setDate(target.getDate()+1);const sec=Math.max(0,Math.floor((target-now)/1000)),hh=String(Math.floor(sec/3600)).padStart(2,'0'),mm=String(Math.floor(sec%3600/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');el.innerHTML='🔔 UPDATE<br>TOUS LES JOURS À 16H30<br><small>Prochaine : '+hh+':'+mm+':'+ss+'</small>';}
 setInterval(updateDailyUpdate,1000);updateDailyUpdate();
-const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,placedEggs:0,baseLevel:1,equippedPets:[],pass1:0,pass2:0,pass3:0,petLevels:{},decorations:[],decorFlower:0,decorBench:0,decorFountain:0,decorStatue:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
+const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,petLevels:{},decorations:[],decorFlower:0,decorBench:0,decorFountain:0,decorStatue:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
 const commandSince = Date.now();
 async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'?since='+commandSince:'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(1e12,Number(S.cash||0)+Number(c.value||0)); else if(c.kind==='eggs') S.eggs=Math.min(1000000,Number(S.eggs||0)+Number(c.value||0)); else if(/^p([0-9]|10)$/.test(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); if(typeof updateEggUI==='function') updateEggUI(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
 setInterval(syncAdminCommands,5000); syncAdminCommands();
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e) {}
-S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.baseLevel=Math.max(1,Math.min(3,Math.floor(Number(S.baseLevel)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0)); S.placedEggs=Math.max(0,Math.floor(Number(S.placedEggs)||0)); S.equippedPets=Array.isArray(S.equippedPets)?S.equippedPets.filter(k=>/^p([0-9]|10)$/.test(k)).slice(0,3):[]; S.petLevels=S.petLevels&&typeof S.petLevels==='object'?S.petLevels:{}; S.decorations=Array.isArray(S.decorations)?S.decorations:[];
+S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0)); S.petLevels=S.petLevels&&typeof S.petLevels==='object'?S.petLevels:{}; S.decorations=Array.isArray(S.decorations)?S.decorations:[];
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e) {} };
 setInterval(save, 5000);
 addEventListener('pagehide', save);
@@ -274,81 +270,8 @@ function tree(x,z){
   g.position.set(x,0,z); scene.add(g);
 }
 house(-70,-22,0xf0e0c0); house(-48,22,0xf5d6a8); house(-28,-20,0xd8f0c8); house(-6,22,0xfff0b0);
-// Disposition droite : prairie d'origine, SHOP devant les bases, zone de sécurité au fond.
-const BASE_XS=[-52,-26,0,26,52];
-const BASE_COLORS=[0x4c91d5,0x55a86b,0xb17ad6,0xe29b45,0x4ab6b0];
-function signTexture(label,bg,fg){
-  const c=document.createElement('canvas');c.width=512;c.height=160;
-  const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);
-  x.fillStyle=fg||'#ffffff';x.font='900 48px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(label,256,82);
-  const t=new THREE.CanvasTexture(c);t.needsUpdate=true;return t;
-}
-function makeBasePlot(x,index){
-  const g=new THREE.Group(),color=BASE_COLORS[index];
-  const wood=new THREE.MeshStandardMaterial({color:0x80502e,roughness:.86});
-  const trim=new THREE.MeshStandardMaterial({color,roughness:.6});
-  const cream=new THREE.MeshStandardMaterial({color:0xf2e5c8,roughness:.8});
-  const grassFloor=new THREE.Mesh(new THREE.BoxGeometry(18,.22,14),new THREE.MeshStandardMaterial({color:0x72ad4c,roughness:1}));
-  grassFloor.position.y=.02;g.add(grassFloor);
-  const path=new THREE.Mesh(new THREE.BoxGeometry(3,.05,12),new THREE.MeshStandardMaterial({color:0xc9b58b,roughness:1}));
-  path.position.set(0,.15,0);g.add(path);
-  // Enclos ouvert : clôture basse, entrée dégagée et espace pour les animaux.
-  for(const z of [-6.7,6.7]){const rail=new THREE.Mesh(new THREE.BoxGeometry(18,.22,.22),wood);rail.position.set(0,1.05,z);g.add(rail);const rail2=rail.clone();rail2.position.y=.48;g.add(rail2);}
-  for(const sx of [-8.7,8.7]){for(const z of [-6.7,-3.3,0,3.3,6.7]){const post=new THREE.Mesh(new THREE.BoxGeometry(.32,1.45,.32),wood);post.position.set(sx,.72,z);g.add(post);}for(const z of [-5,0,5]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.2,.2,3.2),wood);rail.position.set(sx,1.05,z);g.add(rail);const rail2=rail.clone();rail2.position.y=.48;g.add(rail2);}}
-  // Petite arche et panneau de propriété.
-  const gate=new THREE.Mesh(new THREE.BoxGeometry(4,.25,.3),trim);gate.position.set(0,1.55,6.65);g.add(gate);
-  const board=new THREE.Mesh(new THREE.PlaneGeometry(10,2.1),new THREE.MeshBasicMaterial({map:signTexture(index===0?'TON ENCLOS':'ENCLOS '+String(index+1).padStart(2,'0'),'#174b7b'),side:THREE.DoubleSide}));
-  board.position.set(0,3.1,7.02);g.add(board);
-  // Fleurs et petites pierres pour donner un vrai jardin.
-  for(let i=0;i<8;i++){const x0=-7+(i%4)*4.5,z0=-5+Math.floor(i/4)*10;const flower=new THREE.Mesh(new THREE.SphereGeometry(.18,8,7),new THREE.MeshStandardMaterial({color:[0xffd45c,0xf28bb8,0xffffff,0x9c83e8][i%4]}));flower.position.set(x0,.45,z0);g.add(flower);}
-  g.position.set(x,0,-54);scene.add(g);return g;
-}
-const basePlots=BASE_XS.map((x,i)=>makeBasePlot(x,i));
-const basePlotGroup=basePlots[0];
-function makeStall(x,z,label,mainColor,accentColor){
-  const g=new THREE.Group();
-  const wood=new THREE.MeshStandardMaterial({color:0x80502e,roughness:.88});
-  const trim=new THREE.MeshStandardMaterial({color:0xf4dfb6,roughness:.8});
-  const roof=new THREE.MeshStandardMaterial({color:mainColor,roughness:.72});
-  const accent=new THREE.MeshStandardMaterial({color:accentColor,roughness:.72});
-  const dark=new THREE.MeshStandardMaterial({color:0x4b3022,roughness:.9});
-  const add=(geo,mat,px,py,pz)=>{const m=new THREE.Mesh(geo,mat);m.position.set(px,py,pz);g.add(m);return m;};
-  // Comptoir ouvert de petit stand, au lieu d'un bâtiment fermé.
-  add(new THREE.BoxGeometry(10,.55,3.2),wood,0,1.25,0);
-  add(new THREE.BoxGeometry(10,.18,3.35),trim,0,1.57,0);
-  for(const px of [-4.6,4.6]){
-    add(new THREE.BoxGeometry(.35,5,.35),wood,px,2.5,-1.25);
-    add(new THREE.BoxGeometry(.35,5,.35),wood,px,2.5,1.25);
-  }
-  add(new THREE.BoxGeometry(10.4,.35,4),roof,0,5.05,0);
-  // Auvent rayé et bord décoratif.
-  for(let i=0;i<8;i++){
-    const stripe=add(new THREE.BoxGeometry(1.3,.12,4.05),i%2?accent:roof,-4.55+i*1.3,4.82,0);
-  }
-  add(new THREE.BoxGeometry(10.5,.28,.35),accent,0,4.55,2.02);
-  add(new THREE.BoxGeometry(1.5,1.15,.22),dark,0,2.15,1.68);
-  const board=new THREE.Mesh(new THREE.PlaneGeometry(8.7,1.35),new THREE.MeshBasicMaterial({map:signTexture(label,'#3c281d'),side:THREE.DoubleSide}));
-  board.position.set(0,6.05,2.08);g.add(board);
-  // Étagères et petits objets décoratifs visibles derrière le comptoir.
-  for(let i=0;i<3;i++){
-    const box=add(new THREE.BoxGeometry(1.15,.85,.85),i===0?accent:trim,-3.1+i*3.1,2.15,-.55);
-    box.rotation.y=(i-1)*.08;
-  }
-  g.position.set(x,0,z);scene.add(g);return g;
-}
-const objectStall=makeStall(-10,-26,'BOUTIQUE OBJETS',0xe8a52e,0xffd66b);
-const upgradeStall=makeStall(10,-26,'BOUTIQUE PAYANTE',0x6b36c8,0xc7a3ff);
-// Zone de sécurité au fond, avec un bonus de vitesse et aucun combat réaliste.
-const safeFloor=new THREE.Mesh(new THREE.BoxGeometry(150,.35,14),new THREE.MeshStandardMaterial({color:0xc9d9c9,roughness:.95}));safeFloor.position.set(0,.02,-69);scene.add(safeFloor);
-const safeEdgeMat=new THREE.MeshStandardMaterial({color:0x2d8d69,roughness:.65});
-for(const x of [-74,74]){const p=new THREE.Mesh(new THREE.BoxGeometry(.7,3,14),safeEdgeMat);p.position.set(x,1.5,-69);scene.add(p);}
-const safeBoard=new THREE.Group();
-const boardBack=new THREE.Mesh(new THREE.BoxGeometry(26,5,.7),new THREE.MeshStandardMaterial({color:0x155c43,roughness:.6}));boardBack.position.y=8;safeBoard.add(boardBack);
-const boardFace=new THREE.Mesh(new THREE.PlaneGeometry(24,3.8),new THREE.MeshBasicMaterial({map:signTexture('ZONE DE SÉCURITÉ','#155c43'),side:THREE.DoubleSide}));boardFace.position.set(0,8,.38);safeBoard.add(boardFace);
-for(const x of [-10,10]){const post=new THREE.Mesh(new THREE.BoxGeometry(.8,8,.8),safeEdgeMat);post.position.set(x,4,0);safeBoard.add(post);}
-safeBoard.position.set(0,0,-62.4);scene.add(safeBoard);
-const speedPad=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.5,.35,32),new THREE.MeshStandardMaterial({color:0x32d17b,emissive:0x0d6737,emissiveIntensity:.7,roughness:.35}));speedPad.position.set(18,.35,-69);scene.add(speedPad);
-const speedRing=new THREE.Mesh(new THREE.TorusGeometry(2.6,.18,8,32),new THREE.MeshStandardMaterial({color:0xc8ff67,emissive:0x4b9e20,emissiveIntensity:.8}));speedRing.rotation.x=Math.PI/2;speedRing.position.set(18,.65,-69);scene.add(speedRing);
+// Petites boutiques et lampadaires pour donner de la vie au village de départ.
+for(let i=0;i<5;i++){const x=-68+i*13;const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,4.2,8),new THREE.MeshStandardMaterial({color:0x34495e}));pole.position.set(x,2.1,34);scene.add(pole);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.28,10,8),new THREE.MeshStandardMaterial({color:0xffe6a1,emissive:0x886022,emissiveIntensity:.7}));lamp.position.set(x,4.25,34);scene.add(lamp);}
 for(let i=0;i<24;i++){ tree(-74+Math.random()*82,-32+Math.random()*64); }
 // Tokyo : bambous, lanternes et porte torii.
 function bamboo(x,z){ const g=new THREE.Group(), stem=new THREE.MeshStandardMaterial({color:0x3f8d43}), joint=new THREE.MeshStandardMaterial({color:0x244f2b}); const h=7+Math.random()*4; const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,h,8),stem); trunk.position.y=h/2; g.add(trunk); for(let y=1.2;y<h;y+=1.35){const ring=new THREE.Mesh(new THREE.TorusGeometry(0.18,0.035,5,10),joint);ring.rotation.x=Math.PI/2;ring.position.y=y;g.add(ring);} for(let i=0;i<4;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(0.18,2,5),new THREE.MeshStandardMaterial({color:0x2d7136}));leaf.position.set((Math.random()-.5)*1.5,h-0.3,(Math.random()-.5)*1.5);leaf.rotation.z=(Math.random()-.5)*1.4;leaf.rotation.x=Math.PI/2;g.add(leaf);}g.position.set(x,0,z);scene.add(g); }
@@ -357,49 +280,10 @@ const torii=new THREE.Group(), toriiMat=new THREE.MeshStandardMaterial({color:0x
 // New York : petite skyline et statue de la Liberté.
 const cityX=44; for(let i=0;i<7;i++){const h=7+Math.random()*12;const b=new THREE.Mesh(new THREE.BoxGeometry(3.2,h,4),new THREE.MeshStandardMaterial({color:[0x65788b,0x8b9aaa,0x596a7a][i%3]}));b.position.set(35+i*2.8,h/2,-22+(i%2)*8);scene.add(b);}
 const pedestal=new THREE.Mesh(new THREE.BoxGeometry(5,5,5),new THREE.MeshStandardMaterial({color:0x9b9b91}));pedestal.position.set(cityX,2.5,2);scene.add(pedestal);const statueMat=new THREE.MeshStandardMaterial({color:0x65a99a});const statueBody=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.5,6,8),statueMat);statueBody.position.set(cityX,8,2);scene.add(statueBody);const statueHead=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),statueMat);statueHead.position.set(cityX,11.6,2);scene.add(statueHead);const arm=new THREE.Mesh(new THREE.BoxGeometry(0.65,5,0.65),statueMat);arm.position.set(cityX+2,11,2);arm.rotation.z=-0.35;scene.add(arm);const torch=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.45,1.5,8),new THREE.MeshStandardMaterial({color:0xffd45c}));torch.position.set(cityX+2.8,13.3,2);scene.add(torch);for(let i=0;i<7;i++){const spike=new THREE.Mesh(new THREE.ConeGeometry(0.22,1.2,5),statueMat);const a=i/7*Math.PI*2;spike.position.set(cityX+Math.cos(a)*1.1,12.4,2+Math.sin(a)*1.1);scene.add(spike);}
-// New York : vraie rue urbaine, trottoirs, marquages et panneaux.
-const nyRoad=new THREE.Mesh(new THREE.PlaneGeometry(15,76),new THREE.MeshStandardMaterial({color:0x343b45,roughness:1}));
-nyRoad.rotation.x=-Math.PI/2;nyRoad.position.set(44,.035,0);scene.add(nyRoad);
-for(const side of [-1,1]){
-  const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(3,.22,76),new THREE.MeshStandardMaterial({color:0xb8b8b2,roughness:1}));
-  sidewalk.position.set(44+side*9,.12,0);scene.add(sidewalk);
-  for(let z=-32;z<=32;z+=16){const lamp=new THREE.Group();const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,5,8),new THREE.MeshStandardMaterial({color:0x343b45}));pole.position.y=2.5;lamp.add(pole);const light=new THREE.Mesh(new THREE.SphereGeometry(.34,10,8),new THREE.MeshStandardMaterial({color:0xffe6a3,emissive:0xffbd55,emissiveIntensity:.7}));light.position.y=5.1;lamp.add(light);lamp.position.set(44+side*10,0,z);scene.add(lamp);}
-}
-for(let z=-30;z<=30;z+=10){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.28,.045,4.2),new THREE.MeshStandardMaterial({color:0xf4f0dc}));stripe.position.set(44,.08,z);scene.add(stripe);}
-function streetSign(x,z,label,color=0x2479b8){
-  const g=new THREE.Group(),pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,3.1,8),new THREE.MeshStandardMaterial({color:0x525b65}));pole.position.y=1.55;g.add(pole);
-  const board=new THREE.Mesh(new THREE.BoxGeometry(2.8,.85,.16),new THREE.MeshStandardMaterial({color,roughness:.6}));board.position.y=2.85;g.add(board);
-  const face=new THREE.Mesh(new THREE.PlaneGeometry(2.55,.62),new THREE.MeshBasicMaterial({map:signTexture(label,'#176b9b'),side:THREE.DoubleSide}));face.position.set(0,2.85,.1);g.add(face);g.position.set(x,0,z);scene.add(g);return g;
-}
-streetSign(35,-27,'BROADWAY');streetSign(53,26,'5TH AVE');
-function shrub(x,z,scale=1){
-  const g=new THREE.Group(),green=new THREE.MeshStandardMaterial({color:0x397d3c,roughness:1}),light=new THREE.MeshStandardMaterial({color:0x66a84b,roughness:1});
-  for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.85,10,8),i%2?green:light);b.scale.set(1,.8,1);b.position.set((i-2)*.58,.65+(i%2)*.15,(i%2)*.18);g.add(b);}
-  g.scale.setScalar(scale);g.position.set(x,0,z);scene.add(g);return g;
-}
-for(let i=0;i<15;i++)shrub(58+Math.random()*16,-32+Math.random()*64,.75+Math.random()*.55);
 // France : tour Eiffel construite avec des poutres 3D.
 function beamBetween(a,b,r,mat){const d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const m=new THREE.Mesh(new THREE.CylinderGeometry(r*0.72,r,d.length(),7),mat);m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());scene.add(m);}
 const ex=66,ez=0,iron=new THREE.MeshStandardMaterial({color:0x51483e});const feet=[[-5,0,-5],[5,0,-5],[-5,0,5],[5,0,5]],tops=[[-0.8,17,-0.8],[0.8,17,-0.8],[-0.8,17,0.8],[0.8,17,0.8]];for(let i=0;i<4;i++)beamBetween([ex+feet[i][0],feet[i][1],ez+feet[i][2]],[ex+tops[i][0],tops[i][1],ez+tops[i][2]],0.38,iron);for(const y of [5,10,15]){const w=10-(y/17)*8;const deck=new THREE.Mesh(new THREE.BoxGeometry(w,0.45,w),iron);deck.position.set(ex,y,ez);scene.add(deck);}const spire=new THREE.Mesh(new THREE.ConeGeometry(0.65,5,6),iron);spire.position.set(ex,19.5,ez);scene.add(spire);
 
-// Ressources décoratives à récolter dans chaque île.
-const resourceNodes=[];
-function makeResourceNode(x,z,kind,label){
-  const g=new THREE.Group(),green=new THREE.MeshStandardMaterial({color:kind==='bambou'?0x3c9b4d:0x4c9142,roughness:1}),wood=new THREE.MeshStandardMaterial({color:0x8b5a32,roughness:1});
-  if(kind==='bambou'){
-    for(let i=0;i<4;i++){const h=4.2+(i%2)*1.1;const stem=new THREE.Mesh(new THREE.CylinderGeometry(.14,.19,h,8),green);stem.position.set((i-1.5)*.42,h/2,0);g.add(stem);for(let y=1;y<h;y+=1.25){const ring=new THREE.Mesh(new THREE.TorusGeometry(.17,.035,5,10),wood);ring.rotation.x=Math.PI/2;ring.position.set((i-1.5)*.42,y,0);g.add(ring);}}
-  }else if(kind==='buisson'){
-    for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.72,10,8),green);b.position.set((i-2)*.48,.65+(i%2)*.18,(i%2)*.22);g.add(b);}
-  }else{
-    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,3.1,8),wood);pole.position.y=1.55;g.add(pole);
-    const board=new THREE.Mesh(new THREE.BoxGeometry(2.3,.8,.16),new THREE.MeshStandardMaterial({color:0x2279a7}));board.position.y=2.8;g.add(board);
-    const face=new THREE.Mesh(new THREE.PlaneGeometry(2.05,.58),new THREE.MeshBasicMaterial({map:signTexture(label||'CITY','#176b9b'),side:THREE.DoubleSide}));face.position.set(0,2.8,.1);g.add(face);
-  }
-  g.position.set(x,0,z);scene.add(g);resourceNodes.push({g,x,z,kind,timer:0});return g;
-}
-for(let i=0;i<7;i++)makeResourceNode(15+(i%3)*5,-23+Math.floor(i/3)*18,'bambou','');
-for(let i=0;i<8;i++)makeResourceNode(58+(i%4)*4,-25+Math.floor(i/4)*30,'buisson','');
-makeResourceNode(35,-12,'panneau','BROADWAY');makeResourceNode(53,14,'panneau','5TH AVE');
 // Herbe : instances de lames
 const bladeGeo = new THREE.BufferGeometry();
 bladeGeo.setAttribute('position', new THREE.Float32BufferAttribute([-0.07,0,0, 0.07,0,0, 0.02,1,0.02], 3));
@@ -413,7 +297,7 @@ const dummy = new THREE.Object3D(), col = new THREE.Color();
 const cells = [];
 for (let iz=0; iz<CELLS; iz++) for (let ix=0; ix<CELLS; ix++) {
   const c = {ix, iz, cx:(ix-CELLS/2+0.5)*CS, cz:(iz-CELLS/2+0.5)*CS, h:1, target:1, timer:0, gold:Math.random()<0.05, locked:false, drawn:-1, base:cells.length*BPC};
-  c.zone = zoneOf(c); c.locked = c.cz < -61 || (c.cz > -62 && c.cz < -47 && BASE_XS.some(x=>Math.abs(c.cx-x)<9.2)) || (c.cz > -44 && c.cz < -30 && Math.abs(c.cx)<9.5) || (c.cz > -31 && c.cz < -21 && (Math.abs(c.cx+10)<5.8 || Math.abs(c.cx-10)<5.8)); c.h = c.locked?0.02:1; c.target=c.h;
+  c.zone = zoneOf(c); c.locked = false; c.h = 1;
   cells.push(c);
   const zc = new THREE.Color(ZCOL[c.zone]);
   for (let k=0;k<BPC;k++) {
@@ -481,22 +365,14 @@ const mowerM=new THREE.MeshStandardMaterial({color:MOWERS[0].c});
 const darkM=new THREE.MeshStandardMaterial({color:0x333333});
 const mesh=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o;};
 const char=new THREE.Group(); scene.add(char);
-char.scale.setScalar(1.12);
 const body=new THREE.Group(); char.add(body);
 body.add(mesh(B(0.56,0.22,0.34),pantsM,0,1.0,0));
 body.add(mesh(B(0.62,0.78,0.36),shirtM,0,1.5,0));
 const head=new THREE.Group(); head.position.y=2.0; body.add(head);
-head.add(mesh(B(0.56,0.54,0.5),skinM,0,0,0));
-head.add(mesh(B(0.59,0.18,0.54),hairM,0,0.23,-0.015));
-head.add(mesh(B(0.15,0.22,0.53),hairM,-0.22,0.08,-0.015));
-head.add(mesh(B(0.15,0.22,0.53),hairM,0.22,0.08,-0.015));
-const eyeWhite=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5});
-head.add(mesh(B(0.105,0.12,0.035),eyeWhite,-0.13,0.035,0.258));
-head.add(mesh(B(0.105,0.12,0.035),eyeWhite,0.13,0.035,0.258));
-head.add(mesh(B(0.052,0.075,0.025),darkM,-0.13,0.025,0.28));
-head.add(mesh(B(0.052,0.075,0.025),darkM,0.13,0.025,0.28));
-const smileCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.09,-.13,.263),new THREE.Vector3(0,-.17,.28),new THREE.Vector3(.09,-.13,.263)]);
-head.add(new THREE.Mesh(new THREE.TubeGeometry(smileCurve,12,.018,6,false),darkM));
+head.add(mesh(B(0.44,0.44,0.42),skinM,0,0,0));
+head.add(mesh(B(0.46,0.16,0.44),hairM,0,0.2,0));
+head.add(mesh(B(0.07,0.07,0.02),darkM,-0.1,0.02,0.215));
+head.add(mesh(B(0.07,0.07,0.02),darkM,0.1,0.02,0.215));
 function limb(x,y,mat,g){ const grp=new THREE.Group(); grp.position.set(x,y,0); grp.add(g); body.add(grp); return grp; }
 const legL=limb(-0.17,0.95,pantsM,mesh(B(0.22,0.85,0.24),pantsM,0,-0.42,0));
 const legR=limb(0.17,0.95,pantsM,mesh(B(0.22,0.85,0.24),pantsM,0,-0.42,0));
@@ -525,7 +401,7 @@ function addDecoration(k){const idx=DECOR_KEYS.indexOf(k);if(idx<0)return;const 
  else {const base=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,.45,8),mat(0xe0b64d));base.position.set(x,.23,z);scene.add(base);const orb=new THREE.Mesh(new THREE.SphereGeometry(.75,12,10),mat(0xffd34d));orb.position.set(x,1.25,z);scene.add(orb);}}
 function refreshDecorations(){DECOR_KEYS.forEach(k=>{if(S[k]&&!scene.userData['placed_'+k]){addDecoration(k);scene.userData['placed_'+k]=true;}});renderDecorPanel();}
 function renderDecorPanel(){const el=$('decorList');if(!el)return;const defs=[['decorFlower','🌷','Fleurs colorées',1200],['decorBench','🪑','Banc de jardin',3500],['decorFountain','⛲','Fontaine',9000],['decorStatue','🗿','Statue dorée',25000]];el.innerHTML=defs.map(([k,ico,n,c])=>`<div class="decorItem"><span>${ico} ${n}</span><button data-decor="${k}" ${S[k]?'disabled':''}>${S[k]?'Posé':fmt(c)+' $'}</button></div>`).join('');}
-$('decorClose').addEventListener('click',()=>$('decorPanel').classList.remove('open'));
+$('decorBtn').addEventListener('click',()=>{$('decorPanel').classList.toggle('open');renderDecorPanel();});$('decorClose').addEventListener('click',()=>$('decorPanel').classList.remove('open'));
 $('decorList').addEventListener('click',e=>{const b=e.target.closest('[data-decor]');if(!b)return;const k=b.dataset.decor;const it=ALL_ITEMS.find(x=>x.k===k);if(!it||S[k]||S.cash<it.c(0))return;S.cash-=it.c(0);S[k]=1;save();refreshDecorations();updateHUD();renderShop();});
 function applyAll(){ applyMower(); applyOutfit(); applyLand(); }
 applyAll();
@@ -606,17 +482,9 @@ function makePetModel(def){
     for(const s of [-1,1])add(new THREE.CylinderGeometry(.07,.09,.3,8),bodyMat,s*.2,.17,0);
   }
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-  g.visible=!!S[def.k]&&S.equippedPets.includes(def.k);scene.add(g);return {g,x:0,z:0,k:def.k};
+  g.visible=!!S[def.k];scene.add(g);return {g,x:0,z:0,k:def.k};
 }
 const pets=PET_DEFS.map(makePetModel);
-const basePets3D=PET_DEFS.map(makePetModel);
-const baseEggGroup=new THREE.Group();
-const eggShell=new THREE.Mesh(new THREE.SphereGeometry(.8,20,16),new THREE.MeshStandardMaterial({color:0xf4df9b,roughness:.55}));eggShell.scale.set(.72,1.05,.72);eggShell.position.y=.95;baseEggGroup.add(eggShell);
-const eggStripe=new THREE.Mesh(new THREE.TorusGeometry(.62,.09,8,24),new THREE.MeshStandardMaterial({color:0x6ab8e8,roughness:.4}));eggStripe.position.y=.95;eggStripe.rotation.x=Math.PI/2;baseEggGroup.add(eggStripe);
-baseEggGroup.position.set(-52,.45,-55.5);scene.add(baseEggGroup);
-function updateBaseUI(){const level=S.baseLevel||1,cost=level===1?10000:30000;if($('baseUpgradeInfo'))$('baseUpgradeInfo').textContent=level>=3?'Niveau de base maximum atteint.':'Niveau de base '+level+' · Prochaine amélioration : '+fmt(cost)+' $';if($('upgradeBase')){$('upgradeBase').disabled=level>=3||S.cash<cost;$('upgradeBase').textContent=level>=3?'Base au niveau maximum':'Améliorer la base · '+fmt(cost)+' $';}}
-function renderBasePets(){const el=$('basePets');if(!el)return;el.innerHTML=PET_DEFS.filter(p=>S[p.k]).map(p=>{const on=S.equippedPets.includes(p.k);return `<div class="basePet"><span style="font-size:28px">${({p0:'🐔',p1:'🐑',p2:'🐐',p3:'🐢',p4:'🦁',p5:'🦀',p6:'🐊',p7:'🐼',p8:'🦊',p9:'🦈',p10:'🐉'})[p.k]}</span><div class="grow"><b>${p.name}</b><div class="s">${p.bonus}</div></div><button data-equip="${p.k}">${on?'Déséquiper':'Équiper'}</button></div>`;}).join('')||'<p class="s">Tu n’as pas encore d’animal. Achète un œuf dans le SHOP !</p>';updateBaseUI();}
-$('basePets').addEventListener('click',e=>{const b=e.target.closest('[data-equip]');if(!b)return;const k=b.dataset.equip;if(S.equippedPets.includes(k))S.equippedPets=S.equippedPets.filter(x=>x!==k);else if(S.equippedPets.length<3)S.equippedPets.push(k);else{$('baseStatus').textContent='Tu peux équiper seulement 3 animaux à la fois.';return;}save();renderBasePets();updateEggUI();});
 
 // ---------- Contrôles ----------
 const keys={};
@@ -628,19 +496,18 @@ const joy=$('joy'), knob=$('knob'); let joyId=null; const joyVec={x:0,y:0};
 function moveJoy(e){
   const r=joy.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
   let dx=e.clientX-cx, dy=e.clientY-cy;
-  const R=Math.max(24,r.width/2-30), L=Math.hypot(dx,dy);
+  const R=r.width/2-28, L=Math.hypot(dx,dy);
   if(L>R){ dx*=R/L; dy*=R/L; }
   knob.style.transform=`translate(${dx}px,${dy}px)`;
   joyVec.x=dx/R; joyVec.y=-dy/R;
 }
-joy.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();joyId=e.pointerId;joy.setPointerCapture(e.pointerId);moveJoy(e);});
-joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId){e.preventDefault();moveJoy(e);}});
-const endJoy=e=>{if(e.pointerId!==joyId)return;joyId=null;joyVec.x=joyVec.y=0;knob.style.transform='';};
-joy.addEventListener('pointerup',endJoy);joy.addEventListener('pointercancel',endJoy);joy.addEventListener('lostpointercapture',endJoy);
-$('jump').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();jumpBuf=0.2;});
-$('jump').addEventListener('contextmenu',e=>e.preventDefault());
+joy.addEventListener('pointerdown', e=>{ joyId=e.pointerId; joy.setPointerCapture(e.pointerId); moveJoy(e); });
+joy.addEventListener('pointermove', e=>{ if(e.pointerId===joyId) moveJoy(e); });
+const endJoy = e=>{ if(e.pointerId!==joyId) return; joyId=null; joyVec.x=joyVec.y=0; knob.style.transform=''; };
+joy.addEventListener('pointerup', endJoy); joy.addEventListener('pointercancel', endJoy);
+$('jump').addEventListener('pointerdown', e=>{ e.preventDefault(); jumpBuf=0.15; });
 
-let yaw=-Math.PI/2, pitch=0.42, dist=7, dragId=null, lx=0, ly=0;
+let yaw=0, pitch=0.45, dist=7, dragId=null, lx=0, ly=0;
 renderer.domElement.addEventListener('pointerdown', e=>{ dragId=e.pointerId; lx=e.clientX; ly=e.clientY; });
 addEventListener('pointermove', e=>{
   if(e.pointerId!==dragId) return;
@@ -666,13 +533,10 @@ function renderShop(){
   }
   $('list').innerHTML=h;updateEggUI();
 }
-function updateEggUI(){if($('eggCount'))$('eggCount').textContent='Œufs disponibles : '+S.eggs;if($('buyEgg'))$('buyEgg').disabled=S.cash<2500;if($('baseEggInfo'))$('baseEggInfo').textContent='Œufs dans le sac : '+S.eggs+' · Œufs posés dans la base : '+S.placedEggs;if($('placeBaseEgg'))$('placeBaseEgg').disabled=S.eggs<1;if($('hatchBaseEgg'))$('hatchBaseEgg').disabled=S.placedEggs<1;}
-function hatchEgg(fromPlaced=false){if(!fromPlaced&&S.eggs<1){$('eggResult').textContent='Aucun œuf disponible à faire éclore.';return;}if(!fromPlaced)S.eggs--;const weights=[69,25,5,1,0.5,0.3,0.15,0.05];if(activeGlobalEvent&&activeGlobalEvent.kind==='chance'){const luck=Number(activeGlobalEvent.multiplier)||4;for(let i=3;i<weights.length;i++)weights[i]*=luck;}if(S.p5)for(let i=3;i<weights.length;i++)weights[i]*=1.25;if(S.p8)for(let i=3;i<weights.length;i++)weights[i]*=1.5;const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,index=0;for(;index<weights.length-1;index++){roll-=weights[index];if(roll<=0)break;}const def=PET_DEFS[index+3];if(S[def.k]){S.cash+=5000;$('eggResult').textContent='Doublon : '+def.name+' · 5 000 $ reçus !';}else{S[def.k]=1;$('eggResult').textContent='🎉 Incroyable ! Tu as obtenu : '+def.name+' !';}save();updateHUD();updateEggUI();renderBasePets();}
+function updateEggUI(){if(!$('eggCount'))return;$('eggCount').textContent='Œufs disponibles : '+S.eggs;$('buyEgg').disabled=S.cash<2500;$('openEgg').disabled=S.eggs<1;}
+function hatchEgg(){if(S.eggs<1){$('eggResult').textContent='Tu n’as pas d’œuf.';return;}S.eggs--;const weights=[69,25,5,1,0.5,0.3,0.15,0.05];if(activeGlobalEvent&&activeGlobalEvent.kind==='chance'){const luck=Number(activeGlobalEvent.multiplier)||4;for(let i=3;i<weights.length;i++)weights[i]*=luck;}if(S.p5)for(let i=3;i<weights.length;i++)weights[i]*=1.25;if(S.p8)for(let i=3;i<weights.length;i++)weights[i]*=1.5;const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,index=0;for(;index<weights.length-1;index++){roll-=weights[index];if(roll<=0)break;}const def=PET_DEFS[index+3];if(S[def.k]){S.cash+=5000;$('eggResult').textContent='Doublon : '+def.name+' · 5 000 $ reçus !';}else{S[def.k]=1;$('eggResult').textContent='🎉 Incroyable ! Tu as obtenu : '+def.name+' !';}save();updateHUD();updateEggUI();}
 $('buyEgg').addEventListener('click',()=>{if(S.cash<2500)return;S.cash-=2500;S.eggs++;save();updateHUD();updateEggUI();$('eggResult').textContent='Un œuf a été ajouté à ton inventaire.';});
-$('placeBaseEgg').addEventListener('click',()=>{if(S.eggs<1)return;S.eggs--;S.placedEggs++;save();updateEggUI();$('baseStatus').textContent='🥚 Ton œuf est posé dans la base. Tu peux maintenant le faire éclore !';});
-$('hatchBaseEgg').addEventListener('click',()=>{if(S.placedEggs<1)return;S.placedEggs--;hatchEgg(true);$('baseStatus').textContent=$('eggResult').textContent;save();updateEggUI();});
-$('closeBase').addEventListener('click',()=>{$('baseBox').classList.remove('open');shopOpen=false;});
-$('baseBox').addEventListener('click',e=>{if(e.target.id==='baseBox'){$('baseBox').classList.remove('open');shopOpen=false;}});
+$('openEgg').addEventListener('click',hatchEgg);
 $('list').addEventListener('click', e=>{
   const up=e.target.closest('.petUpgrade');if(up){const k=up.dataset.pet,cost=petLevelCost(k);if(!S[k]||S.cash<cost)return;S.cash-=cost;S.petLevels[k]=petLevel(k)+1;save();renderShop();updateHUD();return;}
   const b=e.target.closest('.buy');if(!b)return;const it=ALL_ITEMS.find(i=>i.k===b.dataset.k);if(!it)return;const l=S[it.k]||0,x=info(it,l);if(!x||S.cash<x.cost)return;S.cash-=x.cost;S[it.k]++;
@@ -680,22 +544,14 @@ $('list').addEventListener('click', e=>{
 });
 $('objectsTab').addEventListener('click',()=>{shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();});
 $('passesTab').addEventListener('click',()=>{shopTab="passes";$('passesTab').classList.add("active");$('objectsTab').classList.remove("active");$('shopNote').textContent="Tes trois Game Pass sont réunis ici. Ils restent identiques.";renderShop();});
-function openShop(){shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();$('shop').classList.add('open');shopOpen=true;}
-function openPaidShop(){shopTab="passes";$('objectsTab').classList.remove("active");$('passesTab').classList.add("active");$('shopNote').textContent="Offres de la boutique payante et avantages disponibles.";renderShop();$('shop').classList.add('open');shopOpen=true;}
-$('paidShopBtn').addEventListener('click',openPaidShop);
-$('shopBtn').addEventListener('click',openShop);
-$('worldShopBtn').addEventListener('click',openShop);
-$('worldBaseBtn').addEventListener('click',()=>{$('baseBox').classList.add('open');shopOpen=true;renderBasePets();updateEggUI();updateBaseUI();});
-let speedBoostT=0;
-$('worldSpeedBtn').addEventListener('click',()=>{speedBoostT=15;popup(px,2,pz,'⚡ BOOST DE VITESSE !',true);$('worldSpeedBtn').textContent='⚡ BOOST ACTIVÉ';});
-$('upgradeBase').addEventListener('click',()=>{const level=S.baseLevel||1,cost=level===1?10000:30000;if(level>=3||S.cash<cost)return;S.cash-=cost;S.baseLevel=level+1;save();updateHUD();updateBaseUI();$('baseStatus').textContent='🏗️ Ta base a été agrandie !';});
+$('shopBtn').addEventListener('click', ()=>{ shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop(); $('shop').classList.add('open'); shopOpen=true; });
 const closeShop=()=>{ $('shop').classList.remove('open'); shopOpen=false; };
 $('closeShop').addEventListener('click', closeShop);
 $('shop').addEventListener('click', e=>{ if(e.target.id==='shop') closeShop(); });
 let armed=false;
 $('reset').addEventListener('click', ()=>{
   if(!armed){ armed=true; $('reset').textContent='Cliquer encore pour CONFIRMER'; setTimeout(()=>{armed=false;$('reset').textContent='Réinitialiser la sauvegarde';},3000); return; }
-  S={...DEF}; localStorage.removeItem(SAVE_KEY); applyAll(); renderShop(); renderBasePets(); updateHUD(); armed=false; $('reset').textContent='Réinitialiser la sauvegarde';
+  S={...DEF}; localStorage.removeItem(SAVE_KEY); applyAll(); renderShop(); updateHUD(); armed=false; $('reset').textContent='Réinitialiser la sauvegarde';
 });
 
 // ---------- Jeu ----------
@@ -706,7 +562,7 @@ const camDes=new THREE.Vector3(), tgtV=new THREE.Vector3();
 function updateHUD(){
   $('cash').textContent = fmt(S.cash)+' $';
   $('lvlTxt').textContent = 'Niveau '+S.level; $('xpfill').style.width = (100*S.xp/xpNeed()).toFixed(1)+'%';
-  $('stats').textContent = `Coupes : ${fmt(S.cuts)} · ${MOWERS[S.mower].n} · Zone : ${ZNAME[zoneOf({ix:Math.floor((px+HW)/CS)})]} · Œufs : ${S.eggs}`; if(typeof updateEggUI==='function')updateEggUI();if(typeof updateBaseUI==='function')updateBaseUI();
+  $('stats').textContent = `Coupes : ${fmt(S.cuts)} · ${MOWERS[S.mower].n} · Zone : ${ZNAME[zoneOf({ix:Math.floor((px+HW)/CS)})]} · Œufs : ${S.eggs}`; if(typeof updateEggUI==='function')updateEggUI();
 }
 function flash(){
   if(flashing) return;
@@ -741,20 +597,9 @@ function tryCut(){
     cut(c);
   }
 }
-function tryHarvest(dt){
-  for(const n of resourceNodes){
-    if(n.timer>0){n.timer-=dt;if(n.timer<=0)n.g.visible=true;continue;}
-    if(!n.g.visible)continue;
-    const dx=n.x-px,dz=n.z-pz;
-    if(dx*dx+dz*dz>7.5)continue;
-    n.g.visible=false;n.timer=12;
-    const reward=n.kind==='bambou'?85:n.kind==='buisson'?110:65;
-    S.cash+=reward;S.cuts++;addXP(3);popup(n.x,2,n.z,'+'+reward+' $ · '+(n.kind==='bambou'?'Bambou':n.kind==='buisson'?'Buisson':'Panneau'),true);flash();save();updateHUD();
-  }
-}
 
 function update(dt){
-  T+=dt;speedBoostT=Math.max(0,speedBoostT-dt);if(speedBoostT<=0&&$('worldSpeedBtn'))$('worldSpeedBtn').textContent='⚡ BOOST DE VITESSE';
+  T+=dt;
   let len=0, moving=false;
   if(!shopOpen){
     const f=keys.KeyW||keys.KeyZ||keys.ArrowUp, b=keys.KeyS||keys.ArrowDown;
@@ -764,7 +609,7 @@ function update(dt){
     const m=Math.hypot(mx,my)||1; mx/=m; my/=m;
     if(len>0.05){
       moving=true;
-      const sp=(6+0.8*S.speed)*(S.pass3?1.35:1)*(speedBoostT>0?1.75:1)*len;
+      const sp=(6+0.8*S.speed)*(S.pass3?1.35:1)*len;
       const fx=-Math.sin(yaw), fz=-Math.cos(yaw), rx=Math.cos(yaw), rz=-Math.sin(yaw);
       const dx=rx*mx+fx*my, dz=rz*mx+fz*my;
       px+=dx*sp*dt; pz+=dz*sp*dt;
@@ -775,7 +620,6 @@ function update(dt){
     px=Math.max(-HW+0.6,Math.min(maxX(),px));
     pz=Math.max(-HW+0.6,Math.min(HW-0.6,pz));
     tryCut();
-    tryHarvest(dt);
   }
   // Saut et gravité
   jumpBuf=Math.max(0,jumpBuf-dt);
@@ -786,20 +630,11 @@ function update(dt){
   char.rotation.y=facing;
 
   pets.forEach((p,i)=>{
-    p.g.visible=!!S[p.k]&&S.equippedPets.includes(p.k); if(!p.g.visible) return;
+    p.g.visible=!!S[p.k]; if(!p.g.visible) return;
     const tx2=px-Math.sin(facing)*(1.6+i*0.8), tz2=pz-Math.cos(facing)*(1.6+i*0.8);
     p.x+=(tx2-p.x)*Math.min(1,dt*3); p.z+=(tz2-p.z)*Math.min(1,dt*3);
     p.g.position.set(p.x,Math.abs(Math.sin(T*8+i))*0.1,p.z); p.g.rotation.y=facing;
   });
-  basePets3D.forEach((p,i)=>{
-    const owned=!!S[p.k],equipped=S.equippedPets.includes(p.k);p.g.visible=owned&&!equipped;
-    if(!p.g.visible){p.started=false;return;}
-    if(!p.started){p.x=-52+(Math.random()-.5)*10;p.z=-54+(Math.random()-.5)*8;p.tx=p.x;p.tz=p.z;p.started=true;}
-    if(Math.hypot(p.tx-p.x,p.tz-p.z)<.65){p.tx=-52+(Math.random()-.5)*11;p.tz=-54+(Math.random()-.5)*9;}
-    p.x+=(p.tx-p.x)*Math.min(1,dt*.65);p.z+=(p.tz-p.z)*Math.min(1,dt*.65);
-    p.g.position.set(p.x,Math.abs(Math.sin(T*2+i))*.08,p.z);p.g.rotation.y=Math.atan2(p.tx-p.x,p.tz-p.z);
-  });
-  baseEggGroup.visible=S.placedEggs>0;baseEggGroup.rotation.y=Math.sin(T*1.2)*.08;
   // Animation
   const k=Math.min(1,dt*12);
   let tL,tR,aL,aR;
@@ -851,8 +686,6 @@ function update(dt){
   camDes.set(tx+Math.sin(yaw)*cp*dist, ty+sp2*dist, tz+Math.cos(yaw)*cp*dist);
   camera.position.lerp(camDes, 1-Math.exp(-dt*9));
   camera.lookAt(tgtV);
-  const placeMarker=(id,x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);const el=$(id);if(!el)return;const visible=v.z<1&&v.z>-1&&v.x>-1.2&&v.x<1.2&&v.y>-1.2&&v.y<1.2;el.style.display=visible?'block':'none';if(visible)el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;};
-  placeMarker('worldShopBtn',-10,7.8,-26);placeMarker('worldBaseBtn',-52,9,-46);placeMarker('worldSpeedBtn',18,4,-69);
 
   barriers.forEach(br=>{
     const open=zoneOpen(br.b); br.wall.visible=!open;
@@ -876,7 +709,7 @@ function frame(now){
   renderer.render(scene,camera);
 }
 camera.position.set(px,5,pz+8); camera.lookAt(px,1,pz);
-updateHUD();refreshDecorations();renderDecorPanel();renderBasePets();updateEggUI();updateBaseUI();
+updateHUD();refreshDecorations();renderDecorPanel();
 requestAnimationFrame(frame);
 }
 </script>

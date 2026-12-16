@@ -544,7 +544,7 @@ $('indexBox').addEventListener('click',e=>{if(e.target.id==='indexBox'){$('index
 
 // ---------- Contrôles ----------
 const keys={};
-addEventListener('keydown', e=>{ keys[e.code]=true; if(e.code==='Space'){ e.preventDefault(); jumpBuf=0.15; } if(e.code==='KeyF'&&!e.repeat&&!shopOpen){e.preventDefault();if(px>-84&&px<-15&&pz>-15&&pz<15){renderShop();$('shop').classList.add('open');shopOpen=true;}else if(px>-78&&px<-24&&pz>4){$('inventoryBox').classList.add('open');renderInventory();shopOpen=true;}} });
+addEventListener('keydown', e=>{ keys[e.code]=true; if(e.code==='Space'){ e.preventDefault(); jumpBuf=0.15; } if(e.code==='KeyF'&&!e.repeat&&!shopOpen){e.preventDefault();if(px>-78&&px<-24&&pz>4&&pz<16){$('inventoryBox').classList.add('open');renderInventory();shopOpen=true;}else if(px>-84&&px<-15&&pz>-15&&pz<4){renderShop();$('shop').classList.add('open');shopOpen=true;}} });
 addEventListener('keyup', e=>{ keys[e.code]=false; });
 addEventListener('blur', ()=>{ for(const k in keys) keys[k]=false; });
 

@@ -20,7 +20,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .lbl{position:absolute;left:0;top:0;background:#c0392b;color:#fff;font-weight:800;padding:6px 10px;border-radius:10px;white-space:nowrap;font-size:15px}
 .lbl.open{background:#27ae60}
 button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
-#adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 70px);left:14px;width:34px;height:34px;padding:0;border-radius:50%;background:#34495e;color:#fff;font-size:0;box-shadow:0 3px 9px rgba(0,0,0,.25)}#adminBtn:before{content:"⚙";font-size:18px}
+#adminBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 60px);right:14px;background:#34495e;color:#fff;font-weight:800;padding:8px 12px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 #adminBox{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:20}
 #adminBox.open{display:flex}
 #adminPanel{background:linear-gradient(145deg,#17263b,#243b55);color:#f4f8ff;width:min(460px,94vw);max-height:90vh;overflow:auto;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.42)}
@@ -36,13 +36,6 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .adminAction{display:block;width:100%;background:#2463a6;color:white;font-weight:700;border:0!important}
 #adminStatus{font-size:13px;color:#245b2b;min-height:20px;margin-top:8px}
 #eventBanner{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:50%;transform:translateX(-50%);background:#6d3fc0;color:#fff;padding:8px 13px;border-radius:12px;font-weight:800;display:none;z-index:5;pointer-events:none;white-space:nowrap;max-width:92vw;font-size:13px;text-align:center}
-#decorBtn{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 62px);pointer-events:auto;background:linear-gradient(120deg,#1c9a75,#36bd91);color:#fff;font-weight:800;padding:8px 11px;border-radius:12px;box-shadow:0 4px 12px #0004;font-size:13px}
-#decorPanel{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 112px);width:min(270px,78vw);max-height:58vh;overflow:auto;background:rgba(17,38,53,.96);color:#fff;border:1px solid #ffffff44;border-radius:16px;padding:12px;z-index:12;display:none;pointer-events:auto;box-shadow:0 12px 35px #0006}
-#decorPanel.open{display:block}#decorPanel h3{margin:2px 0 8px}#decorPanel .decorItem{display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid #ffffff22;font-size:13px}#decorPanel .decorItem button{margin-left:auto;background:#28ad7a;color:white;border-radius:8px;padding:7px;font-weight:800}#decorPanel .decorItem button:disabled{background:#65727b}
-#dailyUpdate{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:6;background:linear-gradient(120deg,#f5a623,#e66a27);color:#fff;padding:9px 12px;border-radius:12px;font-size:12px;font-weight:900;box-shadow:0 4px 14px #0004;pointer-events:none;text-align:center;max-width:145px}
-.animalCard{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border-radius:15px;background:linear-gradient(110deg,#eaf5ff,#fff);border:1px solid #d5e5f5}
-.animalPic{width:58px;height:58px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 25%,#fff,#d8eaff);box-shadow:inset 0 0 0 1px #bcd4eb}
-.animalInfo{flex:1;min-width:0}.animalInfo b{display:block;color:#193b5b}.animalInfo .s{margin-top:3px}.animalBtns{display:flex;flex-direction:column;gap:5px}.animalBtns button{font-size:11px;padding:7px 8px;white-space:nowrap}
 #shopBtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;background:#f39c12;color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 #joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
@@ -62,7 +55,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .passIcon{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:25px;background:#d9eaff}
 .passCard b{display:block;color:#193b5b}.passCard .s{margin-top:3px}
 .passCard .buy{margin-left:auto}
-#panel h2{margin:0;font-size:22px}.shopTabs{display:flex;gap:8px;margin:14px 0 8px}.shopTab{flex:1;padding:10px 8px;border-radius:11px;background:#e5edf5;color:#29445c;font-weight:800;font-size:13px}.shopTab.active{background:linear-gradient(110deg,#237bd1,#36a9c7);color:#fff}.shopNote{font-size:12px;color:#6b7d8d;margin:0 0 8px}
+#panel h2{margin:0;font-size:22px}
 #panel h3{margin:16px 0 4px;font-size:14px;text-transform:uppercase;color:#888;letter-spacing:.5px}
 .head{display:flex;justify-content:space-between;align-items:center}
 #closeShop{background:#eee;border-radius:10px;padding:6px 12px;font-weight:700}
@@ -81,20 +74,15 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <div id="lvl"><span id="lvlTxt">Niveau 1</span><div id="xpbar"><div id="xpfill"></div></div></div>
   <button id="shopBtn">🛒 Boutique</button>
   <button id="adminBtn">⚙ Admin</button>
-  <button id="decorBtn">🌷 Déco</button>
-  <div id="dailyUpdate">🔔 UPDATE<br>TOUS LES JOURS<br>À 16H30</div>
   <div id="hint">ZQSD / flèches pour marcher · Espace pour sauter · glisser pour tourner</div>
   <div id="joy"><div id="knob"></div></div>
   <button id="jump">SAUTER</button>
   <div id="eventBanner"></div>
 </div>
-<div id="decorPanel"><div class="head"><h3>🌼 Décorations</h3><button id="decorClose">✕</button></div><div class="s" style="color:#d5e6f4">Décore les côtés de ton terrain !</div><div id="decorList"></div></div>
 <div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Envoyer l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal (surcheaté)</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les 8 nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
 <div id="shop">
   <div id="panel">
     <div class="head"><h2>Boutique</h2><button id="closeShop">✕</button></div>
-    <div class="shopTabs"><button class="shopTab active" id="objectsTab">🛍️ Objets</button><button class="shopTab" id="passesTab">💎 Game Pass</button></div>
-    <div class="shopNote" id="shopNote">Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.</div>
     <div id="list"></div>
     <div id="eggBox" style="margin-top:16px;padding:12px;background:#fff8df;border-radius:12px"><h3 style="margin-top:0">🥚 Œufs mystères</h3><div id="eggCount" class="s">Œufs : 0</div><button class="buy" id="buyEgg">Acheter un œuf · 2 500 $</button> <button class="buy" id="openEgg">Ouvrir un œuf</button><div id="eggResult" class="s" style="margin-top:8px"></div></div>
     <button id="reset">Réinitialiser la sauvegarde</button>
@@ -104,7 +92,6 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 <script>
 function boot(){
 const $ = id => document.getElementById(id);
-let shopTab="objects";
 const adminBox=$('adminBox');
 $('adminBtn').addEventListener('click', async()=>{ const btn=$('adminBtn'); try { if(!adminToken){ const key=prompt('Entre ta clé administrateur.'); if(!key) return; btn.disabled=true; btn.textContent='Connexion…'; const d=await apiCall('/api/admin/login',{key:key.trim()}); adminToken=d.token; sessionStorage.setItem('tondeuse-admin-session',adminToken); } $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.'; adminBox.classList.add('open'); } catch(e){ adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Clé incorrecte. Vérifie les chiffres et réessaie.':e.message); } finally{btn.disabled=false;btn.textContent='⚙ Admin';} });
 $('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));
@@ -121,16 +108,14 @@ const apiCall = async (url, body, token) => { let last; for(let attempt=0;attemp
 async function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; updateEventBanner(); }catch(e){} }
 function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activeGlobalEvent){b.style.display='none';return;} const ms=Math.max(0,activeGlobalEvent.expires_at-Date.now()); const total=Math.ceil(ms/1000); const mm=String(Math.floor(total/60)).padStart(2,'0'), ss=String(total%60).padStart(2,'0'); const label=activeGlobalEvent.kind==='chance'?'🍀 Chance du serveur':activeGlobalEvent.kind==='herbe'?'🌱 Herbe rapide':'🎉 '+activeGlobalEvent.message; b.style.display=ms>0?'block':'none'; b.textContent=label+' x'+activeGlobalEvent.multiplier+' · '+mm+':'+ss; if(ms<=0) activeGlobalEvent=null; }
 setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
-function updateDailyUpdate(){const el=$('dailyUpdate');if(!el)return;const now=new Date(),target=new Date(now);target.setHours(16,30,0,0);if(now>=target)target.setDate(target.getDate()+1);const sec=Math.max(0,Math.floor((target-now)/1000)),hh=String(Math.floor(sec/3600)).padStart(2,'0'),mm=String(Math.floor(sec%3600/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');el.innerHTML='🔔 UPDATE<br>TOUS LES JOURS À 16H30<br><small>Prochaine : '+hh+':'+mm+':'+ss+'</small>';}
-setInterval(updateDailyUpdate,1000);updateDailyUpdate();
-const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,petLevels:{},decorations:[],decorFlower:0,decorBench:0,decorFountain:0,decorStatue:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
+const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
 const commandSince = Date.now();
 async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'?since='+commandSince:'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(1e12,Number(S.cash||0)+Number(c.value||0)); else if(c.kind==='eggs') S.eggs=Math.min(1000000,Number(S.eggs||0)+Number(c.value||0)); else if(/^p([0-9]|10)$/.test(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); if(typeof updateEggUI==='function') updateEggUI(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
 setInterval(syncAdminCommands,5000); syncAdminCommands();
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e) {}
-S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0)); S.petLevels=S.petLevels&&typeof S.petLevels==='object'?S.petLevels:{}; S.decorations=Array.isArray(S.decorations)?S.decorations:[];
+S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0));
 const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e) {} };
 setInterval(save, 5000);
 addEventListener('pagehide', save);
@@ -138,13 +123,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 const fmt = n => Math.floor(n).toLocaleString('fr-FR');
 
 const MOWERS = [
-  {n:'Tondeuse de base', d:'Rayon de coupe 1,6 m', r:1.6, c:0xe74c3c, cost:0,icon:'🟥'},
-  {n:'Tondeuse Pro', d:'Rayon de coupe 2,4 m', r:2.4, c:0x3498db, cost:500,icon:'🔵'},
-  {n:'Tondeuse Turbo', d:'Rayon de coupe 3,2 m', r:3.2, c:0xf39c12, cost:3000,icon:'🟠'},
-  {n:'Tondeuse Ultime', d:'Rayon de coupe 4,2 m, coque violette', r:4.2, c:0x9b59b6, cost:15000,icon:'🟣'},
-  {n:'Tondeuse Néon',d:'Rayon 4,8 m · finition lumineuse',r:4.8,c:0x21e6b5,cost:45000,icon:'💚'},
-  {n:'Tondeuse Galaxie',d:'Rayon 5,4 m · édition cosmique',r:5.4,c:0x7047d8,cost:120000,icon:'🌌'},
-  {n:'Tondeuse Légendaire',d:'Rayon 6,2 m · puissance maximale',r:6.2,c:0xffd34d,cost:350000,icon:'👑'}
+  {n:'Tondeuse de base', d:'Rayon de coupe 1,6 m', r:1.6, c:0xe74c3c, cost:0},
+  {n:'Tondeuse Pro', d:'Rayon de coupe 2,4 m', r:2.4, c:0x3498db, cost:500},
+  {n:'Tondeuse Turbo', d:'Rayon de coupe 3,2 m', r:3.2, c:0xf39c12, cost:3000},
+  {n:'Tondeuse Ultime', d:'Rayon de coupe 4,2 m, coque violette', r:4.2, c:0x9b59b6, cost:15000}
 ];
 const LANDS = [
   {n:'Parcelle de départ', half:10},
@@ -152,14 +134,10 @@ const LANDS = [
   {n:'Grand domaine', d:'Terrain complet de 60 m', half:20, cost:6000}
 ];
 const OUTFITS = [
-  {n:'Tenue bleue',c:0x2e86de,cost:0,icon:'🔵'},
-  {n:'Tenue verte',d:'T-shirt vert',c:0x27ae60,cost:300,icon:'🟢'},
-  {n:'Tenue rouge',d:'T-shirt rouge',c:0xc0392b,cost:800,icon:'🔴'},
-  {n:'Tenue dorée',d:'T-shirt doré',c:0xf1c40f,cost:2500,icon:'✨'},
-  {n:'Tenue Galaxy',d:'Style spatial violet',c:0x743de2,cost:12000,icon:'🌌'},
-  {n:'Tenue Néon',d:'Style lumineux turquoise',c:0x13d6bc,cost:30000,icon:'💠'},
-  {n:'Tenue Royale',d:'Tenue rouge et or',c:0xb51f38,cost:80000,icon:'👑'},
-  {n:'Tenue Diamant',d:'Style bleu glacé',c:0x8be7ff,cost:180000,icon:'💎'}
+  {n:'Tenue bleue', c:0x2e86de, cost:0},
+  {n:'Tenue verte', d:'T-shirt vert', c:0x27ae60, cost:300},
+  {n:'Tenue rouge', d:'T-shirt rouge', c:0xc0392b, cost:800},
+  {n:'Tenue dorée', d:'T-shirt doré', c:0xf1c40f, cost:2500}
 ];
 const SHOP = [
   {cat:'Améliorations', items:[
@@ -172,25 +150,11 @@ const SHOP = [
     {k:'mower', t:MOWERS, label:'Tondeuse'}
   ]},
   {cat:'Animaux', items:[
-    {k:'p0',n:'Poulet',max:1,c:()=>400,d:()=>'+15 % de Cash',icon:'🐔'},
-    {k:'p1',n:'Mouton',max:1,c:()=>900,d:()=> 'Herbe qui repousse 20 % plus vite',icon:'🐑'},
-    {k:'p2',n:'Chèvre',max:1,c:()=>1800,d:()=> "+50 % d'expérience",icon:'🐐'},
-    {k:'p3',n:'Tortue',max:1,c:()=>5000,d:()=>'+25 % de Cash',icon:'🐢'},
-    {k:'p4',n:'Lion',max:1,c:()=>12000,d:()=>'+50 % de Cash',icon:'🦁'},
-    {k:'p5',n:'Crabe',max:1,c:()=>25000,d:()=>'+25 % de chance aux œufs',icon:'🦀'},
-    {k:'p6',n:'Crocodile royal',max:1,c:()=>90000,d:()=> 'x5 Cash et x3 XP',icon:'🐊'},
-    {k:'p7',n:'Panda',max:1,c:()=>45000,d:()=>'+25 % d’expérience',icon:'🐼'},
-    {k:'p8',n:'Renard',max:1,c:()=>65000,d:()=>'+50 % de chance aux œufs',icon:'🦊'},
-    {k:'p9',n:'Requin',max:1,c:()=>130000,d:()=> 'x2 Cash',icon:'🦈'},
-    {k:'p10',n:'Dragon',max:1,c:()=>250000,d:()=> 'x3 Cash',icon:'🐉'}
+    {k:'p0', n:'Poulet', max:1, c:()=>400, d:()=>"+15 % de Cash"},
+    {k:'p1', n:'Mouton', max:1, c:()=>900, d:()=>"Herbe qui repousse 20 % plus vite"},
+    {k:'p2', n:'Chèvre', max:1, c:()=>1800, d:()=>"+50 % d'expérience"}
   ]},
   {cat:'Visuel', items:[{k:'outfit', t:OUTFITS, label:'Tenue'}]},
-  {cat:'Décorations',items:[
-    {k:'decorFlower',n:'Fleurs colorées',max:1,c:()=>1200,d:()=> 'Ajoute des fleurs près de ton terrain',icon:'🌷'},
-    {k:'decorBench',n:'Banc de jardin',max:1,c:()=>3500,d:()=> 'Un banc décoratif sur le côté',icon:'🪑'},
-    {k:'decorFountain',n:'Fontaine',max:1,c:()=>9000,d:()=> 'Une jolie fontaine',icon:'⛲'},
-    {k:'decorStatue',n:'Statue dorée',max:1,c:()=>25000,d:()=> 'Une statue royale',icon:'🗿'}
-  ]},
   {cat:'Game Pass · achats avec ton Cash', items:[
     {k:'pass1',n:'VIP Royal',max:1,c:()=>50000,d:()=> 'Badge VIP doré et bonus de +25 % de Cash'},
     {k:'pass2',n:'Double Cash',max:1,c:()=>100000,d:()=> 'Tous tes gains de tonte sont doublés'},
@@ -212,12 +176,9 @@ const PET_DEFS = [
 ];
 const ALL_ITEMS = SHOP.flatMap(g => g.items);
 function info(it, l) {
-  if (it.t) { const x = it.t[l+1]; return x ? {n:x.n, d:x.d||'', cost:x.cost,icon:x.icon||'🛠️'} : null; }
-  return l >= it.max ? null : {n:it.n, d:it.d(l), cost:it.c(l),icon:it.icon||'⭐'};
+  if (it.t) { const x = it.t[l+1]; return x ? {n:x.n, d:x.d||'', cost:x.cost} : null; }
+  return l >= it.max ? null : {n:it.n, d:it.d(l), cost:it.c(l)};
 }
-const petLevel=k=>Math.max(1,Math.floor(Number(S.petLevels[k])||1));
-const petLevelCost=k=>Math.round(2500*Math.pow(1.85,petLevel(k)-1));
-const DECOR_KEYS=['decorFlower','decorBench','decorFountain','decorStatue'];
 const ZREQ=[1,5,10,20,35,60,100], ZNAME=['Prairie','Forêt dorée','Forêt enchantée','Île magique','Tokyo','New York','France'], ZCOL=[0x6fbf4a,0xd9a520,0x2f7d3a,0x34c5b0,0x5a9e49,0x4f83b8,0x76ad55], ZMULT=[1,3,8,20,35,60,100];
 const zoneOf = c => Math.max(0,Math.min(6,Math.floor(c.ix/10)));
 const zoneOpen = z => S.level>=ZREQ[z];
@@ -391,18 +352,9 @@ blob.rotation.x=-Math.PI/2; scene.add(blob);
 const ring=new THREE.Mesh(new THREE.RingGeometry(0.96,1,64), new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.35,depthWrite:false}));
 ring.rotation.x=-Math.PI/2; scene.add(ring);
 
-function applyMower(){ const def=MOWERS[S.mower]||MOWERS[0];mowerM.color.setHex(def.c);mower.scale.setScalar(1+S.mower*.035); }
-function applyOutfit(){ shirtM.color.setHex((OUTFITS[S.outfit]||OUTFITS[0]).c); }
+function applyMower(){ mowerM.color.setHex(MOWERS[S.mower].c); }
+function applyOutfit(){ shirtM.color.setHex(OUTFITS[S.outfit].c); }
 function applyLand(){ }
-function addDecoration(k){const idx=DECOR_KEYS.indexOf(k);if(idx<0)return;const x=-73+idx*4.4,z=39;const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.7});
- if(k==='decorFlower'){for(let i=0;i<5;i++){const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.7,6),mat(0x398b45));stem.position.set(x+(i-2)*.45,.35,z);scene.add(stem);const bloom=new THREE.Mesh(new THREE.SphereGeometry(.22,8,7),mat([0xf45c9a,0xffd34d,0x9d79ed][i%3]));bloom.position.set(x+(i-2)*.45,.78,z);scene.add(bloom);}}
- else if(k==='decorBench'){const seat=new THREE.Mesh(new THREE.BoxGeometry(2.4,.22,.65),mat(0x9b5b2e));seat.position.set(x,.75,z);scene.add(seat);for(const dx of [-.85,.85]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.16,.7,.5),mat(0x414b55));leg.position.set(x+dx,.38,z);scene.add(leg);}const back=new THREE.Mesh(new THREE.BoxGeometry(2.4,.75,.16),mat(0x9b5b2e));back.position.set(x,1.15,z-.25);scene.add(back);}
- else if(k==='decorFountain'){const base=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.4,.45,16),mat(0x8fa9b7));base.position.set(x,.23,z);scene.add(base);const water=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.12,16),new THREE.MeshStandardMaterial({color:0x45c5e8,metalness:.3,roughness:.2}));water.position.set(x,.52,z);scene.add(water);const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,1.2,10),mat(0x9baeb8));pillar.position.set(x,1.15,z);scene.add(pillar);}
- else {const base=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,.45,8),mat(0xe0b64d));base.position.set(x,.23,z);scene.add(base);const orb=new THREE.Mesh(new THREE.SphereGeometry(.75,12,10),mat(0xffd34d));orb.position.set(x,1.25,z);scene.add(orb);}}
-function refreshDecorations(){DECOR_KEYS.forEach(k=>{if(S[k]&&!scene.userData['placed_'+k]){addDecoration(k);scene.userData['placed_'+k]=true;}});renderDecorPanel();}
-function renderDecorPanel(){const el=$('decorList');if(!el)return;const defs=[['decorFlower','🌷','Fleurs colorées',1200],['decorBench','🪑','Banc de jardin',3500],['decorFountain','⛲','Fontaine',9000],['decorStatue','🗿','Statue dorée',25000]];el.innerHTML=defs.map(([k,ico,n,c])=>`<div class="decorItem"><span>${ico} ${n}</span><button data-decor="${k}" ${S[k]?'disabled':''}>${S[k]?'Posé':fmt(c)+' $'}</button></div>`).join('');}
-$('decorBtn').addEventListener('click',()=>{$('decorPanel').classList.toggle('open');renderDecorPanel();});$('decorClose').addEventListener('click',()=>$('decorPanel').classList.remove('open'));
-$('decorList').addEventListener('click',e=>{const b=e.target.closest('[data-decor]');if(!b)return;const k=b.dataset.decor;const it=ALL_ITEMS.find(x=>x.k===k);if(!it||S[k]||S.cash<it.c(0))return;S.cash-=it.c(0);S[k]=1;save();refreshDecorations();updateHUD();renderShop();});
 function applyAll(){ applyMower(); applyOutfit(); applyLand(); }
 applyAll();
 
@@ -522,29 +474,36 @@ addEventListener('wheel', e=>{ dist=Math.max(4,Math.min(14,dist+e.deltaY*0.005))
 // ---------- Boutique ----------
 function renderShop(){
   let h='';
-  const visibleGroups=SHOP.filter(g=>shopTab==="passes"?g.cat.startsWith("Game Pass"):!g.cat.startsWith("Game Pass"));
-  for(const g of visibleGroups){h+=`<h3>${g.cat}</h3>`;
-    for(const it of g.items){const l=S[it.k]||0,x=info(it,l),title=x?x.n:(it.t?it.t[l]?.n:it.n),desc=x?x.d:'Déjà obtenu / niveau maximum',icon=x?.icon||it.icon||'⭐';
-      if(g.cat==='Animaux'){const owned=!!S[it.k],lv=petLevel(it.k),upgrade=owned;h+=`<div class="animalCard"><div class="animalPic">${icon}</div><div class="animalInfo"><b>${it.n}</b><div class="s">NIVEAU ${owned?lv:0} · ${owned?'Bonus amélioré à chaque niveau':'À débloquer'}</div><div class="s">${it.d(owned?lv-1:0)}</div></div><div class="animalBtns">${!owned?`<button class="buy" data-k="${it.k}" ${S.cash<it.c(0)?'disabled':''}>${fmt(it.c(0))} $</button>`:`<button class="buy petUpgrade" data-pet="${it.k}" ${S.cash<petLevelCost(it.k)?'disabled':''}>Niv. +1<br>${fmt(petLevelCost(it.k))} $</button>`}</div></div>`;continue;}
+  for(const g of SHOP){
+    h+=`<h3>${g.cat}</h3>`;
+    for(const it of g.items){
+      const l=S[it.k], x=info(it,l);
+      const title = x ? x.n : (it.t ? it.t[l].n : it.n);
+      const sub = it.t ? `Actuel : ${it.t[l].n}` : `Niveau ${l} / ${it.max}`;
+      const desc = x ? x.d : 'Niveau maximum atteint';
+      const label = it.t ? it.label+' · ' : '';
       if(g.cat.startsWith('Game Pass')){const icons={pass1:'👑',pass2:'💰',pass3:'⚡'};h+=`<div class="passCard"><div class="passIcon">${icons[it.k]}</div><div style="min-width:0"><b>${it.n}</b><div class="s">${desc}</div><div class="s">${S[it.k]?'Déjà obtenu':'Pass permanent'}</div></div>${x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">✓ ACTIF</span>'}</div>`;continue;}
-      if(g.cat==='Décorations'){h+=`<div class="row"><div><b>${icon} ${it.n}</b><div class="s">${it.d(0)}</div></div>${S[it.k]?'<span class="s">Installé ✓</span>':`<button class="buy" data-k="${it.k}" ${S.cash<it.c(0)?'disabled':''}>${fmt(it.c(0))} $</button>`}</div>`;continue;}
-      const sub=it.t?`Actuel : ${it.t[l].n}`:`Niveau ${l} / ${it.max}`;h+=`<div class="row"><div><b>${icon} ${it.t?it.label+' · ':''}${title}</b><div class="s">${desc}</div><div class="s">${sub}</div></div>${x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">MAX</span>'}</div>`;
+      h+=`<div class="row"><div><b>${label}${title}</b><div class="s">${desc}</div><div class="s">${sub}</div></div>`+
+         (x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">MAX</span>')+`</div>`;
     }
   }
-  $('list').innerHTML=h;updateEggUI();
+  $('list').innerHTML=h; updateEggUI();
 }
 function updateEggUI(){if(!$('eggCount'))return;$('eggCount').textContent='Œufs disponibles : '+S.eggs;$('buyEgg').disabled=S.cash<2500;$('openEgg').disabled=S.eggs<1;}
 function hatchEgg(){if(S.eggs<1){$('eggResult').textContent='Tu n’as pas d’œuf.';return;}S.eggs--;const weights=[69,25,5,1,0.5,0.3,0.15,0.05];if(activeGlobalEvent&&activeGlobalEvent.kind==='chance'){const luck=Number(activeGlobalEvent.multiplier)||4;for(let i=3;i<weights.length;i++)weights[i]*=luck;}if(S.p5)for(let i=3;i<weights.length;i++)weights[i]*=1.25;if(S.p8)for(let i=3;i<weights.length;i++)weights[i]*=1.5;const total=weights.reduce((a,b)=>a+b,0);let roll=Math.random()*total,index=0;for(;index<weights.length-1;index++){roll-=weights[index];if(roll<=0)break;}const def=PET_DEFS[index+3];if(S[def.k]){S.cash+=5000;$('eggResult').textContent='Doublon : '+def.name+' · 5 000 $ reçus !';}else{S[def.k]=1;$('eggResult').textContent='🎉 Incroyable ! Tu as obtenu : '+def.name+' !';}save();updateHUD();updateEggUI();}
 $('buyEgg').addEventListener('click',()=>{if(S.cash<2500)return;S.cash-=2500;S.eggs++;save();updateHUD();updateEggUI();$('eggResult').textContent='Un œuf a été ajouté à ton inventaire.';});
 $('openEgg').addEventListener('click',hatchEgg);
 $('list').addEventListener('click', e=>{
-  const up=e.target.closest('.petUpgrade');if(up){const k=up.dataset.pet,cost=petLevelCost(k);if(!S[k]||S.cash<cost)return;S.cash-=cost;S.petLevels[k]=petLevel(k)+1;save();renderShop();updateHUD();return;}
-  const b=e.target.closest('.buy');if(!b)return;const it=ALL_ITEMS.find(i=>i.k===b.dataset.k);if(!it)return;const l=S[it.k]||0,x=info(it,l);if(!x||S.cash<x.cost)return;S.cash-=x.cost;S[it.k]++;
-  if(it.k==='mower')applyMower();if(it.k==='outfit')applyOutfit();if(DECOR_KEYS.includes(it.k))refreshDecorations();save();renderShop();updateHUD();
+  const b=e.target.closest('.buy'); if(!b) return;
+  const it=ALL_ITEMS.find(i=>i.k===b.dataset.k), l=S[it.k], x=info(it,l);
+  if(!x||S.cash<x.cost) return;
+  S.cash-=x.cost; S[it.k]++;
+  if(it.k==='mower') applyMower();
+  if(it.k==='land') applyLand();
+  if(it.k==='outfit') applyOutfit();
+  save(); renderShop(); updateHUD();
 });
-$('objectsTab').addEventListener('click',()=>{shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();});
-$('passesTab').addEventListener('click',()=>{shopTab="passes";$('passesTab').classList.add("active");$('objectsTab').classList.remove("active");$('shopNote').textContent="Tes trois Game Pass sont réunis ici. Ils restent identiques.";renderShop();});
-$('shopBtn').addEventListener('click', ()=>{ shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop(); $('shop').classList.add('open'); shopOpen=true; });
+$('shopBtn').addEventListener('click', ()=>{ renderShop(); $('shop').classList.add('open'); shopOpen=true; });
 const closeShop=()=>{ $('shop').classList.remove('open'); shopOpen=false; };
 $('closeShop').addEventListener('click', closeShop);
 $('shop').addEventListener('click', e=>{ if(e.target.id==='shop') closeShop(); });
@@ -574,12 +533,12 @@ function xpNeed(){ return Math.round(40+25*Math.pow(S.level,1.3)); }
 function addXP(n){ if(S.level>=200){S.xp=0;return;} S.xp+=n; while(S.level<200 && S.xp>=xpNeed()){ S.xp-=xpNeed(); S.level++; popup(px,2.6,pz,'⭐ Niveau '+S.level+' !',true); flash(); } if(S.level>=200)S.xp=0; }
 function cut(c){
   c.h=0.12; c.target=0.12; c.timer=Math.max(2,7-S.regrow*0.8)*(S.p1?0.8:1)*(S.p3?0.75:1); if(activeGlobalEvent&&activeGlobalEvent.kind==='herbe')c.timer/=Number(activeGlobalEvent.multiplier)||3;
-  let petCash=1;if(S.pass1)petCash*=1.25;if(S.pass2)petCash*=2;if(S.p0)petCash*=1.15;if(S.p3)petCash*=1.25;if(S.p4)petCash*=1.5;if(S.p6)petCash*=5;if(S.p9)petCash*=2;if(S.p10)petCash*=3;let petLevelBonus=0;for(const def of PET_DEFS){if(S[def.k])petLevelBonus+=Math.max(0,petLevel(def.k)-1)*0.05;}petCash*=1+petLevelBonus;
+  let petCash=1;if(S.pass1)petCash*=1.25;if(S.pass2)petCash*=2;if(S.p0)petCash*=1.15;if(S.p3)petCash*=1.25;if(S.p4)petCash*=1.5;if(S.p6)petCash*=5;if(S.p9)petCash*=2;if(S.p10)petCash*=3;
   let v=(1+S.gain)*(1+0.5*S.mult)*ZMULT[c.zone]*petCash;
   if(activeGlobalEvent&&['pluie','doree','fete'].includes(activeGlobalEvent.kind))v*=Number(activeGlobalEvent.multiplier)||1;
   if(c.gold)v*=20;
   v=Math.round(v);
-  let xpMult=1;if(S.p2)xpMult*=1.5;if(S.p6)xpMult*=3;if(S.p7)xpMult*=1.25;xpMult*=1+petLevelBonus*.25;S.cash+=v;S.cuts++;addXP((c.gold?10:1)*xpMult);
+  let xpMult=1;if(S.p2)xpMult*=1.5;if(S.p6)xpMult*=3;if(S.p7)xpMult*=1.25;S.cash+=v;S.cuts++;addXP((c.gold?10:1)*xpMult);
   flash();
   emit(c.cx,0.4,c.cz, c.gold?0xffd54a:0x7bd84b, c.gold?30:10);
   if(c.gold){ popup(c.cx,1.4,c.cz,`✨ +${v} $`,true); }
@@ -709,7 +668,7 @@ function frame(now){
   renderer.render(scene,camera);
 }
 camera.position.set(px,5,pz+8); camera.lookAt(px,1,pz);
-updateHUD();refreshDecorations();renderDecorPanel();
+updateHUD();
 requestAnimationFrame(frame);
 }
 </script>

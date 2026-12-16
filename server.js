@@ -303,7 +303,7 @@ const server = http.createServer(async (req, res) => {
         const minutes = Math.max(1, Math.min(60, Math.floor(Number(body.minutes) || 5)));
         db.prepare('INSERT INTO global_events (id,kind,message,multiplier,expires_at) VALUES (1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind,message=excluded.message,multiplier=excluded.multiplier,expires_at=excluded.expires_at')
           .run(body.kind, event[0], event[1], Date.now() + minutes * 60000);
-        const suffix = body.kind === 'chance' ? ' · œufs plus chanceux' : body.kind === 'herbe' ? ' · repousse accélérée' : ['tacos','crabe'].includes(body.kind) ? ' · musique originale activable en touchant la bannière' : ' · gains multipliés';
+        const suffix = body.kind === 'chance' ? ' · œufs plus chanceux' : body.kind === 'herbe' ? ' · repousse accélérée' : ['tacos','crabe'].includes(body.kind) ? ' · événement visuel activé' : ' · gains multipliés';
         return send(res, 200, { ok: true, message: event[0] + ' x' + event[1] + ' lancé pendant ' + minutes + ' minute(s)' + suffix + '.' });
       }
       if (body.action === 'stop_event') { db.prepare('DELETE FROM global_events WHERE id=1').run(); return send(res, 200, { ok: true, message: 'Événement arrêté.' }); }

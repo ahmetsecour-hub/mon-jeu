@@ -97,6 +97,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 /* Inventaire déplacé à droite pour libérer le joystick de déplacement. */
 #inventoryBtn{left:auto;right:8px;top:calc(env(safe-area-inset-top,0px) + 208px);background:#247c69}
 @media(max-width:420px){#inventoryBtn{right:7px;left:auto;top:calc(env(safe-area-inset-top,0px) + 208px)}}
+#stats,#hint{display:none!important}
 </style>
 </head>
 <body>
@@ -119,7 +120,6 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <button id="administratorBtn" class="leftTool" style="display:none">👥 Joueurs</button>
   <div id="hint">ZQSD / flèches pour marcher · Espace pour sauter · glisser pour tourner</div>
   <div id="joy"><div id="knob"></div></div>
-  <button id="jump">SAUTER</button>
   <div id="eventBanner"></div>
 </div>
 <div id="accountBox" class="modalBox open"><div class="modalPanel accountPanel"><h2>🎮 Compte joueur</h2><p>Connecte-toi ou crée un compte pour sauvegarder ta progression sur le serveur.</p><label for="accountPseudo">Pseudo</label><input id="accountPseudo" maxlength="16" autocomplete="username" placeholder="Ton pseudo"><label for="accountPassword">Mot de passe</label><input id="accountPassword" type="password" minlength="8" autocomplete="current-password" placeholder="8 caractères minimum"><div class="accountActions"><button id="accountLogin">Se connecter</button><button id="accountRegister">Créer un compte</button></div><div id="accountStatus" role="status"></div></div></div>
@@ -127,7 +127,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 <div id="indexBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>📖 Index</h2><button id="indexClose">✕</button></div><div id="indexContent"></div></div></div>
 <div id="adminBox"><div id="adminPanel"><div class="head"><h2>⚡ Admin Abuse</h2><button id="adminClose">✕</button></div><p>Commandes et événements réservés au propriétaire.</p><button id="quantityOpenFromAdmin" class="adminAction">👑 Ouvrir le panneau QUANTITÉ</button><button id="adminCrownToggle" class="adminAction">👑 Afficher / retirer ma couronne</button><h3>Commandes Admin</h3><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option><option value="aigle_royal">Aigle royal</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><h3>Événements</h3><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option><option value="tacos">🌮 Fête des tacos</option><option value="crabe">🦀 Événement crabe</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
 <div id="administratorBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>🛡 Panneau Administrateur</h2><button id="administratorClose">✕</button></div><p>Gestion des joueurs et des bannissements.</p><button id="refreshPlayers" class="adminAction">Actualiser les joueurs</button><label for="playerSelect">Joueur</label><select id="playerSelect"></select><label for="banDuration">Durée du bannissement</label><select id="banDuration"><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="50">50 minutes</option><option value="60">1 heure</option><option value="180">3 heures</option><option value="1440">24 heures</option><option value="0">Permanent</option></select><label for="banReason">Motif</label><input id="banReason" maxlength="300" placeholder="Motif du bannissement"><button id="banPlayer" class="adminAction">⛔ Bannir le joueur</button><button id="unbanPlayer" class="adminAction">Débannir le joueur</button><div id="playersStatus"></div></div></div>
-<div id="quantityBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>👑 QUANTITÉ</h2><button id="quantityClose">✕</button></div><p>Panneau personnel du propriétaire.</p><label for="quantityCash">Argent à ajouter</label><input id="quantityCash" type="number" min="0" value="0"><button id="quantityAddCash" class="adminAction">Ajouter l’argent</button><label for="quantityEggs">Œufs à ajouter</label><input id="quantityEggs" type="number" min="0" value="0"><button id="quantityAddEggs" class="adminAction">Ajouter les œufs</button><label for="quantityLevel">Niveau (1 à 100 000)</label><input id="quantityLevel" type="number" min="1" max="100000" value="1"><button id="quantitySetLevel" class="adminAction">Modifier le niveau</button><button id="quantityFly" class="adminAction">🕊️ Activer / désactiver le vol</button><div id="quantityPowerStatus" class="s"></div><button id="quantityPets" class="adminAction">Débloquer tous les animaux</button><button id="quantityMowers" class="adminAction">Débloquer toutes les tondeuses</button><button id="quantityItems" class="adminAction">Débloquer objets et équipements</button><div id="quantityStatus"></div></div></div>
+<div id="quantityBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>👑 QUANTITÉ</h2><button id="quantityClose">✕</button></div><p>Panneau personnel du propriétaire.</p><label for="quantityCash">Argent à ajouter</label><input id="quantityCash" type="number" min="0" value="0"><button id="quantityAddCash" class="adminAction">Ajouter l’argent</button><label for="quantityEggs">Œufs à ajouter</label><input id="quantityEggs" type="number" min="0" value="0"><button id="quantityAddEggs" class="adminAction">Ajouter les œufs</button><label for="quantityLevel">Niveau (1 à 100 000)</label><input id="quantityLevel" type="number" min="1" max="100000" value="1"><button id="quantitySetLevel" class="adminAction">Modifier le niveau</button><div id="quantityPowerStatus" class="s"></div><button id="quantityPets" class="adminAction">Débloquer tous les animaux</button><button id="quantityMowers" class="adminAction">Débloquer toutes les tondeuses</button><button id="quantityItems" class="adminAction">Débloquer objets et équipements</button><div id="quantityStatus"></div></div></div>
 <div id="shop">
   <div id="panel">
     <div class="head"><h2 id="shopTitle">Boutique principale</h2><button id="closeShop">✕</button></div>
@@ -201,7 +201,7 @@ async function quantityAction(body){
 $('quantityAddCash').addEventListener('click',()=>quantityAction({action:'add_cash',amount:$('quantityCash').value}));
 $('quantityAddEggs').addEventListener('click',()=>quantityAction({action:'add_eggs',amount:$('quantityEggs').value}));
 $('quantitySetLevel').addEventListener('click',()=>quantityAction({action:'set_level',level:$('quantityLevel').value}));
-$('quantityFly').addEventListener('click',()=>quantityAction({action:'set_fly',enabled:S.fly?0:1}));
+
 $('adminCrownToggle').addEventListener('click',()=>quantityAction({action:'set_crown',enabled:S.crown?0:1}));
 $('quantityPets').addEventListener('click',()=>quantityAction({action:'unlock_all_pets'}));
 $('quantityMowers').addEventListener('click',()=>quantityAction({action:'unlock_all_mowers'}));
@@ -276,30 +276,7 @@ $('accountLogin').addEventListener('click',()=>accountAction('login'));
 $('accountRegister').addEventListener('click',()=>accountAction('register'));
 $('accountPassword').addEventListener('keydown',e=>{if(e.key==='Enter')accountAction('login');});
 async function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; updateEventBanner(); }catch(e){} }
-function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activeGlobalEvent){b.style.display='none';return;} const ms=Math.max(0,activeGlobalEvent.expires_at-Date.now()); const total=Math.ceil(ms/1000); const mm=String(Math.floor(total/60)).padStart(2,'0'), ss=String(total%60).padStart(2,'0'); const label=activeGlobalEvent.kind==='chance'?'🍀 Chance du serveur':activeGlobalEvent.kind==='herbe'?'🌱 Herbe rapide':activeGlobalEvent.kind==='tacos'?'🌮 Tacos qui tombent · touche ici pour la musique':activeGlobalEvent.kind==='crabe'?'🦀 Crabes qui tombent · touche ici pour la musique':'🎉 '+activeGlobalEvent.message; b.style.display=ms>0?'block':'none'; b.textContent=label+(activeGlobalEvent.multiplier>1?' x'+activeGlobalEvent.multiplier:'')+' · '+mm+':'+ss; if(ms<=0) activeGlobalEvent=null; }
-let eventAudioContext=null, eventMusicTimer=null;
-function playEventMusic(){
-  if(!activeGlobalEvent || !['tacos','crabe'].includes(activeGlobalEvent.kind)) return;
-  try{
-    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
-    if(!eventAudioContext)eventAudioContext=new Ctx();
-    eventAudioContext.resume();
-    if(eventMusicTimer)clearInterval(eventMusicTimer);
-    const notes=activeGlobalEvent.kind==='tacos'?[523,659,784,659,587,698,880,698]:[392,494,587,494,440,523,659,523];
-    let n=0;
-    eventMusicTimer=setInterval(()=>{
-      if(!activeGlobalEvent||!['tacos','crabe'].includes(activeGlobalEvent.kind)){clearInterval(eventMusicTimer);return;}
-      const osc=eventAudioContext.createOscillator(),gain=eventAudioContext.createGain();
-      osc.type='triangle';osc.frequency.value=notes[n++%notes.length];
-      gain.gain.setValueAtTime(0.0001,eventAudioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.07,eventAudioContext.currentTime+0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001,eventAudioContext.currentTime+0.22);
-      osc.connect(gain);gain.connect(eventAudioContext.destination);osc.start();osc.stop(eventAudioContext.currentTime+0.24);
-    },260);
-    $('eventBanner').textContent+=' · 🔊 musique activée';
-  }catch(e){}
-}
-$('eventBanner').addEventListener('click',playEventMusic);
+function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activeGlobalEvent){b.style.display='none';return;} const ms=Math.max(0,activeGlobalEvent.expires_at-Date.now()); const total=Math.ceil(ms/1000); const mm=String(Math.floor(total/60)).padStart(2,'0'), ss=String(total%60).padStart(2,'0'); const label=activeGlobalEvent.kind==='chance'?'🍀 Chance du serveur':activeGlobalEvent.kind==='herbe'?'🌱 Herbe rapide':activeGlobalEvent.kind==='tacos'?'🌮 Tacos qui tombent':activeGlobalEvent.kind==='crabe'?'🦀 Crabes qui tombent':'🎉 '+activeGlobalEvent.message; b.style.display=ms>0?'block':'none'; b.textContent=label+(activeGlobalEvent.multiplier>1?' x'+activeGlobalEvent.multiplier:'')+' · '+mm+':'+ss; if(ms<=0) activeGlobalEvent=null; }
 let eventDrops=[],eventDropClock=0;
 function makeEventDrop(kind){const g=new THREE.Group(),shell=new THREE.MeshStandardMaterial({color:kind==='tacos'?0xe5b74c:0xe84a35}),dark=new THREE.MeshStandardMaterial({color:0x8b3d25});if(kind==='tacos'){const shellMesh=new THREE.Mesh(new THREE.SphereGeometry(.55,12,8,0,Math.PI*2,0,Math.PI/2),shell);shellMesh.scale.set(1.25,.8,.55);g.add(shellMesh);for(let n=0;n<4;n++){const bit=new THREE.Mesh(new THREE.SphereGeometry(.07,6,6),new THREE.MeshStandardMaterial({color:[0x48a84c,0xe94c3b,0xf6e8aa][n%3]}));bit.position.set((Math.random()-.5)*.7,.22,(Math.random()-.5)*.35);g.add(bit);}}else{const bodyDrop=new THREE.Mesh(new THREE.SphereGeometry(.42,12,10),shell);bodyDrop.scale.set(1.15,.7,1);g.add(bodyDrop);for(let n=0;n<6;n++){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,.5,6),dark);leg.position.set(Math.cos(n*Math.PI/3)*.52,-.05,Math.sin(n*Math.PI/3)*.52);leg.rotation.z=Math.cos(n*Math.PI/3)*.7;leg.rotation.x=Math.sin(n*Math.PI/3)*.7;g.add(leg);}}g.position.set(px+(Math.random()-.5)*26,18+Math.random()*8,pz+(Math.random()-.5)*28);scene.add(g);eventDrops.push({g,vy:5+Math.random()*4,spin:(Math.random()-.5)*3});}
 function updateEventDrops(dt){if(!activeGlobalEvent||!['tacos','crabe'].includes(activeGlobalEvent.kind)){eventDropClock=0;for(const d of eventDrops)scene.remove(d.g);eventDrops=[];return;}eventDropClock-=dt;if(eventDropClock<=0&&eventDrops.length<22){for(let i=0;i<3;i++)makeEventDrop(activeGlobalEvent.kind);eventDropClock=.8;}for(let i=eventDrops.length-1;i>=0;i--){const d=eventDrops[i];d.g.position.y-=d.vy*dt;d.g.rotation.y+=d.spin*dt;if(d.g.position.y<0){scene.remove(d.g);eventDrops.splice(i,1);}}}
@@ -675,10 +652,7 @@ $('indexClose').addEventListener('click',()=>{$('indexBox').classList.remove('op
 $('indexBox').addEventListener('click',e=>{if(e.target.id==='indexBox'){$('indexBox').classList.remove('open');shopOpen=false;}});
 
 // ---------- Contrôles ----------
-const keys={};let flyUpHeld=false,flyDownHeld=false;
-const flyUpBtn=document.createElement('button'),flyDownBtn=document.createElement('button');
-for(const [el,label,bottom] of [[flyUpBtn,'⬆️ Voler','170px'],[flyDownBtn,'⬇️ Descendre','120px']]){el.textContent=label;el.style.cssText='display:none;position:fixed;right:18px;bottom:'+bottom+';z-index:25;border:0;border-radius:14px;padding:12px 14px;background:#5630a8;color:white;font-weight:800;touch-action:none';document.body.appendChild(el);}
-const bindHold=(el,set)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();set(true);});['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,()=>set(false)));};bindHold(flyUpBtn,v=>flyUpHeld=v);bindHold(flyDownBtn,v=>flyDownHeld=v);
+const keys={};
 addEventListener('keydown', e=>{ keys[e.code]=true; if(e.code==='Space'){ e.preventDefault(); jumpBuf=0.15; } if(e.code==='KeyF'&&!e.repeat){e.preventDefault();interact();} });
 addEventListener('keyup', e=>{ keys[e.code]=false; });
 addEventListener('blur', ()=>{ for(const k in keys) keys[k]=false; });
@@ -696,7 +670,7 @@ joy.addEventListener('pointerdown', e=>{ joyId=e.pointerId; joy.setPointerCaptur
 joy.addEventListener('pointermove', e=>{ if(e.pointerId===joyId) moveJoy(e); });
 const endJoy = e=>{ if(e.pointerId!==joyId) return; joyId=null; joyVec.x=joyVec.y=0; knob.style.transform=''; };
 joy.addEventListener('pointerup', endJoy); joy.addEventListener('pointercancel', endJoy);
-$('jump').addEventListener('pointerdown', e=>{ e.preventDefault(); if(S.fly)flyUpHeld=true; else jumpBuf=0.15; });$('jump').addEventListener('pointerup',()=>flyUpHeld=false);$('jump').addEventListener('pointercancel',()=>flyUpHeld=false);
+
 
 let yaw=0, pitch=0.45, dist=7, dragId=null, lx=0, ly=0;
 renderer.domElement.addEventListener('pointerdown', e=>{ dragId=e.pointerId; lx=e.clientX; ly=e.clientY; });
@@ -841,8 +815,7 @@ function update(dt){
   }
   // Saut et gravité
   jumpBuf=Math.max(0,jumpBuf-dt);
-  if(S.fly){flyUpBtn.style.display=flyDownBtn.style.display='block';if(keys.Space||flyUpHeld)py=Math.min(35,py+12*dt);if(keys.ShiftLeft||keys.ShiftRight||flyDownHeld)py=Math.max(0,py-12*dt);vy=0;grounded=py<=0;}
-  else {flyUpBtn.style.display=flyDownBtn.style.display='none';if(jumpBuf>0 && grounded){ vy=9.5; grounded=false; jumpBuf=0; }vy-=28*dt;py+=vy*dt;if(py<=0){py=0;vy=0;grounded=true;}}
+  if(jumpBuf>0 && grounded){ vy=9.5; grounded=false; jumpBuf=0; }vy-=28*dt;py+=vy*dt;if(py<=0){py=0;vy=0;grounded=true;}
   crownGroup.visible=!!S.crown;
   char.position.set(px,py,pz);
   char.rotation.y=facing;

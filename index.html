@@ -220,7 +220,7 @@ let eventMusicKind = null, eventAudioUnlocked = false;
 function syncEventMusic(){
   const kind = activeGlobalEvent && ['tacos','crabe'].includes(activeGlobalEvent.kind) ? activeGlobalEvent.kind : null;
   if(!kind){ if(eventMusicKind!==null){ eventAudio.pause(); eventAudio.currentTime=0; eventMusicKind=null; } return; }
-  if(eventMusicKind!==kind){ eventMusicKind=kind; eventAudio.src = kind==='tacos' ? './audio/tacos.mp3' : './audio/crabe.mp3'; eventAudio.load(); }
+  if(eventMusicKind!==kind){ eventMusicKind=kind; eventAudio.src = kind==='tacos' ? './audio/f8385aaa74e4fe1e929be58e2806fd6c.mp3' : './audio/48a082bafcc2c47e503d134e9bd44746.mp3'; eventAudio.load(); }
   if(eventAudioUnlocked) eventAudio.play().catch(()=>{});
 }
 addEventListener('pointerdown',()=>{ eventAudioUnlocked=true; syncEventMusic(); },{once:true});

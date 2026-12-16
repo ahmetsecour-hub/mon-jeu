@@ -228,7 +228,7 @@ const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
 const commandSince = Date.now();
-async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'?since='+commandSince:'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(1e12,Number(S.cash||0)+Number(c.value||0)); else if(c.kind==='eggs') S.eggs=Math.min(1000000,Number(S.eggs||0)+Number(c.value||0)); else if(/^p(?:[0-9]|1[01])$/.test(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); if(typeof updateEggUI==='function') updateEggUI(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
+async function syncAdminCommands(){ try { const d=await apiCall('/api/commands'+(commandCursor===null?'?since='+commandSince:'?after='+commandCursor)); if(commandCursor===null) commandCursor=String(d.latest||0); for(const c of d.commands||[]){ if(c.kind==='cash') S.cash=Math.min(Number.MAX_SAFE_INTEGER,Number(S.cash||0)+Number(c.value||0)); else if(c.kind==='eggs') S.eggs=Math.min(1000000,Number(S.eggs||0)+Number(c.value||0)); else if(/^p(?:[0-9]|1[01])$/.test(c.kind)) S[c.kind]=1; commandCursor=String(Math.max(Number(commandCursor)||0,c.id)); } if((d.commands||[]).length){ localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); save(); if(typeof updateHUD==='function') updateHUD(); if(typeof updateEggUI==='function') updateEggUI(); } else if(!localStorage.getItem('tondeuse3d-command-cursor')) { localStorage.setItem('tondeuse3d-command-cursor',String(commandCursor)); } } catch(e){} }
 setInterval(syncAdminCommands,5000); syncAdminCommands();
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e) {}
 S.placedPets=Array.isArray(S.placedPets)?S.placedPets:[];
@@ -369,23 +369,6 @@ const mapMats={
   glow:new THREE.MeshStandardMaterial({color:0x8df5ff,emissive:0x168ca8,emissiveIntensity:.8})
 };
 function mapBox(parent,geo,material,x,y,z){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
-function makeMarket(x,z,title,awningMat){
-  const g=new THREE.Group();
-  mapBox(g,new THREE.BoxGeometry(8,1.8,3.8),mapMats.wood,x,1.0,z);
-  mapBox(g,new THREE.BoxGeometry(8.35,.24,4.1),mapMats.woodLight,x,2.0,z);
-  mapBox(g,new THREE.BoxGeometry(8.8,.22,4.5),awningMat,x,4.15,z);
-  for(let i=0;i<7;i++){
-    const stripe=mapBox(g,new THREE.BoxGeometry(1.25,.25,4.52),i%2?mapMats.cream:awningMat,x-3.75+i*1.25,4.16,z);
-  }
-  for(const dx of [-3.65,3.65]) mapBox(g,new THREE.CylinderGeometry(.13,.16,3.9,8),mapMats.woodLight,x+dx,2.15,z);
-  mapBox(g,new THREE.BoxGeometry(7.5,.75,.16),mapMats.woodLight,x,1.45,z+1.98);
-  const sign=mapBox(g,new THREE.BoxGeometry(7.6,.9,.22),awningMat,x,5.0,z);
-  g.position.set(0,0,0);
-  scene.add(g);
-  const label=document.createElement('div');label.className='lbl';label.textContent=title;$('hud').appendChild(label);
-  g.userData.label=label;g.userData.labelPos=new THREE.Vector3(x,5.9,z);
-  marketLabels.push(g);
-}
 const marketLabels=[];
 // Place rectangulaire centrale aménagée dans la zone verte.
 const hubX=-48,hubZ=0;
@@ -419,26 +402,6 @@ function makePen(x,z,animalName,accent){
 makePen(-68,9,'ENCLOS • ANIMAUX',0x36b96b);
 makePen(-52,9,'ENCLOS • ANIMAUX',0x4c9fe8);
 makePen(-36,9,'ENCLOS • ANIMAUX',0xd6a33b);
-
-// Deux longs murs de terre encadrent le parcours, avec une bordure verte.
-for(const side of [-1,1]){
-  const z=side*18;
-  for(let x=-74;x<76;x+=8){
-    const wall=mapBox(scene,new THREE.BoxGeometry(8.1,5.2,1.2),((Math.floor((x+74)/8)%2)===0?mapMats.earth:mapMats.earthAlt),x,2.6,z);
-    mapBox(scene,new THREE.BoxGeometry(8.15,.42,1.35),mapMats.grassTop,x,5.35,z);
-  }
-}
-// Chemin central en dalles, découpé en secteurs colorés comme le parcours de référence.
-const pathColors=[0xf1d58b,0x1d263c,0x2d7ee7,0xd7b34d,0x292d35,0xf2eee0,0x78d83e];
-for(let zone=0;zone<7;zone++){
-  const center=-77+(zone+.5)*(154/7);
-  const pad=new THREE.Mesh(new THREE.BoxGeometry(21.5,.12,5.8),new THREE.MeshStandardMaterial({color:pathColors[zone],roughness:.75}));
-  pad.position.set(center,.04,0);scene.add(pad);
-  for(const side of [-1,1]){
-    const post=mapBox(scene,new THREE.BoxGeometry(.45,1.1,.45),mapMats.woodLight,center,0.55,side*3.5);
-    const cap=mapBox(scene,new THREE.BoxGeometry(.7,.18,.7),mapMats.yellow,center,1.15,side*3.5);
-  }
-}
 
 // Tokyo : bambous, lanternes et porte torii.
 function bamboo(x,z){ const g=new THREE.Group(), stem=new THREE.MeshStandardMaterial({color:0x3f8d43}), joint=new THREE.MeshStandardMaterial({color:0x244f2b}); const h=7+Math.random()*4; const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,h,8),stem); trunk.position.y=h/2; g.add(trunk); for(let y=1.2;y<h;y+=1.35){const ring=new THREE.Mesh(new THREE.TorusGeometry(0.18,0.035,5,10),joint);ring.rotation.x=Math.PI/2;ring.position.y=y;g.add(ring);} for(let i=0;i<4;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(0.18,2,5),new THREE.MeshStandardMaterial({color:0x2d7136}));leaf.position.set((Math.random()-.5)*1.5,h-0.3,(Math.random()-.5)*1.5);leaf.rotation.z=(Math.random()-.5)*1.4;leaf.rotation.x=Math.PI/2;g.add(leaf);}g.position.set(x,0,z);scene.add(g); }

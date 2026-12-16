@@ -75,10 +75,10 @@ function newSession(playerId) {
 }
 
 // Valeurs de sauvegarde autorisées (le reste est ignoré).
-const PET_FIELDS = Array.from({ length: 11 }, (_, i) => 'p' + i);
-const NUM_FIELDS = ['cash', 'cuts', 'level', 'xp', 'speed', 'gain', 'mult', 'regrow', 'mower', 'outfit', 'eggs', ...PET_FIELDS];
-const LIMITS = { cash: 1e12, cuts: 1e12, level: 200, xp: 1e9, speed: 10, gain: 20, mult: 10, regrow: 6, mower: 3, outfit: 3, eggs: 1000000, ...Object.fromEntries(PET_FIELDS.map(k => [k, 1])) };
-function defaultSave() { return { cash: 0, cuts: 0, level: 1, xp: 0, speed: 0, gain: 0, mult: 0, regrow: 0, mower: 0, outfit: 0, eggs: 0, ...Object.fromEntries(PET_FIELDS.map(k => [k, 0])) }; }
+const PET_FIELDS = Array.from({ length: 12 }, (_, i) => 'p' + i);
+const NUM_FIELDS = ['cash', 'cuts', 'level', 'xp', 'speed', 'gain', 'mult', 'regrow', 'mower', 'outfit', 'eggs', 'pass4', 'pass5', ...PET_FIELDS];
+const LIMITS = { cash: 1e12, cuts: 1e12, level: 200, xp: 1e9, speed: 10, gain: 20, mult: 10, regrow: 6, mower: 3, outfit: 3, eggs: 1000000, pass4:1, pass5:1, ...Object.fromEntries(PET_FIELDS.map(k => [k, 1])) };
+function defaultSave() { return { cash: 0, cuts: 0, level: 1, xp: 0, speed: 0, gain: 0, mult: 0, regrow: 0, mower: 0, outfit: 0, eggs: 0, pass4:0, pass5:0, ...Object.fromEntries(PET_FIELDS.map(k => [k, 0])) }; }
 function sanitizeSave(input) {
   const out = defaultSave();
   for (const k of NUM_FIELDS) {
@@ -154,7 +154,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, affected: players.length, message: amount + ' $ ajoutés aux sauvegardes et envoyés aux joueurs.' });
       }
       if (body.action === 'give_pet') {
-        const field = ({ poulet: 'p0', mouton: 'p1', chevre: 'p2', tortue: 'p3', lion: 'p4', crabe: 'p5', crocodile_royal: 'p6', panda: 'p7', renard: 'p8', requin: 'p9', dragon: 'p10' })[body.pet];
+        const field = ({ poulet: 'p0', mouton: 'p1', chevre: 'p2', tortue: 'p3', lion: 'p4', crabe: 'p5', crocodile_royal: 'p6', panda: 'p7', renard: 'p8', requin: 'p9', dragon: 'p10', aigle_royal: 'p11' })[body.pet];
         if (!field) return send(res, 400, { error: 'animal_invalide' });
         const players = db.prepare('SELECT id, save FROM players').all();
         const update = db.prepare('UPDATE players SET save = ? WHERE id = ?');

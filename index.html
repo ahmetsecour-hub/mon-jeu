@@ -151,12 +151,20 @@ async function refreshPlayers(){
     for(const p of data.players){
       const o=document.createElement('option');o.value=p.id;
       o.textContent=p.pseudo+(p.online?' · En ligne':' · Hors ligne')+(p.banned?' · BANNI':'');
-      o.dataset.banned=p.banned?'1':'0';select.appendChild(o);
+      o.dataset.banned=p.banned?'1':'0';o.dataset.reason=p.reason||'';o.dataset.expiresAt=p.expiresAt||'';
+      select.appendChild(o);
     }
     $('playersStatus').textContent=data.players.length+' joueur(s) enregistré(s).';
   }catch(e){$('playersStatus').textContent=e.message;}
 }
 $('refreshPlayers').addEventListener('click',refreshPlayers);
+$('playerSelect').addEventListener('change',()=>{
+  const option=$('playerSelect').selectedOptions[0];
+  if(option&&option.dataset.banned==='1'){
+    const expiry=option.dataset.expiresAt?new Date(Number(option.dataset.expiresAt)).toLocaleString('fr-FR'):'Permanent';
+    $('playersStatus').textContent='Motif du bannissement : '+option.dataset.reason+' · Fin : '+expiry;
+  }
+});
 $('banPlayer').addEventListener('click',async()=>{
   const playerId=Number($('playerSelect').value),reason=$('banReason').value.trim(),minutes=Number($('banDuration').value);
   if(!playerId||!reason){$('playersStatus').textContent='Choisis un joueur et indique un motif.';return;}

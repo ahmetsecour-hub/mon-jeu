@@ -43,7 +43,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .animalCard{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border-radius:15px;background:linear-gradient(110deg,#eaf5ff,#fff);border:1px solid #d5e5f5}
 .animalPic{width:58px;height:58px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 25%,#fff,#d8eaff);box-shadow:inset 0 0 0 1px #bcd4eb}
 .animalInfo{flex:1;min-width:0}.animalInfo b{display:block;color:#193b5b}.animalInfo .s{margin-top:3px}.animalBtns{display:flex;flex-direction:column;gap:5px}.animalBtns button{font-size:11px;padding:7px 8px;white-space:nowrap}
-#paidShopBtn{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 112px);pointer-events:auto;background:linear-gradient(120deg,#6b36c8,#a66cff);color:#fff;font-weight:950;padding:10px 13px;border-radius:13px;border:2px solid #e0c8ff;box-shadow:0 5px 16px #0005;font-size:13px;letter-spacing:.2px}#paidShopBtn:active{transform:scale(.96)}#shopBtn{display:none}.worldMarker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff;border-radius:14px;padding:9px 13px;color:#fff;font-weight:950;letter-spacing:.4px;box-shadow:0 5px 18px #0006;text-shadow:0 2px 3px #0007;white-space:nowrap}.worldMarker.shop{background:linear-gradient(120deg,#e58a16,#ffc84b);color:#382000}.worldMarker.base{background:linear-gradient(120deg,#287cce,#54b6ed)}.worldMarker.boost{background:linear-gradient(120deg,#18a86b,#65dc91);color:#082e1b}#baseBox{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:18}#baseBox.open{display:flex}#basePanel{background:linear-gradient(150deg,#f5fff7,#e6f4ff);color:#1d3448;width:min(520px,94vw);max-height:88vh;overflow:auto;border-radius:22px;padding:18px;box-sizing:border-box;box-shadow:0 22px 65px #0006}#basePanel h2{margin:0;color:#17446a}.basePet{display:flex;align-items:center;gap:10px;padding:9px;margin:7px 0;background:#fff;border:1px solid #d8e6f2;border-radius:13px}.basePet .grow{flex:1;min-width:0}.basePet button{padding:8px 10px;border-radius:9px;background:#277fbd;color:white;font-weight:800}.basePet button:disabled{opacity:.5}.baseActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.baseActions button{padding:10px 12px;border-radius:10px;background:#208c65;color:white;font-weight:850}
+#paidShopBtn{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 112px);pointer-events:auto;background:linear-gradient(120deg,#6b36c8,#a66cff);color:#fff;font-weight:950;padding:10px 13px;border-radius:13px;border:2px solid #e0c8ff;box-shadow:0 5px 16px #0005;font-size:13px;letter-spacing:.2px}#paidShopBtn:active{transform:scale(.96)}#shopBtn{display:block;position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 108px);transform:translateX(-50%);background:linear-gradient(120deg,#e58a16,#ffd45c);color:#392400;padding:11px 18px;border-radius:14px;border:2px solid #fff2b8;font-weight:950;font-size:14px;box-shadow:0 5px 16px #0006;z-index:16;white-space:nowrap}#shopBtn:active{transform:translateX(-50%) scale(.96)}.worldMarker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff;border-radius:14px;padding:9px 13px;color:#fff;font-weight:950;letter-spacing:.4px;box-shadow:0 5px 18px #0006;text-shadow:0 2px 3px #0007;white-space:nowrap}.worldMarker.shop{background:linear-gradient(120deg,#e58a16,#ffc84b);color:#382000}.worldMarker.base{background:linear-gradient(120deg,#287cce,#54b6ed)}.worldMarker.boost{background:linear-gradient(120deg,#18a86b,#65dc91);color:#082e1b}#baseBox{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:18}#baseBox.open{display:flex}#basePanel{background:linear-gradient(150deg,#f5fff7,#e6f4ff);color:#1d3448;width:min(520px,94vw);max-height:88vh;overflow:auto;border-radius:22px;padding:18px;box-sizing:border-box;box-shadow:0 22px 65px #0006}#basePanel h2{margin:0;color:#17446a}.basePet{display:flex;align-items:center;gap:10px;padding:9px;margin:7px 0;background:#fff;border:1px solid #d8e6f2;border-radius:13px}.basePet .grow{flex:1;min-width:0}.basePet button{padding:8px 10px;border-radius:9px;background:#277fbd;color:white;font-weight:800}.basePet button:disabled{opacity:.5}.baseActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.baseActions button{padding:10px 12px;border-radius:10px;background:#208c65;color:white;font-weight:850}
 #joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:138px;height:138px;border-radius:50%;background:rgba(20,35,48,.42);border:3px solid rgba(255,255,255,.82);box-shadow:0 5px 18px #0005;pointer-events:auto;touch-action:none;z-index:15}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 #jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:100px;height:100px;border-radius:50%;background:linear-gradient(145deg,#ffe66b,#f5a623);border:3px solid #fff;color:#3b2b08;font-weight:950;font-size:15px;box-shadow:0 5px 18px #0006;touch-action:none;z-index:15}
@@ -79,7 +79,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <div id="cash">0 $</div>
   <div id="stats"></div>
   <div id="lvl"><span id="lvlTxt">Niveau 1</span><div id="xpbar"><div id="xpfill"></div></div></div>
-  <button id="shopBtn">🛒 Boutique</button>
+  <button id="shopBtn">✨ BOUTIQUE OBJETS</button>
   <button id="worldShopBtn" class="worldMarker shop">🛍️ SHOP</button>
   <button id="worldBaseBtn" class="worldMarker base">🏡 MA BASE</button>
   <button id="worldSpeedBtn" class="worldMarker boost">⚡ BOOST DE VITESSE</button>
@@ -288,15 +288,20 @@ function makeBasePlot(x,index){
   const wood=new THREE.MeshStandardMaterial({color:0x80502e,roughness:.86});
   const trim=new THREE.MeshStandardMaterial({color,roughness:.6});
   const cream=new THREE.MeshStandardMaterial({color:0xf2e5c8,roughness:.8});
-  const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.45,14),new THREE.MeshStandardMaterial({color:0x9b805f,roughness:.9}));floor.position.y=.12;g.add(floor);
-  const back=new THREE.Mesh(new THREE.BoxGeometry(18,7,.55),cream);back.position.set(0,3.7,-6.8);g.add(back);
-  for(const side of [-1,1]){const wall=new THREE.Mesh(new THREE.BoxGeometry(.55,7,14),cream);wall.position.set(side*8.75,3.7,0);g.add(wall);const post=new THREE.Mesh(new THREE.BoxGeometry(.7,8,.7),wood);post.position.set(side*8.5,4,6.6);g.add(post);}
-  const beam=new THREE.Mesh(new THREE.BoxGeometry(18,.65,.7),wood);beam.position.set(0,7.65,6.6);g.add(beam);
-  const roof=new THREE.Mesh(new THREE.BoxGeometry(19,.5,15),trim);roof.position.set(0,8.15,0);g.add(roof);
-  const rug=new THREE.Mesh(new THREE.BoxGeometry(12,.08,9),new THREE.MeshStandardMaterial({color:0x477b65,roughness:1}));rug.position.set(0,.39,-.3);g.add(rug);
-  for(const sx of [-5,0,5]){const pad=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.55,.18,20),new THREE.MeshStandardMaterial({color:0xe8d8ae,roughness:.8}));pad.position.set(sx,.52,-1.7);g.add(pad);}
-  const board=new THREE.Mesh(new THREE.PlaneGeometry(10,2.5),new THREE.MeshBasicMaterial({map:signTexture(index===0?'MA BASE':'BASE '+String(index+1).padStart(2,'0'),'#174b7b'),side:THREE.DoubleSide}));
-  board.position.set(0,5.7,7.05);g.add(board);g.position.set(x,0,-54);scene.add(g);return g;
+  const grassFloor=new THREE.Mesh(new THREE.BoxGeometry(18,.22,14),new THREE.MeshStandardMaterial({color:0x72ad4c,roughness:1}));
+  grassFloor.position.y=.02;g.add(grassFloor);
+  const path=new THREE.Mesh(new THREE.BoxGeometry(3,.05,12),new THREE.MeshStandardMaterial({color:0xc9b58b,roughness:1}));
+  path.position.set(0,.15,0);g.add(path);
+  // Enclos ouvert : clôture basse, entrée dégagée et espace pour les animaux.
+  for(const z of [-6.7,6.7]){const rail=new THREE.Mesh(new THREE.BoxGeometry(18,.22,.22),wood);rail.position.set(0,1.05,z);g.add(rail);const rail2=rail.clone();rail2.position.y=.48;g.add(rail2);}
+  for(const sx of [-8.7,8.7]){for(const z of [-6.7,-3.3,0,3.3,6.7]){const post=new THREE.Mesh(new THREE.BoxGeometry(.32,1.45,.32),wood);post.position.set(sx,.72,z);g.add(post);}for(const z of [-5,0,5]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.2,.2,3.2),wood);rail.position.set(sx,1.05,z);g.add(rail);const rail2=rail.clone();rail2.position.y=.48;g.add(rail2);}}
+  // Petite arche et panneau de propriété.
+  const gate=new THREE.Mesh(new THREE.BoxGeometry(4,.25,.3),trim);gate.position.set(0,1.55,6.65);g.add(gate);
+  const board=new THREE.Mesh(new THREE.PlaneGeometry(10,2.1),new THREE.MeshBasicMaterial({map:signTexture(index===0?'TON ENCLOS':'ENCLOS '+String(index+1).padStart(2,'0'),'#174b7b'),side:THREE.DoubleSide}));
+  board.position.set(0,3.1,7.02);g.add(board);
+  // Fleurs et petites pierres pour donner un vrai jardin.
+  for(let i=0;i<8;i++){const x0=-7+(i%4)*4.5,z0=-5+Math.floor(i/4)*10;const flower=new THREE.Mesh(new THREE.SphereGeometry(.18,8,7),new THREE.MeshStandardMaterial({color:[0xffd45c,0xf28bb8,0xffffff,0x9c83e8][i%4]}));flower.position.set(x0,.45,z0);g.add(flower);}
+  g.position.set(x,0,-54);scene.add(g);return g;
 }
 const basePlots=BASE_XS.map((x,i)=>makeBasePlot(x,i));
 const basePlotGroup=basePlots[0];
@@ -352,10 +357,49 @@ const torii=new THREE.Group(), toriiMat=new THREE.MeshStandardMaterial({color:0x
 // New York : petite skyline et statue de la Liberté.
 const cityX=44; for(let i=0;i<7;i++){const h=7+Math.random()*12;const b=new THREE.Mesh(new THREE.BoxGeometry(3.2,h,4),new THREE.MeshStandardMaterial({color:[0x65788b,0x8b9aaa,0x596a7a][i%3]}));b.position.set(35+i*2.8,h/2,-22+(i%2)*8);scene.add(b);}
 const pedestal=new THREE.Mesh(new THREE.BoxGeometry(5,5,5),new THREE.MeshStandardMaterial({color:0x9b9b91}));pedestal.position.set(cityX,2.5,2);scene.add(pedestal);const statueMat=new THREE.MeshStandardMaterial({color:0x65a99a});const statueBody=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.5,6,8),statueMat);statueBody.position.set(cityX,8,2);scene.add(statueBody);const statueHead=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),statueMat);statueHead.position.set(cityX,11.6,2);scene.add(statueHead);const arm=new THREE.Mesh(new THREE.BoxGeometry(0.65,5,0.65),statueMat);arm.position.set(cityX+2,11,2);arm.rotation.z=-0.35;scene.add(arm);const torch=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.45,1.5,8),new THREE.MeshStandardMaterial({color:0xffd45c}));torch.position.set(cityX+2.8,13.3,2);scene.add(torch);for(let i=0;i<7;i++){const spike=new THREE.Mesh(new THREE.ConeGeometry(0.22,1.2,5),statueMat);const a=i/7*Math.PI*2;spike.position.set(cityX+Math.cos(a)*1.1,12.4,2+Math.sin(a)*1.1);scene.add(spike);}
+// New York : vraie rue urbaine, trottoirs, marquages et panneaux.
+const nyRoad=new THREE.Mesh(new THREE.PlaneGeometry(15,76),new THREE.MeshStandardMaterial({color:0x343b45,roughness:1}));
+nyRoad.rotation.x=-Math.PI/2;nyRoad.position.set(44,.035,0);scene.add(nyRoad);
+for(const side of [-1,1]){
+  const sidewalk=new THREE.Mesh(new THREE.BoxGeometry(3,.22,76),new THREE.MeshStandardMaterial({color:0xb8b8b2,roughness:1}));
+  sidewalk.position.set(44+side*9,.12,0);scene.add(sidewalk);
+  for(let z=-32;z<=32;z+=16){const lamp=new THREE.Group();const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,5,8),new THREE.MeshStandardMaterial({color:0x343b45}));pole.position.y=2.5;lamp.add(pole);const light=new THREE.Mesh(new THREE.SphereGeometry(.34,10,8),new THREE.MeshStandardMaterial({color:0xffe6a3,emissive:0xffbd55,emissiveIntensity:.7}));light.position.y=5.1;lamp.add(light);lamp.position.set(44+side*10,0,z);scene.add(lamp);}
+}
+for(let z=-30;z<=30;z+=10){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.28,.045,4.2),new THREE.MeshStandardMaterial({color:0xf4f0dc}));stripe.position.set(44,.08,z);scene.add(stripe);}
+function streetSign(x,z,label,color=0x2479b8){
+  const g=new THREE.Group(),pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,3.1,8),new THREE.MeshStandardMaterial({color:0x525b65}));pole.position.y=1.55;g.add(pole);
+  const board=new THREE.Mesh(new THREE.BoxGeometry(2.8,.85,.16),new THREE.MeshStandardMaterial({color,roughness:.6}));board.position.y=2.85;g.add(board);
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(2.55,.62),new THREE.MeshBasicMaterial({map:signTexture(label,'#176b9b'),side:THREE.DoubleSide}));face.position.set(0,2.85,.1);g.add(face);g.position.set(x,0,z);scene.add(g);return g;
+}
+streetSign(35,-27,'BROADWAY');streetSign(53,26,'5TH AVE');
+function shrub(x,z,scale=1){
+  const g=new THREE.Group(),green=new THREE.MeshStandardMaterial({color:0x397d3c,roughness:1}),light=new THREE.MeshStandardMaterial({color:0x66a84b,roughness:1});
+  for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.85,10,8),i%2?green:light);b.scale.set(1,.8,1);b.position.set((i-2)*.58,.65+(i%2)*.15,(i%2)*.18);g.add(b);}
+  g.scale.setScalar(scale);g.position.set(x,0,z);scene.add(g);return g;
+}
+for(let i=0;i<15;i++)shrub(58+Math.random()*16,-32+Math.random()*64,.75+Math.random()*.55);
 // France : tour Eiffel construite avec des poutres 3D.
 function beamBetween(a,b,r,mat){const d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const m=new THREE.Mesh(new THREE.CylinderGeometry(r*0.72,r,d.length(),7),mat);m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());scene.add(m);}
 const ex=66,ez=0,iron=new THREE.MeshStandardMaterial({color:0x51483e});const feet=[[-5,0,-5],[5,0,-5],[-5,0,5],[5,0,5]],tops=[[-0.8,17,-0.8],[0.8,17,-0.8],[-0.8,17,0.8],[0.8,17,0.8]];for(let i=0;i<4;i++)beamBetween([ex+feet[i][0],feet[i][1],ez+feet[i][2]],[ex+tops[i][0],tops[i][1],ez+tops[i][2]],0.38,iron);for(const y of [5,10,15]){const w=10-(y/17)*8;const deck=new THREE.Mesh(new THREE.BoxGeometry(w,0.45,w),iron);deck.position.set(ex,y,ez);scene.add(deck);}const spire=new THREE.Mesh(new THREE.ConeGeometry(0.65,5,6),iron);spire.position.set(ex,19.5,ez);scene.add(spire);
 
+// Ressources décoratives à récolter dans chaque île.
+const resourceNodes=[];
+function makeResourceNode(x,z,kind,label){
+  const g=new THREE.Group(),green=new THREE.MeshStandardMaterial({color:kind==='bambou'?0x3c9b4d:0x4c9142,roughness:1}),wood=new THREE.MeshStandardMaterial({color:0x8b5a32,roughness:1});
+  if(kind==='bambou'){
+    for(let i=0;i<4;i++){const h=4.2+(i%2)*1.1;const stem=new THREE.Mesh(new THREE.CylinderGeometry(.14,.19,h,8),green);stem.position.set((i-1.5)*.42,h/2,0);g.add(stem);for(let y=1;y<h;y+=1.25){const ring=new THREE.Mesh(new THREE.TorusGeometry(.17,.035,5,10),wood);ring.rotation.x=Math.PI/2;ring.position.set((i-1.5)*.42,y,0);g.add(ring);}}
+  }else if(kind==='buisson'){
+    for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.72,10,8),green);b.position.set((i-2)*.48,.65+(i%2)*.18,(i%2)*.22);g.add(b);}
+  }else{
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,3.1,8),wood);pole.position.y=1.55;g.add(pole);
+    const board=new THREE.Mesh(new THREE.BoxGeometry(2.3,.8,.16),new THREE.MeshStandardMaterial({color:0x2279a7}));board.position.y=2.8;g.add(board);
+    const face=new THREE.Mesh(new THREE.PlaneGeometry(2.05,.58),new THREE.MeshBasicMaterial({map:signTexture(label||'CITY','#176b9b'),side:THREE.DoubleSide}));face.position.set(0,2.8,.1);g.add(face);
+  }
+  g.position.set(x,0,z);scene.add(g);resourceNodes.push({g,x,z,kind,timer:0});return g;
+}
+for(let i=0;i<7;i++)makeResourceNode(15+(i%3)*5,-23+Math.floor(i/3)*18,'bambou','');
+for(let i=0;i<8;i++)makeResourceNode(58+(i%4)*4,-25+Math.floor(i/4)*30,'buisson','');
+makeResourceNode(35,-12,'panneau','BROADWAY');makeResourceNode(53,14,'panneau','5TH AVE');
 // Herbe : instances de lames
 const bladeGeo = new THREE.BufferGeometry();
 bladeGeo.setAttribute('position', new THREE.Float32BufferAttribute([-0.07,0,0, 0.07,0,0, 0.02,1,0.02], 3));
@@ -697,6 +741,17 @@ function tryCut(){
     cut(c);
   }
 }
+function tryHarvest(dt){
+  for(const n of resourceNodes){
+    if(n.timer>0){n.timer-=dt;if(n.timer<=0)n.g.visible=true;continue;}
+    if(!n.g.visible)continue;
+    const dx=n.x-px,dz=n.z-pz;
+    if(dx*dx+dz*dz>7.5)continue;
+    n.g.visible=false;n.timer=12;
+    const reward=n.kind==='bambou'?85:n.kind==='buisson'?110:65;
+    S.cash+=reward;S.cuts++;addXP(3);popup(n.x,2,n.z,'+'+reward+' $ · '+(n.kind==='bambou'?'Bambou':n.kind==='buisson'?'Buisson':'Panneau'),true);flash();save();updateHUD();
+  }
+}
 
 function update(dt){
   T+=dt;speedBoostT=Math.max(0,speedBoostT-dt);if(speedBoostT<=0&&$('worldSpeedBtn'))$('worldSpeedBtn').textContent='⚡ BOOST DE VITESSE';
@@ -720,6 +775,7 @@ function update(dt){
     px=Math.max(-HW+0.6,Math.min(maxX(),px));
     pz=Math.max(-HW+0.6,Math.min(HW-0.6,pz));
     tryCut();
+    tryHarvest(dt);
   }
   // Saut et gravité
   jumpBuf=Math.max(0,jumpBuf-dt);
@@ -735,7 +791,14 @@ function update(dt){
     p.x+=(tx2-p.x)*Math.min(1,dt*3); p.z+=(tz2-p.z)*Math.min(1,dt*3);
     p.g.position.set(p.x,Math.abs(Math.sin(T*8+i))*0.1,p.z); p.g.rotation.y=facing;
   });
-  basePets3D.forEach((p,i)=>{const owned=!!S[p.k],equipped=S.equippedPets.includes(p.k);p.g.visible=owned&&!equipped;const col=i%3,row=Math.floor(i/3);p.g.position.set(-52+[-5,0,5][col],Math.abs(Math.sin(T*2+i))*.08,-56+row*1.35);p.g.rotation.y=Math.sin(T*.5+i)*.08;});
+  basePets3D.forEach((p,i)=>{
+    const owned=!!S[p.k],equipped=S.equippedPets.includes(p.k);p.g.visible=owned&&!equipped;
+    if(!p.g.visible){p.started=false;return;}
+    if(!p.started){p.x=-52+(Math.random()-.5)*10;p.z=-54+(Math.random()-.5)*8;p.tx=p.x;p.tz=p.z;p.started=true;}
+    if(Math.hypot(p.tx-p.x,p.tz-p.z)<.65){p.tx=-52+(Math.random()-.5)*11;p.tz=-54+(Math.random()-.5)*9;}
+    p.x+=(p.tx-p.x)*Math.min(1,dt*.65);p.z+=(p.tz-p.z)*Math.min(1,dt*.65);
+    p.g.position.set(p.x,Math.abs(Math.sin(T*2+i))*.08,p.z);p.g.rotation.y=Math.atan2(p.tx-p.x,p.tz-p.z);
+  });
   baseEggGroup.visible=S.placedEggs>0;baseEggGroup.rotation.y=Math.sin(T*1.2)*.08;
   // Animation
   const k=Math.min(1,dt*12);

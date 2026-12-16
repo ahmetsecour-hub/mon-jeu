@@ -44,9 +44,9 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .animalPic{width:58px;height:58px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 25%,#fff,#d8eaff);box-shadow:inset 0 0 0 1px #bcd4eb}
 .animalInfo{flex:1;min-width:0}.animalInfo b{display:block;color:#193b5b}.animalInfo .s{margin-top:3px}.animalBtns{display:flex;flex-direction:column;gap:5px}.animalBtns button{font-size:11px;padding:7px 8px;white-space:nowrap}
 #paidShopBtn{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 112px);pointer-events:auto;background:linear-gradient(120deg,#6b36c8,#a66cff);color:#fff;font-weight:950;padding:10px 13px;border-radius:13px;border:2px solid #e0c8ff;box-shadow:0 5px 16px #0005;font-size:13px;letter-spacing:.2px}#paidShopBtn:active{transform:scale(.96)}#shopBtn{display:none}.worldMarker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff;border-radius:14px;padding:9px 13px;color:#fff;font-weight:950;letter-spacing:.4px;box-shadow:0 5px 18px #0006;text-shadow:0 2px 3px #0007;white-space:nowrap}.worldMarker.shop{background:linear-gradient(120deg,#e58a16,#ffc84b);color:#382000}.worldMarker.base{background:linear-gradient(120deg,#287cce,#54b6ed)}.worldMarker.boost{background:linear-gradient(120deg,#18a86b,#65dc91);color:#082e1b}#baseBox{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:18}#baseBox.open{display:flex}#basePanel{background:linear-gradient(150deg,#f5fff7,#e6f4ff);color:#1d3448;width:min(520px,94vw);max-height:88vh;overflow:auto;border-radius:22px;padding:18px;box-sizing:border-box;box-shadow:0 22px 65px #0006}#basePanel h2{margin:0;color:#17446a}.basePet{display:flex;align-items:center;gap:10px;padding:9px;margin:7px 0;background:#fff;border:1px solid #d8e6f2;border-radius:13px}.basePet .grow{flex:1;min-width:0}.basePet button{padding:8px 10px;border-radius:9px;background:#277fbd;color:white;font-weight:800}.basePet button:disabled{opacity:.5}.baseActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.baseActions button{padding:10px 12px;border-radius:10px;background:#208c65;color:white;font-weight:850}
-#joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
+#joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:138px;height:138px;border-radius:50%;background:rgba(20,35,48,.42);border:3px solid rgba(255,255,255,.82);box-shadow:0 5px 18px #0005;pointer-events:auto;touch-action:none;z-index:15}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
-#jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:96px;height:96px;border-radius:50%;background:rgba(255,200,40,.9);color:#333;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none}
+#jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:100px;height:100px;border-radius:50%;background:linear-gradient(145deg,#ffe66b,#f5a623);border:3px solid #fff;color:#3b2b08;font-weight:950;font-size:15px;box-shadow:0 5px 18px #0006;touch-action:none;z-index:15}
 #jump:active{transform:scale(.93)}
 .pop{position:absolute;left:0;top:0;font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);font-size:16px;white-space:nowrap;animation:rise .9s forwards;pointer-events:none}
 .pop.gold{color:#ffd54a;font-size:20px}
@@ -437,14 +437,22 @@ const mowerM=new THREE.MeshStandardMaterial({color:MOWERS[0].c});
 const darkM=new THREE.MeshStandardMaterial({color:0x333333});
 const mesh=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o;};
 const char=new THREE.Group(); scene.add(char);
+char.scale.setScalar(1.12);
 const body=new THREE.Group(); char.add(body);
 body.add(mesh(B(0.56,0.22,0.34),pantsM,0,1.0,0));
 body.add(mesh(B(0.62,0.78,0.36),shirtM,0,1.5,0));
 const head=new THREE.Group(); head.position.y=2.0; body.add(head);
-head.add(mesh(B(0.44,0.44,0.42),skinM,0,0,0));
-head.add(mesh(B(0.46,0.16,0.44),hairM,0,0.2,0));
-head.add(mesh(B(0.07,0.07,0.02),darkM,-0.1,0.02,0.215));
-head.add(mesh(B(0.07,0.07,0.02),darkM,0.1,0.02,0.215));
+head.add(mesh(B(0.56,0.54,0.5),skinM,0,0,0));
+head.add(mesh(B(0.59,0.18,0.54),hairM,0,0.23,-0.015));
+head.add(mesh(B(0.15,0.22,0.53),hairM,-0.22,0.08,-0.015));
+head.add(mesh(B(0.15,0.22,0.53),hairM,0.22,0.08,-0.015));
+const eyeWhite=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5});
+head.add(mesh(B(0.105,0.12,0.035),eyeWhite,-0.13,0.035,0.258));
+head.add(mesh(B(0.105,0.12,0.035),eyeWhite,0.13,0.035,0.258));
+head.add(mesh(B(0.052,0.075,0.025),darkM,-0.13,0.025,0.28));
+head.add(mesh(B(0.052,0.075,0.025),darkM,0.13,0.025,0.28));
+const smileCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.09,-.13,.263),new THREE.Vector3(0,-.17,.28),new THREE.Vector3(.09,-.13,.263)]);
+head.add(new THREE.Mesh(new THREE.TubeGeometry(smileCurve,12,.018,6,false),darkM));
 function limb(x,y,mat,g){ const grp=new THREE.Group(); grp.position.set(x,y,0); grp.add(g); body.add(grp); return grp; }
 const legL=limb(-0.17,0.95,pantsM,mesh(B(0.22,0.85,0.24),pantsM,0,-0.42,0));
 const legR=limb(0.17,0.95,pantsM,mesh(B(0.22,0.85,0.24),pantsM,0,-0.42,0));
@@ -576,18 +584,19 @@ const joy=$('joy'), knob=$('knob'); let joyId=null; const joyVec={x:0,y:0};
 function moveJoy(e){
   const r=joy.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
   let dx=e.clientX-cx, dy=e.clientY-cy;
-  const R=r.width/2-28, L=Math.hypot(dx,dy);
+  const R=Math.max(24,r.width/2-30), L=Math.hypot(dx,dy);
   if(L>R){ dx*=R/L; dy*=R/L; }
   knob.style.transform=`translate(${dx}px,${dy}px)`;
   joyVec.x=dx/R; joyVec.y=-dy/R;
 }
-joy.addEventListener('pointerdown', e=>{ joyId=e.pointerId; joy.setPointerCapture(e.pointerId); moveJoy(e); });
-joy.addEventListener('pointermove', e=>{ if(e.pointerId===joyId) moveJoy(e); });
-const endJoy = e=>{ if(e.pointerId!==joyId) return; joyId=null; joyVec.x=joyVec.y=0; knob.style.transform=''; };
-joy.addEventListener('pointerup', endJoy); joy.addEventListener('pointercancel', endJoy);
-$('jump').addEventListener('pointerdown', e=>{ e.preventDefault(); jumpBuf=0.15; });
+joy.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();joyId=e.pointerId;joy.setPointerCapture(e.pointerId);moveJoy(e);});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId){e.preventDefault();moveJoy(e);}});
+const endJoy=e=>{if(e.pointerId!==joyId)return;joyId=null;joyVec.x=joyVec.y=0;knob.style.transform='';};
+joy.addEventListener('pointerup',endJoy);joy.addEventListener('pointercancel',endJoy);joy.addEventListener('lostpointercapture',endJoy);
+$('jump').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();jumpBuf=0.2;});
+$('jump').addEventListener('contextmenu',e=>e.preventDefault());
 
-let yaw=0, pitch=0.45, dist=7, dragId=null, lx=0, ly=0;
+let yaw=-Math.PI/2, pitch=0.42, dist=7, dragId=null, lx=0, ly=0;
 renderer.domElement.addEventListener('pointerdown', e=>{ dragId=e.pointerId; lx=e.clientX; ly=e.clientY; });
 addEventListener('pointermove', e=>{
   if(e.pointerId!==dragId) return;

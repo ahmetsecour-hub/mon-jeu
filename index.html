@@ -65,6 +65,23 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .buy{background:#2ecc71;color:#fff;padding:9px 12px;border-radius:10px;font-weight:700;white-space:nowrap}
 .buy:disabled{background:#bbb}
 #reset{margin-top:16px;background:#fdecea;color:#c0392b;padding:9px;border-radius:10px;width:100%;font-weight:700}
+
+/* Finition des panneaux : ouverture fluide, profondeur et états interactifs. */
+@keyframes panelEnter{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+#adminBox.open #adminPanel,#administratorBox.open .modalPanel,#quantityBox.open .modalPanel,#accountBox.open .modalPanel{animation:panelEnter .22s ease-out}
+#adminBox{background:radial-gradient(circle at 50% 12%,rgba(36,123,180,.32),rgba(3,10,20,.88))}
+#adminPanel{background:linear-gradient(145deg,#101d32 0%,#1d3554 55%,#263d5a 100%);border:1px solid rgba(135,196,255,.35);box-shadow:0 24px 80px rgba(0,0,0,.58),inset 0 1px rgba(255,255,255,.1)}
+#adminPanel h2,#administratorBox h2,#quantityBox h2{font-weight:900;letter-spacing:.3px}
+#adminPanel h3{margin:20px 0 8px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.16);color:#9edbff}
+#adminPanel .adminAction,#administratorBox .adminAction,#quantityBox .adminAction{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;background:linear-gradient(105deg,#176dc0,#249db8);box-shadow:0 5px 16px rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.16)!important}
+#adminPanel .adminAction:hover,#administratorBox .adminAction:hover,#quantityBox .adminAction:hover{filter:brightness(1.13);transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#adminPanel .adminAction:active,#administratorBox .adminAction:active,#quantityBox .adminAction:active{transform:scale(.985)}
+#administratorBox .modalPanel,#quantityBox .modalPanel{background:linear-gradient(145deg,#17263b,#243b55);color:#f4f8ff;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 70px rgba(0,0,0,.48)}
+#administratorBox p,#quantityBox p{color:#c8d6e8}
+#administratorBox label,#quantityBox label{color:#c8d6e8}
+.leftTool,.rightTool{transition:transform .15s ease,filter .15s ease}
+.leftTool:active,.rightTool:active{transform:scale(.96);filter:brightness(1.15)}
+@media(max-width:420px){.leftTool,.rightTool{font-size:11px;padding:7px 8px;max-width:132px}.leftTool{left:7px}.rightTool{right:7px}#lvl{min-width:105px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -726,7 +743,15 @@ $('reset').addEventListener('click', ()=>{
 // ---------- Jeu ----------
 let T=0, px=-66, py=0, pz=0, vy=0, grounded=true, jumpBuf=0, facing=0, phase=0;
 let shopOpen=false, dirty=false, hudT=0, popT=0, flashing=false, hintT=10;
-function interact(){if(shopOpen)return;if(px>-78&&px<-24&&pz>4&&pz<16){$('inventoryBox').classList.add('open');renderInventory();shopOpen=true;}else if(px>-84&&px<-15&&pz>-15&&pz<4){renderShop();$('shop').classList.add('open');shopOpen=true;}}
+function interact(){
+  if(shopOpen||accountOpen)return;
+  if(px>-78&&px<-24&&pz>4&&pz<16){$('inventoryBox').classList.add('open');renderInventory();shopOpen=true;return;}
+  if(pz>-15&&pz<1){
+    if(px>-80&&px<-60){openShop('main');return;}
+    if(px>-60&&px<-40){openShop('objects');return;}
+    if(px>-40&&px<-15){openShop('passes');return;}
+  }
+}
 
 const camDes=new THREE.Vector3(), tgtV=new THREE.Vector3();
 

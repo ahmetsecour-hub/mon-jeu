@@ -79,7 +79,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <button id="jump">SAUTER</button>
   <div id="eventBanner"></div>
 </div>
-<div id="inventoryBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>🎒 Inventaire</h2><button id="inventoryClose">✕</button></div><div class="tabs"><button class="tab active" data-tab="animals">🐾 Animaux</button><button class="tab" data-tab="mowers">🚜 Tondeuses</button></div><div id="inventoryContent"></div></div></div><div id="indexBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>📖 Index</h2><button id="indexClose">✕</button></div><div id="indexContent"></div></div></div><div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Envoyer l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal (surcheaté)</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les 8 nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
+<div id="inventoryBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>🎒 Inventaire</h2><button id="inventoryClose">✕</button></div><div class="tabs"><button class="tab active" data-tab="animals">🐾 Animaux</button><button class="tab" data-tab="mowers">🚜 Tondeuses</button></div><div id="inventoryContent"></div></div></div><div id="indexBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>📖 Index</h2><button id="indexClose">✕</button></div><div id="indexContent"></div></div></div><div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Envoyer l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal (surcheaté)</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option><option value="aigle_royal">Aigle royal (exclusif)</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les 8 nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
 <div id="shop">
   <div id="panel">
     <div class="head"><h2>Boutique</h2><button id="closeShop">✕</button></div>
@@ -108,7 +108,7 @@ const apiCall = async (url, body, token) => { let last; for(let attempt=0;attemp
 async function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; updateEventBanner(); }catch(e){} }
 function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activeGlobalEvent){b.style.display='none';return;} const ms=Math.max(0,activeGlobalEvent.expires_at-Date.now()); const total=Math.ceil(ms/1000); const mm=String(Math.floor(total/60)).padStart(2,'0'), ss=String(total%60).padStart(2,'0'); const label=activeGlobalEvent.kind==='chance'?'🍀 Chance du serveur':activeGlobalEvent.kind==='herbe'?'🌱 Herbe rapide':'🎉 '+activeGlobalEvent.message; b.style.display=ms>0?'block':'none'; b.textContent=label+' x'+activeGlobalEvent.multiplier+' · '+mm+':'+ss; if(ms<=0) activeGlobalEvent=null; }
 setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
-const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0};
+const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,pass4:0,pass5:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0,p11:0};
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
 const commandSince = Date.now();
@@ -157,9 +157,8 @@ const SHOP = [
   ]},
   {cat:'Visuel', items:[{k:'outfit', t:OUTFITS, label:'Tenue'}]},
   {cat:'Game Pass · achats avec ton Cash', items:[
-    {k:'pass1',n:'VIP Royal',max:1,c:()=>50000,d:()=> 'Badge VIP doré et bonus de +25 % de Cash'},
-    {k:'pass2',n:'Double Cash',max:1,c:()=>100000,d:()=> 'Tous tes gains de tonte sont doublés'},
-    {k:'pass3',n:'Turbo Player',max:1,c:()=>150000,d:()=> 'Tu cours 35 % plus vite'}
+    {k:'pass4',n:'Aigle royal',max:1,c:()=>2000000,d:()=> 'Animal exclusif avec couronne + 100 000 $ offerts'},
+    {k:'pass5',n:'VIP',max:1,c:()=>1000000,d:()=> 'Tondeuse +50 % de portée et efficacité de coupe doublée'}
   ]}
 ];
 const PET_DEFS = [
@@ -173,7 +172,8 @@ const PET_DEFS = [
   {k:'p7',name:'Panda',color:0xf2f2f2,bonus:'+25 % d’expérience'},
   {k:'p8',name:'Renard',color:0xe87528,bonus:'+50 % de chance aux œufs'},
   {k:'p9',name:'Requin',color:0x7893a8,bonus:'x2 Cash'},
-  {k:'p10',name:'Dragon',color:0x8c4ac4,bonus:'x3 Cash'}
+  {k:'p10',name:'Dragon',color:0x8c4ac4,bonus:'x3 Cash'},
+  {k:'p11',name:'Aigle royal',color:0xb88932,bonus:'Animal exclusif du Pass Aigle royal'}
 ];
 const ALL_ITEMS = SHOP.flatMap(g => g.items);
 function info(it, l) {
@@ -269,11 +269,11 @@ function makeMarket(x,z,title,awningMat){
 }
 const marketLabels=[];
 // Place rectangulaire centrale aménagée dans la zone verte.
-const hubX=-62,hubZ=0;
-mapBox(scene,new THREE.BoxGeometry(34,.22,29),mapMats.grassTop,hubX,.03,hubZ);
-mapBox(scene,new THREE.BoxGeometry(31,.16,3.8),mapMats.cream,hubX,.18,hubZ+7);
+const hubX=-48,hubZ=0;
+mapBox(scene,new THREE.BoxGeometry(70,.22,34),mapMats.grassTop,hubX,.03,hubZ);
+mapBox(scene,new THREE.BoxGeometry(66,.16,3.8),mapMats.cream,hubX,.18,hubZ-7);
 function hubShop(x,z,title,roofMat){const g=new THREE.Group();mapBox(g,new THREE.BoxGeometry(7,1.8,4),mapMats.wood,0,1,0);mapBox(g,new THREE.BoxGeometry(7.5,.25,4.4),mapMats.woodLight,0,2,0);for(const dx of [-3.1,3.1])mapBox(g,new THREE.BoxGeometry(.18,3.2,.18),mapMats.woodLight,dx,2.4,1.55);mapBox(g,new THREE.BoxGeometry(7.7,.35,4.8),roofMat,0,4.1,0);for(let i=0;i<5;i++)mapBox(g,new THREE.BoxGeometry(1.5,.38,4.82),i%2?mapMats.cream:roofMat,-3+i*1.5,4.1,0);mapBox(g,new THREE.BoxGeometry(6.6,.7,.2),roofMat,0,5,2.15);g.position.set(x,0,z);scene.add(g);const el=document.createElement('div');el.className='lbl';el.textContent=title;$('hud').appendChild(el);g.userData.label=el;g.userData.labelPos=new THREE.Vector3(x,5.7,z);marketLabels.push(g);}
-hubShop(-70,-7,'BOUTIQUE',mapMats.red);hubShop(-54,-7,'BOUTIQUE D’OBJETS',mapMats.yellow);hubShop(-62,9,'BOUTIQUE PAYANTE',mapMats.blue);
+hubShop(-70,-7,'BOUTIQUE',mapMats.red);hubShop(-48,-7,'BOUTIQUE D’OBJETS',mapMats.yellow);hubShop(-26,-7,'BOUTIQUE PAYANTE',mapMats.blue);
 function makePen(x,z,animalName,accent){
   const g=new THREE.Group(), w=10,d=9,h=1.35;
   const railMat=new THREE.MeshStandardMaterial({color:accent});
@@ -297,8 +297,9 @@ function makePen(x,z,animalName,accent){
   g.userData.label=label;g.userData.labelPos=new THREE.Vector3(x,3.0,z-d/2);
   marketLabels.push(g);
 }
-makePen(-35,-9,'ENCLOS • ANIMAUX',0x36b96b);
-makePen(-21,9,'ENCLOS • ŒUFS',0x4c9fe8);
+makePen(-68,9,'ENCLOS • ANIMAUX',0x36b96b);
+makePen(-52,9,'ENCLOS • ANIMAUX',0x4c9fe8);
+makePen(-36,9,'ENCLOS • ANIMAUX',0xd6a33b);
 
 // Deux longs murs de terre encadrent le parcours, avec une bordure verte.
 for(const side of [-1,1]){
@@ -518,12 +519,18 @@ function makePetModel(def){
     for(const s of [-1,1]){const horn=cone(gold,s*.22,1.2,.34,.1,.42,s*.35);sphere(white,s*.13,.91,.7,.07,.08,.04);sphere(dark,s*.13,.91,.74,.035,.04,.02);const wing=add(new THREE.ConeGeometry(.45,1.15,5),mat(0x6330a0),s*.5,.66,-.12);wing.rotation.z=s*1.05;wing.rotation.x=.45;}
     const tail=add(new THREE.ConeGeometry(.13,1.1,6),bodyMat,0,.38,-.88);tail.rotation.x=-Math.PI/2;
     for(const s of [-1,1])add(new THREE.CylinderGeometry(.07,.09,.3,8),bodyMat,s*.2,.17,0);
+  }else if(def.k==='p11'){
+    sphere(bodyMat,0,.52,0,.56,.34,.72);sphere(bodyMat,0,.9,.42,.36,.34,.36);
+    for(const side of [-1,1]){const wing=add(new THREE.ConeGeometry(.42,1.35,6),gold,side*.56,.68,-.08);wing.rotation.z=side*1.25;wing.rotation.x=.25;sphere(white,side*.14,.96,.72,.075,.08,.04);sphere(dark,side*.14,.96,.76,.035,.04,.02);add(new THREE.CylinderGeometry(.055,.075,.28,7),gold,side*.2,.17,.05);}
+    cone(gold,0,.83,.83,.16,.28);const crown=add(new THREE.CylinderGeometry(.23,.3,.2,7),gold,0,1.22,.42);for(let j=0;j<5;j++){const a=j*Math.PI*2/5;cone(gold,Math.cos(a)*.23,1.4,.42+Math.sin(a)*.23,.085,.25);}
+    const beak=cone(mat(0xf39c12),0,.83,.88,.13,.24);beak.rotation.x=Math.PI/2;
+    const tail=add(new THREE.ConeGeometry(.16,.85,6),bodyMat,0,.42,-.9);tail.rotation.x=-Math.PI/2;
   }
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   g.visible=!!S[def.k];scene.add(g);return {g,x:0,z:0,k:def.k};
 }
 const pets=PET_DEFS.map(makePetModel);
-const PEN_SPOTS=[[-38,-11],[-35,-11],[-32,-11],[-38,-7],[-35,-7],[-32,-7],[-24,7],[-21,7],[-18,7],[-24,11],[-21,11]];
+const PEN_SPOTS=[[-72,7],[-68,7],[-64,7],[-72,11],[-68,11],[-64,11],[-56,7],[-52,7],[-48,7],[-56,11],[-52,11],[-48,11],[-40,7],[-36,7],[-32,7]];
 function petIsPlaced(k){return S.placedPets.includes(k);}
 function renderInventory(tab='animals'){const root=$('inventoryContent');if(!root)return;if(tab==='animals'){root.innerHTML=PET_DEFS.map(p=>{const own=!!S[p.k],placed=petIsPlaced(p.k);return '<div class="invCard"><div><b>'+(own?'🐾 ':'🔒 ')+p.name+'</b><small>'+(own?p.bonus:'Pas encore débloqué')+'</small></div><button class="invAction" data-pet="'+p.k+'" '+(!own?'disabled':'')+'>'+(placed?'Récupérer':'Placer dans un enclos')+'</button></div>';}).join('');}else{root.innerHTML=MOWERS.map((m,i)=>'<div class="invCard"><div><b>'+(i<=S.mower?'🚜 ':'🔒 ')+m.n+'</b><small>'+m.d+'</small></div><span>'+(i===S.mower?'Équipée':i<S.mower?'Possédée':'À débloquer')+'</span></div>').join('');}}
 function renderIndex(){$('indexContent').innerHTML='<h3>🐾 Animaux</h3><div class="indexGrid">'+PET_DEFS.map(p=>'<div class="indexCard '+(!S[p.k]?'locked':'')+'"><b>'+(S[p.k]?'✅ ':'❔ ')+p.name+'</b><small style="display:block;margin-top:5px">'+(S[p.k]?p.bonus:'À découvrir')+'</small></div>').join('')+'</div><h3>🚜 Tondeuses</h3><div class="indexGrid">'+MOWERS.map((m,i)=>'<div class="indexCard '+(i>S.mower?'locked':'')+'"><b>'+(i<=S.mower?'✅ ':'❔ ')+m.n+'</b><small style="display:block;margin-top:5px">'+m.d+'</small></div>').join('')+'</div>';}
@@ -537,7 +544,7 @@ $('indexBox').addEventListener('click',e=>{if(e.target.id==='indexBox'){$('index
 
 // ---------- Contrôles ----------
 const keys={};
-addEventListener('keydown', e=>{ keys[e.code]=true; if(e.code==='Space'){ e.preventDefault(); jumpBuf=0.15; } });
+addEventListener('keydown', e=>{ keys[e.code]=true; if(e.code==='Space'){ e.preventDefault(); jumpBuf=0.15; } if(e.code==='KeyF'&&!e.repeat&&!shopOpen){e.preventDefault();if(px>-84&&px<-15&&pz>-15&&pz<15){renderShop();$('shop').classList.add('open');shopOpen=true;}else if(px>-78&&px<-24&&pz>4){$('inventoryBox').classList.add('open');renderInventory();shopOpen=true;}} });
 addEventListener('keyup', e=>{ keys[e.code]=false; });
 addEventListener('blur', ()=>{ for(const k in keys) keys[k]=false; });
 
@@ -579,7 +586,7 @@ function renderShop(){
       const sub = it.t ? `Actuel : ${it.t[l].n}` : `Niveau ${l} / ${it.max}`;
       const desc = x ? x.d : 'Niveau maximum atteint';
       const label = it.t ? it.label+' · ' : '';
-      if(g.cat.startsWith('Game Pass')){const icons={pass1:'👑',pass2:'💰',pass3:'⚡'};h+=`<div class="passCard"><div class="passIcon">${icons[it.k]}</div><div style="min-width:0"><b>${it.n}</b><div class="s">${desc}</div><div class="s">${S[it.k]?'Déjà obtenu':'Pass permanent'}</div></div>${x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">✓ ACTIF</span>'}</div>`;continue;}
+      if(g.cat.startsWith('Game Pass')){const icons={pass4:'🦅',pass5:'⭐'};h+=`<div class="passCard"><div class="passIcon">${icons[it.k]}</div><div style="min-width:0"><b>${it.n}</b><div class="s">${desc}</div><div class="s">${S[it.k]?'Déjà obtenu':'Pass permanent'}</div></div>${x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">✓ ACTIF</span>'}</div>`;continue;}
       h+=`<div class="row"><div><b>${label}${title}</b><div class="s">${desc}</div><div class="s">${sub}</div></div>`+
          (x?`<button class="buy" data-k="${it.k}" ${S.cash<x.cost?'disabled':''}>${fmt(x.cost)} $</button>`:'<span class="s">MAX</span>')+`</div>`;
     }
@@ -592,9 +599,11 @@ $('buyEgg').addEventListener('click',()=>{if(S.cash<2500)return;S.cash-=2500;S.e
 $('openEgg').addEventListener('click',hatchEgg);
 $('list').addEventListener('click', e=>{
   const b=e.target.closest('.buy'); if(!b) return;
-  const it=ALL_ITEMS.find(i=>i.k===b.dataset.k), l=S[it.k], x=info(it,l);
+  const it=ALL_ITEMS.find(i=>i.k===b.dataset.k); if(!it)return; const l=S[it.k], x=info(it,l);
   if(!x||S.cash<x.cost) return;
   S.cash-=x.cost; S[it.k]++;
+  if(it.k==='pass4'){S.p11=1;S.cash+=100000;}
+  if(it.k==='pass5'){S.mower=Math.max(S.mower,3);}
   if(it.k==='mower') applyMower();
   if(it.k==='land') applyLand();
   if(it.k==='outfit') applyOutfit();
@@ -630,7 +639,7 @@ function xpNeed(){ return Math.round(40+25*Math.pow(S.level,1.3)); }
 function addXP(n){ if(S.level>=200){S.xp=0;return;} S.xp+=n; while(S.level<200 && S.xp>=xpNeed()){ S.xp-=xpNeed(); S.level++; popup(px,2.6,pz,'⭐ Niveau '+S.level+' !',true); flash(); } if(S.level>=200)S.xp=0; }
 function cut(c){
   c.h=0.12; c.target=0.12; c.timer=Math.max(2,7-S.regrow*0.8)*(S.p1?0.8:1)*(S.p3?0.75:1); if(activeGlobalEvent&&activeGlobalEvent.kind==='herbe')c.timer/=Number(activeGlobalEvent.multiplier)||3;
-  let petCash=1;if(S.pass1)petCash*=1.25;if(S.pass2)petCash*=2;if(S.p0)petCash*=1.15;if(S.p3)petCash*=1.25;if(S.p4)petCash*=1.5;if(S.p6)petCash*=5;if(S.p9)petCash*=2;if(S.p10)petCash*=3;
+  let petCash=1;if(S.pass1)petCash*=1.25;if(S.pass2)petCash*=2;if(S.pass5)petCash*=2;if(S.p0)petCash*=1.15;if(S.p3)petCash*=1.25;if(S.p4)petCash*=1.5;if(S.p6)petCash*=5;if(S.p9)petCash*=2;if(S.p10)petCash*=3;
   let v=(1+S.gain)*(1+0.5*S.mult)*ZMULT[c.zone]*petCash;
   if(activeGlobalEvent&&['pluie','doree','fete'].includes(activeGlobalEvent.kind))v*=Number(activeGlobalEvent.multiplier)||1;
   if(c.gold)v*=20;
@@ -642,7 +651,7 @@ function cut(c){
   else if(popT<=0){ popup(c.cx,1.2,c.cz,`+${v} $`,false); popT=0.18; }
 }
 function tryCut(){
-  const r=MOWERS[S.mower].r, rr=r*r;
+  const r=MOWERS[S.mower].r*(S.pass5?1.5:1), rr=r*r;
   const i0=Math.max(0,Math.floor((px+HW-r)/CS)), i1=Math.min(CELLS-1,Math.floor((px+HW+r)/CS));
   const j0=Math.max(0,Math.floor((pz+HW-r)/CS)), j1=Math.min(CELLS-1,Math.floor((pz+HW+r)/CS));
   for(let iz=j0;iz<=j1;iz++) for(let ix=i0;ix<=i1;ix++){
@@ -703,7 +712,7 @@ function update(dt){
   legL.rotation.x+=(tL-legL.rotation.x)*k; legR.rotation.x+=(tR-legR.rotation.x)*k;
   armL.rotation.x+=(aL-armL.rotation.x)*k; armR.rotation.x+=(aR-armR.rotation.x)*k;
 
-  ring.position.set(px,0.04,pz); ring.scale.setScalar(MOWERS[S.mower].r);
+  ring.position.set(px,0.04,pz); ring.scale.setScalar(MOWERS[S.mower].r*(S.pass5?1.5:1));
   blob.position.set(px,0.03,pz); blob.material.opacity=grounded?0.3:0.12;
 
   // Herbe : repousse et redessin

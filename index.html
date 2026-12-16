@@ -43,7 +43,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 .animalCard{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border-radius:15px;background:linear-gradient(110deg,#eaf5ff,#fff);border:1px solid #d5e5f5}
 .animalPic{width:58px;height:58px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 30% 25%,#fff,#d8eaff);box-shadow:inset 0 0 0 1px #bcd4eb}
 .animalInfo{flex:1;min-width:0}.animalInfo b{display:block;color:#193b5b}.animalInfo .s{margin-top:3px}.animalBtns{display:flex;flex-direction:column;gap:5px}.animalBtns button{font-size:11px;padding:7px 8px;white-space:nowrap}
-#shopBtn{display:none}.worldMarker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff;border-radius:14px;padding:9px 13px;color:#fff;font-weight:950;letter-spacing:.4px;box-shadow:0 5px 18px #0006;text-shadow:0 2px 3px #0007;white-space:nowrap}.worldMarker.shop{background:linear-gradient(120deg,#e58a16,#ffc84b);color:#382000}.worldMarker.base{background:linear-gradient(120deg,#287cce,#54b6ed)}.worldMarker.boost{background:linear-gradient(120deg,#18a86b,#65dc91);color:#082e1b}#baseBox{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:18}#baseBox.open{display:flex}#basePanel{background:linear-gradient(150deg,#f5fff7,#e6f4ff);color:#1d3448;width:min(520px,94vw);max-height:88vh;overflow:auto;border-radius:22px;padding:18px;box-sizing:border-box;box-shadow:0 22px 65px #0006}#basePanel h2{margin:0;color:#17446a}.basePet{display:flex;align-items:center;gap:10px;padding:9px;margin:7px 0;background:#fff;border:1px solid #d8e6f2;border-radius:13px}.basePet .grow{flex:1;min-width:0}.basePet button{padding:8px 10px;border-radius:9px;background:#277fbd;color:white;font-weight:800}.basePet button:disabled{opacity:.5}.baseActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.baseActions button{padding:10px 12px;border-radius:10px;background:#208c65;color:white;font-weight:850}
+#paidShopBtn{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 112px);pointer-events:auto;background:linear-gradient(120deg,#6b36c8,#a66cff);color:#fff;font-weight:950;padding:10px 13px;border-radius:13px;border:2px solid #e0c8ff;box-shadow:0 5px 16px #0005;font-size:13px;letter-spacing:.2px}#paidShopBtn:active{transform:scale(.96)}#shopBtn{display:none}.worldMarker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff;border-radius:14px;padding:9px 13px;color:#fff;font-weight:950;letter-spacing:.4px;box-shadow:0 5px 18px #0006;text-shadow:0 2px 3px #0007;white-space:nowrap}.worldMarker.shop{background:linear-gradient(120deg,#e58a16,#ffc84b);color:#382000}.worldMarker.base{background:linear-gradient(120deg,#287cce,#54b6ed)}.worldMarker.boost{background:linear-gradient(120deg,#18a86b,#65dc91);color:#082e1b}#baseBox{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;pointer-events:auto;z-index:18}#baseBox.open{display:flex}#basePanel{background:linear-gradient(150deg,#f5fff7,#e6f4ff);color:#1d3448;width:min(520px,94vw);max-height:88vh;overflow:auto;border-radius:22px;padding:18px;box-sizing:border-box;box-shadow:0 22px 65px #0006}#basePanel h2{margin:0;color:#17446a}.basePet{display:flex;align-items:center;gap:10px;padding:9px;margin:7px 0;background:#fff;border:1px solid #d8e6f2;border-radius:13px}.basePet .grow{flex:1;min-width:0}.basePet button{padding:8px 10px;border-radius:9px;background:#277fbd;color:white;font-weight:800}.basePet button:disabled{opacity:.5}.baseActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.baseActions button{padding:10px 12px;border-radius:10px;background:#208c65;color:white;font-weight:850}
 #joy{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 #jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:96px;height:96px;border-radius:50%;background:rgba(255,200,40,.9);color:#333;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none}
@@ -83,6 +83,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <button id="worldShopBtn" class="worldMarker shop">🛍️ SHOP</button>
   <button id="worldBaseBtn" class="worldMarker base">🏡 MA BASE</button>
   <button id="worldSpeedBtn" class="worldMarker boost">⚡ BOOST DE VITESSE</button>
+  <button id="paidShopBtn">💎 BOUTIQUE PAYANTE</button>
   <button id="adminBtn">🚨 ADMIN ABUSE</button>
   <div id="dailyUpdate">🔔 UPDATE<br>TOUS LES JOURS<br>À 16H30</div>
   <div id="hint">ZQSD / flèches pour marcher · Espace pour sauter · glisser pour tourner</div>
@@ -299,16 +300,39 @@ function makeBasePlot(x,index){
 }
 const basePlots=BASE_XS.map((x,i)=>makeBasePlot(x,i));
 const basePlotGroup=basePlots[0];
-function makeShop(){
-  const g=new THREE.Group(),wall=new THREE.MeshStandardMaterial({color:0xf1c36a,roughness:.78}),roofMat=new THREE.MeshStandardMaterial({color:0x8c3d32,roughness:.8}),dark=new THREE.MeshStandardMaterial({color:0x4a3024}),glass=new THREE.MeshStandardMaterial({color:0x8bd8ef,metalness:.15,roughness:.2});
-  const add=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m;};
-  add(new THREE.BoxGeometry(16,8,11),wall,0,4,0);add(new THREE.BoxGeometry(17,.7,12),roofMat,0,8.25,0);
-  add(new THREE.BoxGeometry(3,4,.3),dark,0,2,5.6);for(const x of [-5,5])add(new THREE.BoxGeometry(3.2,2.7,.25),glass,x,4.2,5.58);
-  add(new THREE.BoxGeometry(13,1.8,.4),dark,0,7,5.8);
-  const sign=new THREE.Mesh(new THREE.PlaneGeometry(12,1.5),new THREE.MeshBasicMaterial({map:signTexture('SHOP','#174b7b'),side:THREE.DoubleSide}));sign.position.set(0,7,6.04);g.add(sign);
-  g.position.set(0,0,-36);scene.add(g);return g;
+function makeStall(x,z,label,mainColor,accentColor){
+  const g=new THREE.Group();
+  const wood=new THREE.MeshStandardMaterial({color:0x80502e,roughness:.88});
+  const trim=new THREE.MeshStandardMaterial({color:0xf4dfb6,roughness:.8});
+  const roof=new THREE.MeshStandardMaterial({color:mainColor,roughness:.72});
+  const accent=new THREE.MeshStandardMaterial({color:accentColor,roughness:.72});
+  const dark=new THREE.MeshStandardMaterial({color:0x4b3022,roughness:.9});
+  const add=(geo,mat,px,py,pz)=>{const m=new THREE.Mesh(geo,mat);m.position.set(px,py,pz);g.add(m);return m;};
+  // Comptoir ouvert de petit stand, au lieu d'un bâtiment fermé.
+  add(new THREE.BoxGeometry(10,.55,3.2),wood,0,1.25,0);
+  add(new THREE.BoxGeometry(10,.18,3.35),trim,0,1.57,0);
+  for(const px of [-4.6,4.6]){
+    add(new THREE.BoxGeometry(.35,5,.35),wood,px,2.5,-1.25);
+    add(new THREE.BoxGeometry(.35,5,.35),wood,px,2.5,1.25);
+  }
+  add(new THREE.BoxGeometry(10.4,.35,4),roof,0,5.05,0);
+  // Auvent rayé et bord décoratif.
+  for(let i=0;i<8;i++){
+    const stripe=add(new THREE.BoxGeometry(1.3,.12,4.05),i%2?accent:roof,-4.55+i*1.3,4.82,0);
+  }
+  add(new THREE.BoxGeometry(10.5,.28,.35),accent,0,4.55,2.02);
+  add(new THREE.BoxGeometry(1.5,1.15,.22),dark,0,2.15,1.68);
+  const board=new THREE.Mesh(new THREE.PlaneGeometry(8.7,1.35),new THREE.MeshBasicMaterial({map:signTexture(label,'#3c281d'),side:THREE.DoubleSide}));
+  board.position.set(0,6.05,2.08);g.add(board);
+  // Étagères et petits objets décoratifs visibles derrière le comptoir.
+  for(let i=0;i<3;i++){
+    const box=add(new THREE.BoxGeometry(1.15,.85,.85),i===0?accent:trim,-3.1+i*3.1,2.15,-.55);
+    box.rotation.y=(i-1)*.08;
+  }
+  g.position.set(x,0,z);scene.add(g);return g;
 }
-const shopBuilding=makeShop();
+const objectStall=makeStall(-10,-26,'BOUTIQUE OBJETS',0xe8a52e,0xffd66b);
+const upgradeStall=makeStall(10,-26,'AMÉLIORATIONS',0x328e62,0x8bdc9b);
 // Zone de sécurité au fond, avec un bonus de vitesse et aucun combat réaliste.
 const safeFloor=new THREE.Mesh(new THREE.BoxGeometry(150,.35,14),new THREE.MeshStandardMaterial({color:0xc9d9c9,roughness:.95}));safeFloor.position.set(0,.02,-69);scene.add(safeFloor);
 const safeEdgeMat=new THREE.MeshStandardMaterial({color:0x2d8d69,roughness:.65});
@@ -345,7 +369,7 @@ const dummy = new THREE.Object3D(), col = new THREE.Color();
 const cells = [];
 for (let iz=0; iz<CELLS; iz++) for (let ix=0; ix<CELLS; ix++) {
   const c = {ix, iz, cx:(ix-CELLS/2+0.5)*CS, cz:(iz-CELLS/2+0.5)*CS, h:1, target:1, timer:0, gold:Math.random()<0.05, locked:false, drawn:-1, base:cells.length*BPC};
-  c.zone = zoneOf(c); c.locked = c.cz < -61 || (c.cz > -62 && c.cz < -47 && BASE_XS.some(x=>Math.abs(c.cx-x)<9.2)) || (c.cz > -44 && c.cz < -30 && Math.abs(c.cx)<9.5); c.h = c.locked?0.02:1; c.target=c.h;
+  c.zone = zoneOf(c); c.locked = c.cz < -61 || (c.cz > -62 && c.cz < -47 && BASE_XS.some(x=>Math.abs(c.cx-x)<9.2)) || (c.cz > -44 && c.cz < -30 && Math.abs(c.cx)<9.5) || (c.cz > -31 && c.cz < -21 && (Math.abs(c.cx+10)<5.8 || Math.abs(c.cx-10)<5.8)); c.h = c.locked?0.02:1; c.target=c.h;
   cells.push(c);
   const zc = new THREE.Color(ZCOL[c.zone]);
   for (let k=0;k<BPC;k++) {
@@ -604,6 +628,8 @@ $('list').addEventListener('click', e=>{
 $('objectsTab').addEventListener('click',()=>{shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();});
 $('passesTab').addEventListener('click',()=>{shopTab="passes";$('passesTab').classList.add("active");$('objectsTab').classList.remove("active");$('shopNote').textContent="Tes trois Game Pass sont réunis ici. Ils restent identiques.";renderShop();});
 function openShop(){shopTab="objects";$('objectsTab').classList.add("active");$('passesTab').classList.remove("active");$('shopNote').textContent="Achète des améliorations, animaux, tondeuses et tenues avec ton Cash.";renderShop();$('shop').classList.add('open');shopOpen=true;}
+function openPaidShop(){shopTab="passes";$('objectsTab').classList.remove("active");$('passesTab').classList.add("active");$('shopNote').textContent="Offres de la boutique payante et avantages disponibles.";renderShop();$('shop').classList.add('open');shopOpen=true;}
+$('paidShopBtn').addEventListener('click',openPaidShop);
 $('shopBtn').addEventListener('click',openShop);
 $('worldShopBtn').addEventListener('click',openShop);
 $('worldBaseBtn').addEventListener('click',()=>{$('baseBox').classList.add('open');shopOpen=true;renderBasePets();updateEggUI();updateBaseUI();});
@@ -754,7 +780,7 @@ function update(dt){
   camera.position.lerp(camDes, 1-Math.exp(-dt*9));
   camera.lookAt(tgtV);
   const placeMarker=(id,x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(camera);const el=$(id);if(!el)return;const visible=v.z<1&&v.z>-1&&v.x>-1.2&&v.x<1.2&&v.y>-1.2&&v.y<1.2;el.style.display=visible?'block':'none';if(visible)el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;};
-  placeMarker('worldShopBtn',0,9,-30);placeMarker('worldBaseBtn',-52,9,-46);placeMarker('worldSpeedBtn',18,4,-69);
+  placeMarker('worldShopBtn',-10,7.8,-26);placeMarker('worldBaseBtn',-52,9,-46);placeMarker('worldSpeedBtn',18,4,-69);
 
   barriers.forEach(br=>{
     const open=zoneOpen(br.b); br.wall.visible=!open;

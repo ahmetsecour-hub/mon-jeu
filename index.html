@@ -234,6 +234,87 @@ house(-70,-22,0xf0e0c0); house(-48,22,0xf5d6a8); house(-28,-20,0xd8f0c8); house(
 // Petites boutiques et lampadaires pour donner de la vie au village de départ.
 for(let i=0;i<5;i++){const x=-68+i*13;const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,4.2,8),new THREE.MeshStandardMaterial({color:0x34495e}));pole.position.set(x,2.1,34);scene.add(pole);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.28,10,8),new THREE.MeshStandardMaterial({color:0xffe6a1,emissive:0x886022,emissiveIntensity:.7}));lamp.position.set(x,4.25,34);scene.add(lamp);}
 for(let i=0;i<24;i++){ tree(-74+Math.random()*82,-32+Math.random()*64); }
+
+// ---------- Nouvelle map : grand parcours vert, enclos et boutiques ----------
+const mapMats={
+  earth:new THREE.MeshStandardMaterial({color:0x9a633c,roughness:.95}),
+  earthAlt:new THREE.MeshStandardMaterial({color:0xb97845,roughness:.95}),
+  grassTop:new THREE.MeshStandardMaterial({color:0x24c83a,roughness:.9}),
+  wood:new THREE.MeshStandardMaterial({color:0x81502d,roughness:.9}),
+  woodLight:new THREE.MeshStandardMaterial({color:0xb77a43,roughness:.9}),
+  cream:new THREE.MeshStandardMaterial({color:0xfff0cf}),
+  red:new THREE.MeshStandardMaterial({color:0xe84b36}),
+  yellow:new THREE.MeshStandardMaterial({color:0xffd52f}),
+  blue:new THREE.MeshStandardMaterial({color:0x39bde8}),
+  glow:new THREE.MeshStandardMaterial({color:0x8df5ff,emissive:0x168ca8,emissiveIntensity:.8})
+};
+function mapBox(parent,geo,material,x,y,z){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+function makeMarket(x,z,title,awningMat){
+  const g=new THREE.Group();
+  mapBox(g,new THREE.BoxGeometry(8,1.8,3.8),mapMats.wood,x,1.0,z);
+  mapBox(g,new THREE.BoxGeometry(8.35,.24,4.1),mapMats.woodLight,x,2.0,z);
+  mapBox(g,new THREE.BoxGeometry(8.8,.22,4.5),awningMat,x,4.15,z);
+  for(let i=0;i<7;i++){
+    const stripe=mapBox(g,new THREE.BoxGeometry(1.25,.25,4.52),i%2?mapMats.cream:awningMat,x-3.75+i*1.25,4.16,z);
+  }
+  for(const dx of [-3.65,3.65]) mapBox(g,new THREE.CylinderGeometry(.13,.16,3.9,8),mapMats.woodLight,x+dx,2.15,z);
+  mapBox(g,new THREE.BoxGeometry(7.5,.75,.16),mapMats.woodLight,x,1.45,z+1.98);
+  const sign=mapBox(g,new THREE.BoxGeometry(7.6,.9,.22),awningMat,x,5.0,z);
+  g.position.set(0,0,0);
+  scene.add(g);
+  const label=document.createElement('div');label.className='lbl';label.textContent=title;$('hud').appendChild(label);
+  g.userData.label=label;g.userData.labelPos=new THREE.Vector3(x,5.9,z);
+  marketLabels.push(g);
+}
+const marketLabels=[];
+makeMarket(-59,-10,'BOUTIQUE',mapMats.red);
+makeMarket(-48,10,'BOUTIQUE D’OBJETS',mapMats.yellow);
+function makePen(x,z,animalName,accent){
+  const g=new THREE.Group(), w=10,d=9,h=1.35;
+  const railMat=new THREE.MeshStandardMaterial({color:accent});
+  mapBox(g,new THREE.BoxGeometry(w,.22,.22),mapMats.woodLight,0,h,-d/2);
+  mapBox(g,new THREE.BoxGeometry(w,.22,.22),mapMats.woodLight,0,h,d/2);
+  mapBox(g,new THREE.BoxGeometry(.22,.22,d),mapMats.woodLight,-w/2,h,0);
+  mapBox(g,new THREE.BoxGeometry(.22,.22,d),mapMats.woodLight,w/2,h,0);
+  for(let side of [-1,1]){
+    for(let i=0;i<7;i++){
+      const xx=-w/2+i*w/6;
+      mapBox(g,new THREE.BoxGeometry(.18,1.25,.18),mapMats.wood,xx,.72,side*d/2);
+      const zz=-d/2+i*d/6;
+      mapBox(g,new THREE.BoxGeometry(.18,1.25,.18),mapMats.wood,side*w/2,.72,zz);
+    }
+  }
+  mapBox(g,new THREE.BoxGeometry(w-.5,.08,d-.5),new THREE.MeshStandardMaterial({color:0x83c94e}),0,.05,0);
+  mapBox(g,new THREE.BoxGeometry(4,.75,.22),railMat,0,2.15,-d/2-.05);
+  g.position.set(x,0,z);scene.add(g);
+  const plaque=mapBox(g,new THREE.BoxGeometry(4.5,.8,.2),railMat,0,2.2,-d/2-.2);
+  const label=document.createElement('div');label.className='lbl';label.textContent=animalName;$('hud').appendChild(label);
+  g.userData.label=label;g.userData.labelPos=new THREE.Vector3(x,3.0,z-d/2);
+  marketLabels.push(g);
+}
+makePen(-35,-9,'ENCLOS • ANIMAUX',0x36b96b);
+makePen(-21,9,'ENCLOS • ŒUFS',0x4c9fe8);
+
+// Deux longs murs de terre encadrent le parcours, avec une bordure verte.
+for(const side of [-1,1]){
+  const z=side*18;
+  for(let x=-74;x<76;x+=8){
+    const wall=mapBox(scene,new THREE.BoxGeometry(8.1,5.2,1.2),((Math.floor((x+74)/8)%2)===0?mapMats.earth:mapMats.earthAlt),x,2.6,z);
+    mapBox(scene,new THREE.BoxGeometry(8.15,.42,1.35),mapMats.grassTop,x,5.35,z);
+  }
+}
+// Chemin central en dalles, découpé en secteurs colorés comme le parcours de référence.
+const pathColors=[0xf1d58b,0x1d263c,0x2d7ee7,0xd7b34d,0x292d35,0xf2eee0,0x78d83e];
+for(let zone=0;zone<7;zone++){
+  const center=-77+(zone+.5)*(154/7);
+  const pad=new THREE.Mesh(new THREE.BoxGeometry(21.5,.12,5.8),new THREE.MeshStandardMaterial({color:pathColors[zone],roughness:.75}));
+  pad.position.set(center,.04,0);scene.add(pad);
+  for(const side of [-1,1]){
+    const post=mapBox(scene,new THREE.BoxGeometry(.45,1.1,.45),mapMats.woodLight,center,0.55,side*3.5);
+    const cap=mapBox(scene,new THREE.BoxGeometry(.7,.18,.7),mapMats.yellow,center,1.15,side*3.5);
+  }
+}
+
 // Tokyo : bambous, lanternes et porte torii.
 function bamboo(x,z){ const g=new THREE.Group(), stem=new THREE.MeshStandardMaterial({color:0x3f8d43}), joint=new THREE.MeshStandardMaterial({color:0x244f2b}); const h=7+Math.random()*4; const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,h,8),stem); trunk.position.y=h/2; g.add(trunk); for(let y=1.2;y<h;y+=1.35){const ring=new THREE.Mesh(new THREE.TorusGeometry(0.18,0.035,5,10),joint);ring.rotation.x=Math.PI/2;ring.position.y=y;g.add(ring);} for(let i=0;i<4;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(0.18,2,5),new THREE.MeshStandardMaterial({color:0x2d7136}));leaf.position.set((Math.random()-.5)*1.5,h-0.3,(Math.random()-.5)*1.5);leaf.rotation.z=(Math.random()-.5)*1.4;leaf.rotation.x=Math.PI/2;g.add(leaf);}g.position.set(x,0,z);scene.add(g); }
 for(let i=0;i<18;i++) bamboo(14+Math.random()*17,-28+Math.random()*56);
@@ -577,7 +658,7 @@ function update(dt){
       facing+=d*Math.min(1,dt*10);
     }
     px=Math.max(-HW+0.6,Math.min(maxX(),px));
-    pz=Math.max(-HW+0.6,Math.min(HW-0.6,pz));
+    pz=Math.max(-15.5,Math.min(15.5,pz));
     tryCut();
   }
   // Saut et gravité
@@ -646,6 +727,7 @@ function update(dt){
   camera.position.lerp(camDes, 1-Math.exp(-dt*9));
   camera.lookAt(tgtV);
 
+  marketLabels.forEach(g=>{const v=g.userData.labelPos.clone().project(camera);const el=g.userData.label;el.style.display=v.z>1?'none':'';el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;});
   barriers.forEach(br=>{
     const open=zoneOpen(br.b); br.wall.visible=!open;
     br.el.textContent = open ? '✔ Passage ouvert' : '🔒 Niveau '+ZREQ[br.b]+' requis';

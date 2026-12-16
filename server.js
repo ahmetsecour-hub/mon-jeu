@@ -96,10 +96,10 @@ function newSession(playerId) {
 
 // Valeurs de sauvegarde autorisées (le reste est ignoré).
 const PET_FIELDS = Array.from({ length: 12 }, (_, i) => 'p' + i);
-const NUM_FIELDS = ['cash', 'cuts', 'level', 'xp', 'speed', 'gain', 'mult', 'regrow', 'mower', 'outfit', 'land', 'eggs', 'pass1', 'pass2', 'pass3', 'pass4', 'pass5', ...PET_FIELDS];
+const NUM_FIELDS = ['cash', 'cuts', 'level', 'xp', 'speed', 'gain', 'mult', 'regrow', 'mower', 'outfit', 'land', 'eggs', 'pass1', 'pass2', 'pass3', 'pass4', 'pass5', 'crown', 'fly', ...PET_FIELDS];
 const MAX_SAFE = Number.MAX_SAFE_INTEGER;
-const LIMITS = { cash: MAX_SAFE, cuts: MAX_SAFE, level: 100000, xp: MAX_SAFE, speed: 10, gain: 20, mult: 10, regrow: 6, mower: 3, outfit: 3, land: 2, eggs: 1000000000, pass1:1, pass2:1, pass3:1, pass4:1, pass5:1, ...Object.fromEntries(PET_FIELDS.map(k => [k, 1])) };
-function defaultSave() { return { cash: 0, cuts: 0, level: 1, xp: 0, speed: 0, gain: 0, mult: 0, regrow: 0, mower: 0, outfit: 0, land: 0, eggs: 0, pass1:0, pass2:0, pass3:0, pass4:0, pass5:0, placedPets: [], items: [], ...Object.fromEntries(PET_FIELDS.map(k => [k, 0])) }; }
+const LIMITS = { cash: MAX_SAFE, cuts: MAX_SAFE, level: 100000, xp: MAX_SAFE, speed: 10, gain: 20, mult: 10, regrow: 6, mower: 6, outfit: 3, land: 2, eggs: 1000000000, pass1:1, pass2:1, pass3:1, pass4:1, pass5:1, crown:1, fly:1, ...Object.fromEntries(PET_FIELDS.map(k => [k, 1])) };
+function defaultSave() { return { cash: 0, cuts: 0, level: 1, xp: 0, speed: 0, gain: 0, mult: 0, regrow: 0, mower: 0, outfit: 0, land: 0, eggs: 0, pass1:0, pass2:0, pass3:0, pass4:0, pass5:0, crown:0, fly:0, placedPets: [], items: [], ...Object.fromEntries(PET_FIELDS.map(k => [k, 0])) }; }
 function sanitizeSave(input) {
   const out = defaultSave();
   for (const k of NUM_FIELDS) {
@@ -235,6 +235,10 @@ const server = http.createServer(async (req, res) => {
         const amount = Math.floor(Number(body.amount));
         if (!Number.isSafeInteger(amount) || amount < 0) return send(res, 400, { error: 'montant_invalide' });
         save.cash = Math.min(LIMITS.cash, save.cash + amount);
+      } else if (body.action === 'set_crown') {
+        save.crown = body.enabled ? 1 : 0;
+      } else if (body.action === 'set_fly') {
+        save.fly = body.enabled ? 1 : 0;
       } else if (body.action === 'add_eggs') {
         const amount = Math.floor(Number(body.amount));
         if (!Number.isSafeInteger(amount) || amount < 0) return send(res, 400, { error: 'nombre_oeufs_invalide' });
@@ -242,7 +246,7 @@ const server = http.createServer(async (req, res) => {
       } else if (body.action === 'unlock_all_pets') {
         for (const field of PET_FIELDS) save[field] = 1;
       } else if (body.action === 'unlock_all_mowers') {
-        save.mower = 3;
+        save.mower = 6;
       } else if (body.action === 'unlock_all_items') {
         save.speed = 10; save.gain = 20; save.mult = 10; save.regrow = 6; save.outfit = 3; save.land = 2;
       } else if (body.action === 'set_level') {
@@ -336,6 +340,11 @@ const server = http.createServer(async (req, res) => {
       if (!p) return send(res, 401, { error: 'non_connecte' });
       const body = await readBody(req);
       const save = sanitizeSave(body.save);
+      if (!OWNER_PSEUDO || p.pseudo.toLowerCase() !== OWNER_PSEUDO) {
+        const previous = sanitizeSave(JSON.parse(p.save));
+        save.crown = previous.crown;
+        save.fly = previous.fly;
+      }
       q.saveOf.run(JSON.stringify(save), p.id);
       return send(res, 200, { ok: true, save });
     }

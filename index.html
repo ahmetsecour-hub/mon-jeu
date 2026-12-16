@@ -41,6 +41,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 #jump{position:absolute;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);width:96px;height:96px;border-radius:50%;background:rgba(255,200,40,.9);color:#333;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.3);touch-action:none}
 #jump:active{transform:scale(.93)}
+#interact{position:absolute;right:36px;bottom:calc(env(safe-area-inset-bottom,0px) + 132px);background:#2878b8;color:#fff;font-weight:900;padding:12px 16px;border-radius:14px;box-shadow:0 4px 12px #0004}#interact:active{transform:scale(.95)}
 .pop{position:absolute;left:0;top:0;font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);font-size:16px;white-space:nowrap;animation:rise .9s forwards;pointer-events:none}
 .pop.gold{color:#ffd54a;font-size:20px}
 @keyframes rise{to{opacity:0;margin-top:-50px}}
@@ -76,7 +77,7 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
   <button id="adminBtn">⚙ Admin</button>
   <div id="hint">ZQSD / flèches pour marcher · Espace pour sauter · glisser pour tourner</div>
   <div id="joy"><div id="knob"></div></div>
-  <button id="jump">SAUTER</button>
+  <button id="jump">SAUTER</button><button id="interact">F · INTERAGIR</button>
   <div id="eventBanner"></div>
 </div>
 <div id="inventoryBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>🎒 Inventaire</h2><button id="inventoryClose">✕</button></div><div class="tabs"><button class="tab active" data-tab="animals">🐾 Animaux</button><button class="tab" data-tab="mowers">🚜 Tondeuses</button></div><div id="inventoryContent"></div></div></div><div id="indexBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>📖 Index</h2><button id="indexClose">✕</button></div><div id="indexContent"></div></div></div><div id="adminBox"><div id="adminPanel"><div class="head"><h2>Administration</h2><button id="adminClose">✕</button></div><p>Réservé à l’administrateur.</p><label>Montant à offrir à tous</label><input id="adminAmount" type="number" min="1" max="1000000000" value="1000" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveCash">💰 Envoyer l’argent à tous</button><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal (surcheaté)</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option><option value="aigle_royal">Aigle royal (exclusif)</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les 8 nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
@@ -544,7 +545,7 @@ $('indexBox').addEventListener('click',e=>{if(e.target.id==='indexBox'){$('index
 
 // ---------- Contrôles ----------
 const keys={};
-addEventListener('keydown', e=>{ keys[e.code]=true; if(e.code==='Space'){ e.preventDefault(); jumpBuf=0.15; } if(e.code==='KeyF'&&!e.repeat&&!shopOpen){e.preventDefault();if(px>-78&&px<-24&&pz>4&&pz<16){$('inventoryBox').classList.add('open');renderInventory();shopOpen=true;}else if(px>-84&&px<-15&&pz>-15&&pz<4){renderShop();$('shop').classList.add('open');shopOpen=true;}} });
+addEventListener('keydown', e=>{ keys[e.code]=true; if(e.code==='Space'){ e.preventDefault(); jumpBuf=0.15; } if(e.code==='KeyF'&&!e.repeat){e.preventDefault();interact();} });
 addEventListener('keyup', e=>{ keys[e.code]=false; });
 addEventListener('blur', ()=>{ for(const k in keys) keys[k]=false; });
 
@@ -622,6 +623,8 @@ $('reset').addEventListener('click', ()=>{
 // ---------- Jeu ----------
 let T=0, px=-66, py=0, pz=0, vy=0, grounded=true, jumpBuf=0, facing=0, phase=0;
 let shopOpen=false, dirty=false, hudT=0, popT=0, flashing=false, hintT=10;
+function interact(){if(shopOpen)return;if(px>-78&&px<-24&&pz>4&&pz<16){$('inventoryBox').classList.add('open');renderInventory();shopOpen=true;}else if(px>-84&&px<-15&&pz>-15&&pz<4){renderShop();$('shop').classList.add('open');shopOpen=true;}}
+$('interact').addEventListener('click',interact);
 const camDes=new THREE.Vector3(), tgtV=new THREE.Vector3();
 
 function updateHUD(){

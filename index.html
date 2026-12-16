@@ -107,7 +107,57 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 function boot(){
 const $ = id => document.getElementById(id);
 const adminBox=$('adminBox');
-$('adminBtn').addEventListener('click', async()=>{ const btn=$('adminBtn'); try { if(!adminToken){ const key=prompt('Entre ta clé administrateur.'); if(!key) return; btn.disabled=true; btn.textContent='Connexion…'; const d=await apiCall('/api/admin/login',{key:key.trim()}); adminToken=d.token; sessionStorage.setItem('tondeuse-admin-session',adminToken); } $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.'; adminBox.classList.add('open'); } catch(e){ adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Clé incorrecte. Vérifie les chiffres et réessaie.':e.message); } finally{btn.disabled=false;btn.textContent='⚙ Admin';} });
+async function ensureAdminSession(){
+  if(adminToken) return true;
+  const key=prompt('Entre le même code secret que ton panneau propriétaire.');
+  if(!key) return false;
+  const data=await apiCall('/api/admin/login',{key:key.trim()},playerToken);
+  adminToken=data.token; sessionStorage.setItem('tondeuse-admin-session',adminToken);
+  return true;
+}
+$('adminBtn').addEventListener('click', async()=>{try{if(await ensureAdminSession()){ $('adminStatus').textContent='✓ Connecté. Les commandes sont prêtes.';adminBox.classList.add('open');}}catch(e){adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');alert(e.message==='proprietaire_uniquement'?'Accès réservé au compte propriétaire.':e.message==='admin_non_configure'?'La clé administrateur n’est pas configurée sur le serveur.':e.message==='cle_incorrecte'?'Code incorrect.':e.message);}});
+$('eventsBtn').addEventListener('click',async()=>{try{if(await ensureAdminSession()){adminBox.classList.add('open');$('adminEvent').scrollIntoView({block:'center'});}}catch(e){alert(e.message);}});
+$('adminCommandsBtn').addEventListener('click',async()=>{try{if(await ensureAdminSession()){adminBox.classList.add('open');$('adminPet').scrollIntoView({block:'center'});}}catch(e){alert(e.message);}});
+$('administratorBtn').addEventListener('click',async()=>{try{if(await ensureAdminSession()){$('administratorBox').classList.add('open');await refreshPlayers();}}catch(e){alert(e.message);}});
+$('quantityBtn').addEventListener('click',async()=>{try{if(await ensureAdminSession())$('quantityBox').classList.add('open');}catch(e){alert(e.message);}});
+$('administratorClose').addEventListener('click',()=>$('administratorBox').classList.remove('open'));
+$('quantityClose').addEventListener('click',()=>$('quantityBox').classList.remove('open'));
+async function refreshPlayers(){
+  $('playersStatus').textContent='Chargement des joueurs…';
+  try{
+    const data=await apiCall('/api/admin/players',null,adminToken);
+    const select=$('playerSelect');select.innerHTML='';
+    for(const p of data.players){
+      const o=document.createElement('option');o.value=p.id;
+      o.textContent=p.pseudo+(p.online?' · En ligne':' · Hors ligne')+(p.banned?' · BANNI':'');
+      o.dataset.banned=p.banned?'1':'0';select.appendChild(o);
+    }
+    $('playersStatus').textContent=data.players.length+' joueur(s) enregistré(s).';
+  }catch(e){$('playersStatus').textContent=e.message;}
+}
+$('refreshPlayers').addEventListener('click',refreshPlayers);
+$('banPlayer').addEventListener('click',async()=>{
+  const playerId=Number($('playerSelect').value),reason=$('banReason').value.trim(),minutes=Number($('banDuration').value);
+  if(!playerId||!reason){$('playersStatus').textContent='Choisis un joueur et indique un motif.';return;}
+  try{const d=await apiCall('/api/admin/ban',{playerId,minutes,reason},adminToken);$('playersStatus').textContent=d.message;await refreshPlayers();}
+  catch(e){$('playersStatus').textContent=e.message;}
+});
+$('unbanPlayer').addEventListener('click',async()=>{
+  const playerId=Number($('playerSelect').value);if(!playerId)return;
+  try{const d=await apiCall('/api/admin/unban',{playerId},adminToken);$('playersStatus').textContent=d.message;await refreshPlayers();}
+  catch(e){$('playersStatus').textContent=e.message;}
+});
+async function quantityAction(body){
+  $('quantityStatus').textContent='Mise à jour…';
+  try{const d=await apiCall('/api/owner/action',body,adminToken);Object.assign(S,d.save);S.placedPets=Array.isArray(S.placedPets)?S.placedPets:[];save();updateHUD();renderShop();renderIndex();renderInventory();$('quantityStatus').textContent='✓ Quantités mises à jour.';}
+  catch(e){$('quantityStatus').textContent=e.message;}
+}
+$('quantityAddCash').addEventListener('click',()=>quantityAction({action:'add_cash',amount:$('quantityCash').value}));
+$('quantityAddEggs').addEventListener('click',()=>quantityAction({action:'add_eggs',amount:$('quantityEggs').value}));
+$('quantitySetLevel').addEventListener('click',()=>quantityAction({action:'set_level',level:$('quantityLevel').value}));
+$('quantityPets').addEventListener('click',()=>quantityAction({action:'unlock_all_pets'}));
+$('quantityMowers').addEventListener('click',()=>quantityAction({action:'unlock_all_mowers'}));
+$('quantityItems').addEventListener('click',()=>quantityAction({action:'unlock_all_items'}));
 $('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));
 async function adminAction(body){ const buttons=[...$('adminPanel').querySelectorAll('.adminAction')];buttons.forEach(b=>b.disabled=true);$('adminStatus').textContent='⏳ Envoi de la commande…';try{ const d=await apiCall('/api/admin/action',body,adminToken);$('adminStatus').textContent='✓ '+d.message+(Number.isFinite(d.affected)?' ('+d.affected+' comptes enregistrés)':'');await syncAdminCommands();await refreshGlobalEvent(); }catch(e){$('adminStatus').textContent='⚠ '+e.message;if(e.message==='admin_non_connecte'){adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');}}finally{buttons.forEach(b=>b.disabled=false);} }
 $('giveCash').addEventListener('click',()=>adminAction({action:'give_cash',amount:$('adminAmount').value}));
@@ -119,6 +169,57 @@ $('stopEvent').addEventListener('click',()=>adminAction({action:'stop_event'}));
 const SAVE_KEY = 'tondeuse3d-v1';
 let adminToken = sessionStorage.getItem('tondeuse-admin-session') || null, activeGlobalEvent = null;
 const apiCall = async (url, body, token) => { let last; for(let attempt=0;attempt<2;attempt++){ try{ const ctl=new AbortController(); const timer=setTimeout(()=>ctl.abort(),12000); const r=await fetch(url,{method:body?'POST':'GET',signal:ctl.signal,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}); clearTimeout(timer); let d; try{d=await r.json();}catch(e){throw new Error('Réponse serveur illisible');} if(!r.ok) throw new Error(d.error||('Erreur HTTP '+r.status)); return d; }catch(e){last=e;if(attempt===0 && (e.name==='AbortError'||e instanceof TypeError)){await new Promise(r=>setTimeout(r,900));continue;}break;} } throw new Error(last&&last.name==='AbortError'?'Le serveur met trop de temps à répondre. Réessaie.':last&&last.message==='Failed to fetch'?'Connexion au serveur impossible. Vérifie Internet puis réessaie.':(last&&last.message)||'Erreur réseau'); };
+let playerToken = localStorage.getItem('tondeuse-player-token') || null;
+let playerPseudo = localStorage.getItem('tondeuse-player-pseudo') || '';
+let accountOpen = !playerToken;
+let saveRemoteTimer = null;
+async function saveRemoteNow(){
+  if(!playerToken) return;
+  try {
+    await fetch('/api/save', { method:'PUT', headers:{'Content-Type':'application/json',Authorization:'Bearer '+playerToken}, body:JSON.stringify({save:S}), keepalive:true });
+  } catch(e) {}
+}
+async function prepareAccount(){
+  const box=$('accountBox');
+  if(!playerToken){ accountOpen=true; box.classList.add('open'); return; }
+  try {
+    const remote=await apiCall('/api/save',null,playerToken);
+    if(remote.hasSave){ Object.assign(S,remote.save); }
+    else { await saveRemoteNow(); }
+    S.placedPets=Array.isArray(S.placedPets)?S.placedPets:[];
+    localStorage.setItem(SAVE_KEY,JSON.stringify(S));
+    accountOpen=false; box.classList.remove('open');
+    const status=await apiCall('/api/owner/status',null,playerToken);
+    const owner=!!status.isOwner;
+    ['adminBtn','eventsBtn','adminCommandsBtn','quantityBtn','administratorBtn'].forEach(id=>$(id).style.display=owner?'block':'none');
+  } catch(e) {
+    playerToken=null; playerPseudo=''; localStorage.removeItem('tondeuse-player-token'); localStorage.removeItem('tondeuse-player-pseudo');
+    sessionStorage.removeItem('tondeuse-admin-session');
+    accountOpen=true; box.classList.add('open');
+    $('accountStatus').textContent='Session expirée ou compte indisponible. Connecte-toi à nouveau.';
+  }
+}
+async function accountAction(mode){
+  const pseudo=$('accountPseudo').value.trim(), password=$('accountPassword').value;
+  $('accountStatus').textContent='Connexion au serveur…';
+  $('accountLogin').disabled=$('accountRegister').disabled=true;
+  try{
+    const route=mode==='register'?'/api/register':'/api/login';
+    const data=await apiCall(route,{pseudo,password});
+    playerToken=data.token; playerPseudo=data.pseudo;
+    localStorage.setItem('tondeuse-player-token',playerToken);
+    localStorage.setItem('tondeuse-player-pseudo',playerPseudo);
+    sessionStorage.removeItem('tondeuse-admin-session');
+    adminToken=null;
+    await prepareAccount();
+    updateHUD(); renderShop(); renderInventory(); renderIndex();
+    $('accountPassword').value='';
+  }catch(e){ $('accountStatus').textContent=e.message==='compte_banni'?'Ce compte est temporairement banni.':e.message; }
+  finally{$('accountLogin').disabled=$('accountRegister').disabled=false;}
+}
+$('accountLogin').addEventListener('click',()=>accountAction('login'));
+$('accountRegister').addEventListener('click',()=>accountAction('register'));
+$('accountPassword').addEventListener('keydown',e=>{if(e.key==='Enter')accountAction('login');});
 async function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; updateEventBanner(); }catch(e){} }
 function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activeGlobalEvent){b.style.display='none';return;} const ms=Math.max(0,activeGlobalEvent.expires_at-Date.now()); const total=Math.ceil(ms/1000); const mm=String(Math.floor(total/60)).padStart(2,'0'), ss=String(total%60).padStart(2,'0'); const label=activeGlobalEvent.kind==='chance'?'🍀 Chance du serveur':activeGlobalEvent.kind==='herbe'?'🌱 Herbe rapide':'🎉 '+activeGlobalEvent.message; b.style.display=ms>0?'block':'none'; b.textContent=label+' x'+activeGlobalEvent.multiplier+' · '+mm+':'+ss; if(ms<=0) activeGlobalEvent=null; }
 setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
@@ -131,9 +232,12 @@ setInterval(syncAdminCommands,5000); syncAdminCommands();
 try { Object.assign(S, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch(e) {}
 S.placedPets=Array.isArray(S.placedPets)?S.placedPets:[];
 S.level=Math.max(1,Math.min(200,Math.floor(Number(S.level)||1))); S.eggs=Math.max(0,Math.floor(Number(S.eggs)||0));
-const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e) {} };
+const save = () => {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e) {}
+  if(playerToken){ clearTimeout(saveRemoteTimer); saveRemoteTimer=setTimeout(saveRemoteNow,700); }
+};
 setInterval(save, 5000);
-addEventListener('pagehide', save);
+addEventListener('pagehide',()=>{save();saveRemoteNow();});
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 const fmt = n => Math.floor(n).toLocaleString('fr-FR');
 
@@ -682,7 +786,7 @@ function tryCut(){
 function update(dt){
   T+=dt;
   let len=0, moving=false;
-  if(!shopOpen){
+  if(!shopOpen && !accountOpen){
     const f=keys.KeyW||keys.KeyZ||keys.ArrowUp, b=keys.KeyS||keys.ArrowDown;
     const l=keys.KeyA||keys.KeyQ||keys.ArrowLeft, r=keys.KeyD||keys.ArrowRight;
     let mx=joyVec.x+(r?1:0)-(l?1:0), my=joyVec.y+(f?1:0)-(b?1:0);
@@ -792,6 +896,7 @@ function frame(now){
 }
 camera.position.set(px,5,pz+8); camera.lookAt(px,1,pz);
 updateHUD();renderIndex();renderInventory();
+prepareAccount();
 requestAnimationFrame(frame);
 }
 </script>

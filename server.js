@@ -206,7 +206,7 @@ const server = http.createServer(async (req, res) => {
       const playerId = Math.floor(Number(body.playerId));
       const minutes = Number(body.minutes);
       const reason = typeof body.reason === 'string' ? body.reason.trim().slice(0, 300) : '';
-      if (!Number.isSafeInteger(playerId) || playerId < 1 || ![0,10,30,60,180,1440].includes(minutes) || !reason)
+      if (!Number.isSafeInteger(playerId) || playerId < 1 || ![0,10,30,50,60,180,1440].includes(minutes) || !reason)
         return send(res, 400, { error: 'parametres_bannissement_invalides' });
       if (playerId === admin.playerId) return send(res, 400, { error: 'impossible_de_se_bannir' });
       if (!q.byId.get(playerId)) return send(res, 404, { error: 'joueur_introuvable' });
@@ -295,13 +295,13 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { ok: true, affected: players.length, message: 'Les 8 nouveaux animaux ont été offerts !' });
       }
       if (body.action === 'event') {
-        const events = { pluie: ['Pluie d’argent', 2], doree: ['Herbe dorée', 3], fete: ['Fête du serveur', 2], chance: ['Chance du serveur', 4], herbe: ['Herbe ultra-rapide', 3] };
+        const events = { pluie: ['Pluie d’argent', 2], doree: ['Herbe dorée', 3], fete: ['Fête du serveur', 2], chance: ['Chance du serveur', 4], herbe: ['Herbe ultra-rapide', 3], tacos: ['Fête des tacos', 1], crabe: ['Événement crabe', 1] };
         const event = events[body.kind];
         if (!event) return send(res, 400, { error: 'evenement_invalide' });
         const minutes = Math.max(1, Math.min(60, Math.floor(Number(body.minutes) || 5)));
         db.prepare('INSERT INTO global_events (id,kind,message,multiplier,expires_at) VALUES (1,?,?,?,?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind,message=excluded.message,multiplier=excluded.multiplier,expires_at=excluded.expires_at')
           .run(body.kind, event[0], event[1], Date.now() + minutes * 60000);
-        const suffix = body.kind === 'chance' ? ' · œufs plus chanceux' : body.kind === 'herbe' ? ' · repousse accélérée' : ' · gains multipliés';
+        const suffix = body.kind === 'chance' ? ' · œufs plus chanceux' : body.kind === 'herbe' ? ' · repousse accélérée' : ['tacos','crabe'].includes(body.kind) ? ' · musique originale activable en touchant la bannière' : ' · gains multipliés';
         return send(res, 200, { ok: true, message: event[0] + ' x' + event[1] + ' lancé pendant ' + minutes + ' minute(s)' + suffix + '.' });
       }
       if (body.action === 'stop_event') { db.prepare('DELETE FROM global_events WHERE id=1').run(); return send(res, 200, { ok: true, message: 'Événement arrêté.' }); }

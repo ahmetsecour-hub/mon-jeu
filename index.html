@@ -199,7 +199,7 @@ let adminToken = sessionStorage.getItem('tondeuse-admin-session') || null, activ
 const apiCall = async (url, body, token) => { let last; for(let attempt=0;attempt<2;attempt++){ try{ const ctl=new AbortController(); const timer=setTimeout(()=>ctl.abort(),12000); const r=await fetch(url,{method:body?'POST':'GET',signal:ctl.signal,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}); clearTimeout(timer); let d; try{d=await r.json();}catch(e){throw new Error('Réponse serveur illisible');} if(!r.ok) throw new Error(d.error||('Erreur HTTP '+r.status)); return d; }catch(e){last=e;if(attempt===0 && (e.name==='AbortError'||e instanceof TypeError)){await new Promise(r=>setTimeout(r,900));continue;}break;} } throw new Error(last&&last.name==='AbortError'?'Le serveur met trop de temps à répondre. Réessaie.':last&&last.message==='Failed to fetch'?'Connexion au serveur impossible. Vérifie Internet puis réessaie.':(last&&last.message)||'Erreur réseau'); };
 let playerToken = localStorage.getItem('tondeuse-player-token') || null;
 let playerPseudo = localStorage.getItem('tondeuse-player-pseudo') || '';
-let accountOpen = !playerToken;
+let accountOpen = true;
 let saveRemoteTimer = null;
 async function saveRemoteNow(){
   if(!playerToken) return;

@@ -239,7 +239,8 @@ async function prepareAccount(){
     accountOpen=false; box.classList.remove('open');
     const status=await apiCall('/api/owner/status',null,playerToken);
     const owner=!!status.isOwner;
-    $('adminBtn').style.display='block';\n    ['eventsBtn','adminCommandsBtn','quantityBtn','administratorBtn'].forEach(id=>$(id).style.display=owner?'block':'none');
+    $('adminBtn').style.display='block';
+    ['eventsBtn','adminCommandsBtn','quantityBtn','administratorBtn'].forEach(id=>$(id).style.display=owner?'block':'none');
   } catch(e) {
     playerToken=null; playerPseudo=''; localStorage.removeItem('tondeuse-player-token'); localStorage.removeItem('tondeuse-player-pseudo');
     sessionStorage.removeItem('tondeuse-admin-session');

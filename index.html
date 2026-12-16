@@ -527,13 +527,13 @@ const PEN_SPOTS=[[-35,-9],[-21,9],[-35,9],[-21,-9],[-42,0],[-14,0]];
 function petIsPlaced(k){return S.placedPets.includes(k);}
 function renderInventory(tab='animals'){const root=$('inventoryContent');if(!root)return;if(tab==='animals'){root.innerHTML=PET_DEFS.map(p=>{const own=!!S[p.k],placed=petIsPlaced(p.k);return '<div class="invCard"><div><b>'+(own?'🐾 ':'🔒 ')+p.name+'</b><small>'+(own?p.bonus:'Pas encore débloqué')+'</small></div><button class="invAction" data-pet="'+p.k+'" '+(!own?'disabled':'')+'>'+(placed?'Récupérer':'Placer dans un enclos')+'</button></div>';}).join('');}else{root.innerHTML=MOWERS.map((m,i)=>'<div class="invCard"><div><b>'+(i<=S.mower?'🚜 ':'🔒 ')+m.n+'</b><small>'+m.d+'</small></div><span>'+(i===S.mower?'Équipée':i<S.mower?'Possédée':'À débloquer')+'</span></div>').join('');}}
 function renderIndex(){$('indexContent').innerHTML='<h3>🐾 Animaux</h3><div class="indexGrid">'+PET_DEFS.map(p=>'<div class="indexCard '+(!S[p.k]?'locked':'')+'"><b>'+(S[p.k]?'✅ ':'❔ ')+p.name+'</b><small style="display:block;margin-top:5px">'+(S[p.k]?p.bonus:'À découvrir')+'</small></div>').join('')+'</div><h3>🚜 Tondeuses</h3><div class="indexGrid">'+MOWERS.map((m,i)=>'<div class="indexCard '+(i>S.mower?'locked':'')+'"><b>'+(i<=S.mower?'✅ ':'❔ ')+m.n+'</b><small style="display:block;margin-top:5px">'+m.d+'</small></div>').join('')+'</div>';}
-$('inventoryBtn').addEventListener('click',()=>{$('inventoryBox').classList.add('open');renderInventory();});
-$('inventoryClose').addEventListener('click',()=>$('inventoryBox').classList.remove('open'));
-$('inventoryBox').addEventListener('click',e=>{if(e.target.id==='inventoryBox')$('inventoryBox').classList.remove('open');const t=e.target.closest('[data-tab]');if(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));renderInventory(t.dataset.tab);}});
+$('inventoryBtn').addEventListener('click',()=>{shopOpen=true;$('inventoryBox').classList.add('open');renderInventory();});
+$('inventoryClose').addEventListener('click',()=>{$('inventoryBox').classList.remove('open');shopOpen=false;});
+$('inventoryBox').addEventListener('click',e=>{if(e.target.id==='inventoryBox'){$('inventoryBox').classList.remove('open');shopOpen=false;}const t=e.target.closest('[data-tab]');if(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));renderInventory(t.dataset.tab);}});
 $('inventoryContent').addEventListener('click',e=>{const b=e.target.closest('[data-pet]');if(!b)return;const k=b.dataset.pet;if(!S[k])return;if(petIsPlaced(k))S.placedPets=S.placedPets.filter(x=>x!==k);else S.placedPets.push(k);save();renderInventory();renderIndex();});
-$('indexBtn').addEventListener('click',()=>{$('indexBox').classList.add('open');renderIndex();});
-$('indexClose').addEventListener('click',()=>$('indexBox').classList.remove('open'));
-$('indexBox').addEventListener('click',e=>{if(e.target.id==='indexBox')$('indexBox').classList.remove('open');});
+$('indexBtn').addEventListener('click',()=>{shopOpen=true;$('indexBox').classList.add('open');renderIndex();});
+$('indexClose').addEventListener('click',()=>{$('indexBox').classList.remove('open');shopOpen=false;});
+$('indexBox').addEventListener('click',e=>{if(e.target.id==='indexBox'){$('indexBox').classList.remove('open');shopOpen=false;}});
 
 // ---------- Contrôles ----------
 const keys={};

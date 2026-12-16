@@ -109,7 +109,10 @@ function boot(){
 const $ = id => document.getElementById(id);
 const adminBox=$('adminBox');
 async function ensureAdminSession(){
-  if(adminToken) return true;
+  if(adminToken){
+    try{await apiCall('/api/admin/players',null,adminToken);return true;}
+    catch(e){adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');}
+  }
   const key=prompt('Entre le même code secret que ton panneau propriétaire.');
   if(!key) return false;
   const data=await apiCall('/api/admin/login',{key:key.trim()},playerToken);
@@ -161,7 +164,6 @@ $('quantityMowers').addEventListener('click',()=>quantityAction({action:'unlock_
 $('quantityItems').addEventListener('click',()=>quantityAction({action:'unlock_all_items'}));
 $('adminClose').addEventListener('click',()=>adminBox.classList.remove('open'));
 async function adminAction(body){ const buttons=[...$('adminPanel').querySelectorAll('.adminAction')];buttons.forEach(b=>b.disabled=true);$('adminStatus').textContent='⏳ Envoi de la commande…';try{ const d=await apiCall('/api/admin/action',body,adminToken);$('adminStatus').textContent='✓ '+d.message+(Number.isFinite(d.affected)?' ('+d.affected+' comptes enregistrés)':'');await syncAdminCommands();await refreshGlobalEvent(); }catch(e){$('adminStatus').textContent='⚠ '+e.message;if(e.message==='admin_non_connecte'){adminToken=null;sessionStorage.removeItem('tondeuse-admin-session');}}finally{buttons.forEach(b=>b.disabled=false);} }
-$('giveCash').addEventListener('click',()=>adminAction({action:'give_cash',amount:$('adminAmount').value}));
 $('givePet').addEventListener('click',()=>adminAction({action:'give_pet',pet:$('adminPet').value}));
 $('giveAllPets').addEventListener('click',()=>adminAction({action:'give_all_new_pets'}));
 $('giveEggs').addEventListener('click',()=>adminAction({action:'give_eggs',amount:$('adminEggAmount').value}));
@@ -177,7 +179,14 @@ let saveRemoteTimer = null;
 async function saveRemoteNow(){
   if(!playerToken) return;
   try {
-    await fetch('/api/save', { method:'PUT', headers:{'Content-Type':'application/json',Authorization:'Bearer '+playerToken}, body:JSON.stringify({save:S}), keepalive:true });
+    const response=await fetch('/api/save', { method:'PUT', headers:{'Content-Type':'application/json',Authorization:'Bearer '+playerToken}, body:JSON.stringify({save:S}), keepalive:true });
+    if(response.status===401){
+      playerToken=null;playerPseudo='';
+      localStorage.removeItem('tondeuse-player-token');localStorage.removeItem('tondeuse-player-pseudo');
+      sessionStorage.removeItem('tondeuse-admin-session');adminToken=null;
+      accountOpen=true;$('accountBox').classList.add('open');
+      $('accountStatus').textContent='Session terminée ou compte banni. Reconnecte-toi pour continuer.';
+    }
   } catch(e) {}
 }
 async function prepareAccount(){

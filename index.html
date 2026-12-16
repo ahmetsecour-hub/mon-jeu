@@ -337,7 +337,7 @@ function makeStall(x,z,label,mainColor,accentColor){
   g.position.set(x,0,z);scene.add(g);return g;
 }
 const objectStall=makeStall(-10,-26,'BOUTIQUE OBJETS',0xe8a52e,0xffd66b);
-const upgradeStall=makeStall(10,-26,'AMÉLIORATIONS',0x328e62,0x8bdc9b);
+const upgradeStall=makeStall(10,-26,'BOUTIQUE PAYANTE',0x6b36c8,0xc7a3ff);
 // Zone de sécurité au fond, avec un bonus de vitesse et aucun combat réaliste.
 const safeFloor=new THREE.Mesh(new THREE.BoxGeometry(150,.35,14),new THREE.MeshStandardMaterial({color:0xc9d9c9,roughness:.95}));safeFloor.position.set(0,.02,-69);scene.add(safeFloor);
 const safeEdgeMat=new THREE.MeshStandardMaterial({color:0x2d8d69,roughness:.65});

@@ -121,9 +121,9 @@ button{pointer-events:auto;border:0;font:inherit;cursor:pointer}
 <div id="accountBox" class="modalBox open"><div class="modalPanel accountPanel"><h2>🎮 Compte joueur</h2><p>Connecte-toi ou crée un compte pour sauvegarder ta progression sur le serveur.</p><label for="accountPseudo">Pseudo</label><input id="accountPseudo" maxlength="16" autocomplete="username" placeholder="Ton pseudo"><label for="accountPassword">Mot de passe</label><input id="accountPassword" type="password" minlength="8" autocomplete="current-password" placeholder="8 caractères minimum"><div class="accountActions"><button id="accountLogin">Se connecter</button><button id="accountRegister">Créer un compte</button></div><div id="accountStatus" role="status"></div></div></div>
 <div id="inventoryBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>🎒 Inventaire</h2><button id="inventoryClose">✕</button></div><div class="tabs"><button class="tab active" data-tab="animals">🐾 Animaux</button><button class="tab" data-tab="mowers">🚜 Tondeuses</button></div><div id="inventoryContent"></div></div></div>
 <div id="indexBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>📖 Index</h2><button id="indexClose">✕</button></div><div id="indexContent"></div></div></div>
-<div id="adminBox"><div id="adminPanel"><div class="head"><h2>⚡ Admin Abuse</h2><button id="adminClose">✕</button></div><p>Commandes et événements réservés au propriétaire.</p><button id="quantityOpenFromAdmin" class="adminAction">👑 Ouvrir le panneau QUANTITÉ</button><h3>Commandes Admin</h3><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option><option value="aigle_royal">Aigle royal</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><h3>Événements</h3><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option><option value="tacos">🌮 Fête des tacos</option><option value="crabe">🦀 Événement crabe</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
+<div id="adminBox"><div id="adminPanel"><div class="head"><h2>⚡ Admin Abuse</h2><button id="adminClose">✕</button></div><p>Commandes et événements réservés au propriétaire.</p><button id="quantityOpenFromAdmin" class="adminAction">👑 Ouvrir le panneau QUANTITÉ</button><button id="adminCrownToggle" class="adminAction">👑 Afficher / retirer ma couronne</button><h3>Commandes Admin</h3><label>Animal à offrir</label><select id="adminPet" style="width:100%"><option value="poulet">Poulet</option><option value="mouton">Mouton</option><option value="chevre">Chèvre</option><option value="tortue">Tortue</option><option value="lion">Lion</option><option value="crabe">Crabe</option><option value="crocodile_royal">Crocodile royal</option><option value="panda">Panda</option><option value="renard">Renard</option><option value="requin">Requin</option><option value="dragon">Dragon</option><option value="aigle_royal">Aigle royal</option></select><button class="adminAction" id="givePet">🐾 Offrir cet animal à tous</button><button class="adminAction" id="giveAllPets">👑 Offrir les nouveaux animaux</button><label>Œufs à offrir à tous</label><input id="adminEggAmount" type="number" min="1" max="10000" value="10" style="width:100%;box-sizing:border-box"><button class="adminAction" id="giveEggs">🥚 Envoyer les œufs à tous</button><h3>Événements</h3><label>Événement</label><select id="adminEvent" style="width:100%"><option value="pluie">Pluie d’argent (x2)</option><option value="doree">Herbe dorée (x3)</option><option value="fete">Fête du serveur (x2)</option><option value="chance">🍀 Chance du serveur (x4)</option><option value="herbe">🌱 Herbe ultra-rapide (x3)</option><option value="tacos">🌮 Fête des tacos</option><option value="crabe">🦀 Événement crabe</option></select><label>Durée en minutes</label><input id="adminMinutes" type="number" min="1" max="60" value="5" style="width:100%;box-sizing:border-box"><button class="adminAction" id="startEvent">🎉 Lancer l’événement pour tous</button><button class="adminAction" id="stopEvent" style="background:#a83232">Arrêter l’événement</button><div id="adminStatus"></div></div></div>
 <div id="administratorBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>🛡 Panneau Administrateur</h2><button id="administratorClose">✕</button></div><p>Gestion des joueurs et des bannissements.</p><button id="refreshPlayers" class="adminAction">Actualiser les joueurs</button><label for="playerSelect">Joueur</label><select id="playerSelect"></select><label for="banDuration">Durée du bannissement</label><select id="banDuration"><option value="10">10 minutes</option><option value="30">30 minutes</option><option value="50">50 minutes</option><option value="60">1 heure</option><option value="180">3 heures</option><option value="1440">24 heures</option><option value="0">Permanent</option></select><label for="banReason">Motif</label><input id="banReason" maxlength="300" placeholder="Motif du bannissement"><button id="banPlayer" class="adminAction">⛔ Bannir le joueur</button><button id="unbanPlayer" class="adminAction">Débannir le joueur</button><div id="playersStatus"></div></div></div>
-<div id="quantityBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>👑 QUANTITÉ</h2><button id="quantityClose">✕</button></div><p>Panneau personnel du propriétaire.</p><label for="quantityCash">Argent à ajouter</label><input id="quantityCash" type="number" min="0" value="0"><button id="quantityAddCash" class="adminAction">Ajouter l’argent</button><label for="quantityEggs">Œufs à ajouter</label><input id="quantityEggs" type="number" min="0" value="0"><button id="quantityAddEggs" class="adminAction">Ajouter les œufs</button><label for="quantityLevel">Niveau (1 à 100 000)</label><input id="quantityLevel" type="number" min="1" max="100000" value="1"><button id="quantitySetLevel" class="adminAction">Modifier le niveau</button><button id="quantityPets" class="adminAction">Débloquer tous les animaux</button><button id="quantityMowers" class="adminAction">Débloquer toutes les tondeuses</button><button id="quantityItems" class="adminAction">Débloquer objets et équipements</button><div id="quantityStatus"></div></div></div>
+<div id="quantityBox" class="modalBox"><div class="modalPanel"><div class="head"><h2>👑 QUANTITÉ</h2><button id="quantityClose">✕</button></div><p>Panneau personnel du propriétaire.</p><label for="quantityCash">Argent à ajouter</label><input id="quantityCash" type="number" min="0" value="0"><button id="quantityAddCash" class="adminAction">Ajouter l’argent</button><label for="quantityEggs">Œufs à ajouter</label><input id="quantityEggs" type="number" min="0" value="0"><button id="quantityAddEggs" class="adminAction">Ajouter les œufs</button><label for="quantityLevel">Niveau (1 à 100 000)</label><input id="quantityLevel" type="number" min="1" max="100000" value="1"><button id="quantitySetLevel" class="adminAction">Modifier le niveau</button><button id="quantityFly" class="adminAction">🕊️ Activer / désactiver le vol</button><div id="quantityPowerStatus" class="s"></div><button id="quantityPets" class="adminAction">Débloquer tous les animaux</button><button id="quantityMowers" class="adminAction">Débloquer toutes les tondeuses</button><button id="quantityItems" class="adminAction">Débloquer objets et équipements</button><div id="quantityStatus"></div></div></div>
 <div id="shop">
   <div id="panel">
     <div class="head"><h2 id="shopTitle">Boutique principale</h2><button id="closeShop">✕</button></div>
@@ -197,6 +197,8 @@ async function quantityAction(body){
 $('quantityAddCash').addEventListener('click',()=>quantityAction({action:'add_cash',amount:$('quantityCash').value}));
 $('quantityAddEggs').addEventListener('click',()=>quantityAction({action:'add_eggs',amount:$('quantityEggs').value}));
 $('quantitySetLevel').addEventListener('click',()=>quantityAction({action:'set_level',level:$('quantityLevel').value}));
+$('quantityFly').addEventListener('click',()=>quantityAction({action:'set_fly',enabled:S.fly?0:1}));
+$('adminCrownToggle').addEventListener('click',()=>quantityAction({action:'set_crown',enabled:S.crown?0:1}));
 $('quantityPets').addEventListener('click',()=>quantityAction({action:'unlock_all_pets'}));
 $('quantityMowers').addEventListener('click',()=>quantityAction({action:'unlock_all_mowers'}));
 $('quantityItems').addEventListener('click',()=>quantityAction({action:'unlock_all_items'}));
@@ -270,7 +272,7 @@ $('accountLogin').addEventListener('click',()=>accountAction('login'));
 $('accountRegister').addEventListener('click',()=>accountAction('register'));
 $('accountPassword').addEventListener('keydown',e=>{if(e.key==='Enter')accountAction('login');});
 async function refreshGlobalEvent(){ try{ const d=await apiCall('/api/event'); activeGlobalEvent=d.event; updateEventBanner(); }catch(e){} }
-function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activeGlobalEvent){b.style.display='none';return;} const ms=Math.max(0,activeGlobalEvent.expires_at-Date.now()); const total=Math.ceil(ms/1000); const mm=String(Math.floor(total/60)).padStart(2,'0'), ss=String(total%60).padStart(2,'0'); const label=activeGlobalEvent.kind==='chance'?'🍀 Chance du serveur':activeGlobalEvent.kind==='herbe'?'🌱 Herbe rapide':activeGlobalEvent.kind==='tacos'?'🌮 Fête des tacos':activeGlobalEvent.kind==='crabe'?'🦀 Événement crabe':'🎉 '+activeGlobalEvent.message; b.style.display=ms>0?'block':'none'; b.textContent=label+(activeGlobalEvent.multiplier>1?' x'+activeGlobalEvent.multiplier:'')+' · '+mm+':'+ss; if(ms<=0) activeGlobalEvent=null; }
+function updateEventBanner(){ const b=$('eventBanner'); if(!b) return; if(!activeGlobalEvent){b.style.display='none';return;} const ms=Math.max(0,activeGlobalEvent.expires_at-Date.now()); const total=Math.ceil(ms/1000); const mm=String(Math.floor(total/60)).padStart(2,'0'), ss=String(total%60).padStart(2,'0'); const label=activeGlobalEvent.kind==='chance'?'🍀 Chance du serveur':activeGlobalEvent.kind==='herbe'?'🌱 Herbe rapide':activeGlobalEvent.kind==='tacos'?'🌮 Tacos qui tombent · touche ici pour la musique':activeGlobalEvent.kind==='crabe'?'🦀 Crabes qui tombent · touche ici pour la musique':'🎉 '+activeGlobalEvent.message; b.style.display=ms>0?'block':'none'; b.textContent=label+(activeGlobalEvent.multiplier>1?' x'+activeGlobalEvent.multiplier:'')+' · '+mm+':'+ss; if(ms<=0) activeGlobalEvent=null; }
 let eventAudioContext=null, eventMusicTimer=null;
 function playEventMusic(){
   if(!activeGlobalEvent || !['tacos','crabe'].includes(activeGlobalEvent.kind)) return;
@@ -294,8 +296,11 @@ function playEventMusic(){
   }catch(e){}
 }
 $('eventBanner').addEventListener('click',playEventMusic);
+let eventDrops=[],eventDropClock=0;
+function makeEventDrop(kind){const g=new THREE.Group(),shell=new THREE.MeshStandardMaterial({color:kind==='tacos'?0xe5b74c:0xe84a35}),dark=new THREE.MeshStandardMaterial({color:0x8b3d25});if(kind==='tacos'){const shellMesh=new THREE.Mesh(new THREE.SphereGeometry(.55,12,8,0,Math.PI*2,0,Math.PI/2),shell);shellMesh.scale.set(1.25,.8,.55);g.add(shellMesh);for(let n=0;n<4;n++){const bit=new THREE.Mesh(new THREE.SphereGeometry(.07,6,6),new THREE.MeshStandardMaterial({color:[0x48a84c,0xe94c3b,0xf6e8aa][n%3]}));bit.position.set((Math.random()-.5)*.7,.22,(Math.random()-.5)*.35);g.add(bit);}}else{const bodyDrop=new THREE.Mesh(new THREE.SphereGeometry(.42,12,10),shell);bodyDrop.scale.set(1.15,.7,1);g.add(bodyDrop);for(let n=0;n<6;n++){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,.5,6),dark);leg.position.set(Math.cos(n*Math.PI/3)*.52,-.05,Math.sin(n*Math.PI/3)*.52);leg.rotation.z=Math.cos(n*Math.PI/3)*.7;leg.rotation.x=Math.sin(n*Math.PI/3)*.7;g.add(leg);}}g.position.set(px+(Math.random()-.5)*26,18+Math.random()*8,pz+(Math.random()-.5)*28);scene.add(g);eventDrops.push({g,vy:5+Math.random()*4,spin:(Math.random()-.5)*3});}
+function updateEventDrops(dt){if(!activeGlobalEvent||!['tacos','crabe'].includes(activeGlobalEvent.kind)){eventDropClock=0;for(const d of eventDrops)scene.remove(d.g);eventDrops=[];return;}eventDropClock-=dt;if(eventDropClock<=0&&eventDrops.length<22){for(let i=0;i<3;i++)makeEventDrop(activeGlobalEvent.kind);eventDropClock=.8;}for(let i=eventDrops.length-1;i>=0;i--){const d=eventDrops[i];d.g.position.y-=d.vy*dt;d.g.rotation.y+=d.spin*dt;if(d.g.position.y<0){scene.remove(d.g);eventDrops.splice(i,1);}}}
 setInterval(refreshGlobalEvent,4000); setInterval(updateEventBanner,1000); refreshGlobalEvent();
-const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,pass4:0,pass5:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0,p11:0};
+const DEF = {cash:0,cuts:0,speed:0,gain:0,mult:0,regrow:0,mower:0,land:0,outfit:0,level:1,xp:0,eggs:0,pass1:0,pass2:0,pass3:0,pass4:0,pass5:0,crown:0,fly:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0,p11:0};
 let S = {...DEF};
 let commandCursor = localStorage.getItem('tondeuse3d-command-cursor');
 const commandSince = Date.now();
@@ -317,7 +322,10 @@ const MOWERS = [
   {n:'Tondeuse de base', d:'Rayon de coupe 1,6 m', r:1.6, c:0xe74c3c, cost:0},
   {n:'Tondeuse Pro', d:'Rayon de coupe 2,4 m', r:2.4, c:0x3498db, cost:500},
   {n:'Tondeuse Turbo', d:'Rayon de coupe 3,2 m', r:3.2, c:0xf39c12, cost:3000},
-  {n:'Tondeuse Ultime', d:'Rayon de coupe 4,2 m, coque violette', r:4.2, c:0x9b59b6, cost:15000}
+  {n:'Tondeuse Ultime', d:'Rayon de coupe 4,2 m, coque violette', r:4.2, c:0x9b59b6, cost:15000},
+  {n:'Tondeuse Éclair', d:'Rayon de coupe 5,2 m, jaune électrique', r:5.2, c:0xf1c40f, cost:50000},
+  {n:'Tondeuse Plasma', d:'Rayon de coupe 6,2 m, énergie violette', r:6.2, c:0x8e44ad, cost:150000},
+  {n:'Tondeuse Extrême', d:'Rayon de coupe 7,5 m, puissance maximale', r:7.5, c:0x00d7ff, cost:500000}
 ];
 const LANDS = [
   {n:'Parcelle de départ', half:10},
@@ -370,13 +378,13 @@ function info(it, l) {
   if (it.t) { const x = it.t[l+1]; return x ? {n:x.n, d:x.d||'', cost:x.cost} : null; }
   return l >= it.max ? null : {n:it.n, d:it.d(l), cost:it.c(l)};
 }
-const ZREQ=[1,5,10,20,35,60,100], ZNAME=['Prairie','Forêt dorée','Forêt enchantée','Île magique','Tokyo','New York','France'], ZCOL=[0x6fbf4a,0xd9a520,0x2f7d3a,0x34c5b0,0x5a9e49,0x4f83b8,0x76ad55], ZMULT=[1,3,8,20,35,60,100];
-const zoneOf = c => Math.max(0,Math.min(6,Math.floor(c.ix/10)));
-const zoneOpen = z => S.level>=ZREQ[z];
-const maxX = () => { for(let b=1;b<7;b++){ if(!zoneOpen(b)) return (b*10-CELLS/2)*CS-0.8; } return HW-0.6; };
+const ZREQ=[1,5,10,20,35,60,100,1], ZNAME=['Prairie','Forêt dorée','Forêt enchantée','Île magique','Tokyo','New York','France','Zone VIP'], ZCOL=[0x6fbf4a,0xd9a520,0x2f7d3a,0x34c5b0,0x5a9e49,0x4f83b8,0x76ad55,0xff55dd], ZMULT=[1,3,8,20,35,60,100,1];
+const zoneOf = c => Math.max(0,Math.min(7,Math.floor(c.ix/10)));
+const zoneOpen = z => z===7 ? !!S.pass5 : S.level>=ZREQ[z];
+const maxX = () => { for(let b=1;b<8;b++){ if(!zoneOpen(b)) return (b*10-35)*CS-0.8; } return (80-35)*CS-0.6; };
 
 // ---------- Three.js ----------
-const CELLS = 70, CS = 2.2, HW = CELLS*CS/2, BPC = 6, NB = CELLS*CELLS*BPC;
+const CELLS = 80, CS = 2.2, HW = 35*CS, BPC = 6, NB = CELLS*CELLS*BPC;
 const renderer = new THREE.WebGLRenderer({canvas:$('c'), antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
@@ -393,10 +401,10 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(30,50,20
 const lawn = new THREE.Mesh(new THREE.PlaneGeometry(400,400), new THREE.MeshStandardMaterial({color:0x7cb55a}));
 lawn.rotation.x = -Math.PI/2; lawn.position.y = -0.02; scene.add(lawn);
 const soil = new THREE.Mesh(new THREE.PlaneGeometry(CELLS*CS, CELLS*CS), new THREE.MeshStandardMaterial({color:0x4a3626}));
-soil.rotation.x = -Math.PI/2; scene.add(soil);
+soil.rotation.x = -Math.PI/2; soil.position.x=11; scene.add(soil);
 const fenceMat = new THREE.MeshStandardMaterial({color:0xf5f5f5});
-[[0,HW+0.3,CELLS*CS+0.6,0.12],[0,-HW-0.3,CELLS*CS+0.6,0.12]].forEach(([x,z,w,d])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,0.8,d),fenceMat);m.position.set(x,0.4,z);scene.add(m);});
-[[HW+0.3,0],[-HW-0.3,0]].forEach(([x,z])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.8,CELLS*CS+0.6),fenceMat);m.position.set(x,0.4,z);scene.add(m);});
+[[11,HW+0.3,CELLS*CS+0.6,0.12],[11,-HW-0.3,CELLS*CS+0.6,0.12]].forEach(([x,z,w,d])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,0.8,d),fenceMat);m.position.set(x,0.4,z);scene.add(m);});
+[[(80-35)*CS+0.3,0],[-HW-0.3,0]].forEach(([x,z])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.8,CELLS*CS+0.6),fenceMat);m.position.set(x,0.4,z);scene.add(m);});
 function house(x,z,c){
   const g=new THREE.Group(), wall=new THREE.MeshStandardMaterial({color:c,roughness:.86}), roofMat=new THREE.MeshStandardMaterial({color:0x713b36,roughness:.8}), trim=new THREE.MeshStandardMaterial({color:0xf8e7c7}), glass=new THREE.MeshStandardMaterial({color:0x79c9e8,metalness:.18,roughness:.25}), doorMat=new THREE.MeshStandardMaterial({color:0x503322});
   const add=(geo,m,px,py,pz)=>{const o=new THREE.Mesh(geo,m);o.position.set(px,py,pz);g.add(o);return o;};
@@ -451,7 +459,7 @@ const bx=new Float32Array(NB), bz=new Float32Array(NB), bry=new Float32Array(NB)
 const dummy = new THREE.Object3D(), col = new THREE.Color();
 const cells = [];
 for (let iz=0; iz<CELLS; iz++) for (let ix=0; ix<CELLS; ix++) {
-  const c = {ix, iz, cx:(ix-CELLS/2+0.5)*CS, cz:(iz-CELLS/2+0.5)*CS, h:1, target:1, timer:0, gold:Math.random()<0.05, locked:false, drawn:-1, base:cells.length*BPC};
+  const c = {ix, iz, cx:(ix-35+0.5)*CS, cz:(iz-CELLS/2+0.5)*CS, h:1, target:1, timer:0, gold:Math.random()<0.05, locked:false, drawn:-1, base:cells.length*BPC};
   c.zone = zoneOf(c); c.locked = false; c.h = 1;
   cells.push(c);
   const zc = new THREE.Color(ZCOL[c.zone]);
@@ -460,6 +468,7 @@ for (let iz=0; iz<CELLS; iz++) for (let ix=0; ix<CELLS; ix++) {
     bx[i]=c.cx+(Math.random()-.5)*CS; bz[i]=c.cz+(Math.random()-.5)*CS;
     bry[i]=Math.random()*Math.PI*2; bh[i]=0.35+Math.random()*0.45; bw[i]=0.8+Math.random()*0.5;
     if (c.gold) col.setHSL(0.12, 0.95, 0.55+Math.random()*0.1);
+    else if(c.zone===7) col.setHSL((ix/80+k/6*0.08+Math.random()*0.03)%1,0.95,0.55+Math.random()*0.12);
     else col.copy(zc).offsetHSL(0,0,(Math.random()-.5)*0.12);
     grass.setColorAt(i, col);
   }
@@ -520,6 +529,11 @@ const mowerM=new THREE.MeshStandardMaterial({color:MOWERS[0].c});
 const darkM=new THREE.MeshStandardMaterial({color:0x333333});
 const mesh=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o;};
 const char=new THREE.Group(); scene.add(char);
+const crownGroup=new THREE.Group();const crownGold=new THREE.MeshStandardMaterial({color:0xffd21f,metalness:.65,roughness:.25});
+const crownBase=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,.12,8),crownGold);crownBase.position.y=2.57;crownGroup.add(crownBase);
+for(let ci=0;ci<5;ci++){const ca=ci*Math.PI*2/5,cp=new THREE.Mesh(new THREE.ConeGeometry(.085,.28,5),crownGold);cp.position.set(Math.cos(ca)*.25,2.75,Math.sin(ca)*.25);crownGroup.add(cp);}char.add(crownGroup);
+const vipTag=document.createElement('div');vipTag.className='lbl';vipTag.textContent='⭐ VIP';vipTag.style.background='#6d35b5';$('hud').appendChild(vipTag);
+const crownTag=document.createElement('div');crownTag.className='lbl';crownTag.textContent='👑 PROPRIÉTAIRE';crownTag.style.background='#b77900';$('hud').appendChild(crownTag);
 const body=new THREE.Group(); char.add(body);
 body.add(mesh(B(0.56,0.22,0.34),pantsM,0,1.0,0));
 body.add(mesh(B(0.62,0.78,0.36),shirtM,0,1.5,0));
@@ -553,9 +567,9 @@ function applyAll(){ applyMower(); applyOutfit(); applyLand(); }
 applyAll();
 
 const barriers=[];
-for(let b=1;b<7;b++){
-  const x=(b*10-CELLS/2)*CS;
-  const wall=new THREE.Mesh(new THREE.BoxGeometry(0.4,4,CELLS*CS), new THREE.MeshStandardMaterial({color:0xe74c3c,transparent:true,opacity:0.4}));
+for(let b=1;b<8;b++){
+  const x=(b*10-35)*CS;
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(0.4,4,CELLS*CS), new THREE.MeshStandardMaterial({color:b===7?0xd84bff:0xe74c3c,transparent:true,opacity:b===7?0.55:0.4,emissive:b===7?0x5b145f:0x000000,emissiveIntensity:b===7?0.6:0}));
   wall.position.set(x,2,0); scene.add(wall);
   const el=document.createElement('div'); el.className='lbl'; $('hud').appendChild(el);
   barriers.push({b,x,wall,el});
@@ -657,7 +671,10 @@ $('indexClose').addEventListener('click',()=>{$('indexBox').classList.remove('op
 $('indexBox').addEventListener('click',e=>{if(e.target.id==='indexBox'){$('indexBox').classList.remove('open');shopOpen=false;}});
 
 // ---------- Contrôles ----------
-const keys={};
+const keys={};let flyUpHeld=false,flyDownHeld=false;
+const flyUpBtn=document.createElement('button'),flyDownBtn=document.createElement('button');
+for(const [el,label,bottom] of [[flyUpBtn,'⬆️ Voler','170px'],[flyDownBtn,'⬇️ Descendre','120px']]){el.textContent=label;el.style.cssText='display:none;position:fixed;right:18px;bottom:'+bottom+';z-index:25;border:0;border-radius:14px;padding:12px 14px;background:#5630a8;color:white;font-weight:800;touch-action:none';document.body.appendChild(el);}
+const bindHold=(el,set)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();set(true);});['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,()=>set(false)));};bindHold(flyUpBtn,v=>flyUpHeld=v);bindHold(flyDownBtn,v=>flyDownHeld=v);
 addEventListener('keydown', e=>{ keys[e.code]=true; if(e.code==='Space'){ e.preventDefault(); jumpBuf=0.15; } if(e.code==='KeyF'&&!e.repeat){e.preventDefault();interact();} });
 addEventListener('keyup', e=>{ keys[e.code]=false; });
 addEventListener('blur', ()=>{ for(const k in keys) keys[k]=false; });
@@ -675,7 +692,7 @@ joy.addEventListener('pointerdown', e=>{ joyId=e.pointerId; joy.setPointerCaptur
 joy.addEventListener('pointermove', e=>{ if(e.pointerId===joyId) moveJoy(e); });
 const endJoy = e=>{ if(e.pointerId!==joyId) return; joyId=null; joyVec.x=joyVec.y=0; knob.style.transform=''; };
 joy.addEventListener('pointerup', endJoy); joy.addEventListener('pointercancel', endJoy);
-$('jump').addEventListener('pointerdown', e=>{ e.preventDefault(); jumpBuf=0.15; });
+$('jump').addEventListener('pointerdown', e=>{ e.preventDefault(); if(S.fly)flyUpHeld=true; else jumpBuf=0.15; });$('jump').addEventListener('pointerup',()=>flyUpHeld=false);$('jump').addEventListener('pointercancel',()=>flyUpHeld=false);
 
 let yaw=0, pitch=0.45, dist=7, dragId=null, lx=0, ly=0;
 renderer.domElement.addEventListener('pointerdown', e=>{ dragId=e.pointerId; lx=e.clientX; ly=e.clientY; });
@@ -771,9 +788,9 @@ function addXP(n){ if(S.level>=100000){S.xp=0;return;} S.xp+=n; while(S.level<10
 function cut(c){
   c.h=0.12; c.target=0.12; c.timer=Math.max(2,7-S.regrow*0.8)*(S.p1?0.8:1)*(S.p3?0.75:1); if(activeGlobalEvent&&activeGlobalEvent.kind==='herbe')c.timer/=Number(activeGlobalEvent.multiplier)||3;
   let petCash=1;if(S.pass1)petCash*=1.25;if(S.pass2)petCash*=2;if(S.pass5)petCash*=2;if(S.p0)petCash*=1.15;if(S.p3)petCash*=1.25;if(S.p4)petCash*=1.5;if(S.p6)petCash*=5;if(S.p9)petCash*=2;if(S.p10)petCash*=3;
-  let v=(1+S.gain)*(1+0.5*S.mult)*ZMULT[c.zone]*petCash;
+  let v=c.zone===7?10000:(1+S.gain)*(1+0.5*S.mult)*ZMULT[c.zone]*petCash;
   if(activeGlobalEvent&&['pluie','doree','fete'].includes(activeGlobalEvent.kind))v*=Number(activeGlobalEvent.multiplier)||1;
-  if(c.gold)v*=20;
+  if(c.gold&&c.zone!==7)v*=20;
   v=Math.round(v);
   let xpMult=1;if(S.p2)xpMult*=1.5;if(S.p6)xpMult*=3;if(S.p7)xpMult*=1.25;S.cash+=v;S.cuts++;addXP((c.gold?10:1)*xpMult);
   flash();
@@ -796,6 +813,7 @@ function tryCut(){
 
 function update(dt){
   T+=dt;
+  updateEventDrops(dt);
   let len=0, moving=false;
   if(!shopOpen && !accountOpen){
     const f=keys.KeyW||keys.KeyZ||keys.ArrowUp, b=keys.KeyS||keys.ArrowDown;
@@ -819,9 +837,9 @@ function update(dt){
   }
   // Saut et gravité
   jumpBuf=Math.max(0,jumpBuf-dt);
-  if(jumpBuf>0 && grounded){ vy=9.5; grounded=false; jumpBuf=0; }
-  vy-=28*dt; py+=vy*dt;
-  if(py<=0){ py=0; vy=0; grounded=true; }
+  if(S.fly){flyUpBtn.style.display=flyDownBtn.style.display='block';if(keys.Space||flyUpHeld)py=Math.min(35,py+12*dt);if(keys.ShiftLeft||keys.ShiftRight||flyDownHeld)py=Math.max(0,py-12*dt);vy=0;grounded=py<=0;}
+  else {flyUpBtn.style.display=flyDownBtn.style.display='none';if(jumpBuf>0 && grounded){ vy=9.5; grounded=false; jumpBuf=0; }vy-=28*dt;py+=vy*dt;if(py<=0){py=0;vy=0;grounded=true;}}
+  crownGroup.visible=!!S.crown;
   char.position.set(px,py,pz);
   char.rotation.y=facing;
 
@@ -886,12 +904,15 @@ function update(dt){
   marketLabels.forEach(g=>{const v=g.userData.labelPos.clone().project(camera);const el=g.userData.label;el.style.display=v.z>1?'none':'';el.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;});
   barriers.forEach(br=>{
     const open=zoneOpen(br.b); br.wall.visible=!open;
-    br.el.textContent = open ? '✔ Passage ouvert' : '🔒 Niveau '+ZREQ[br.b]+' requis';
+    br.el.textContent = br.b===7 ? (open?'⭐ Zone VIP ouverte':'🔒 Réservé au Pass VIP') : (open ? '✔ Passage ouvert' : '🔒 Niveau '+ZREQ[br.b]+' requis');
     br.el.classList.toggle('open',open);
     const v=new THREE.Vector3(br.x,4.4,0).project(camera);
     br.el.style.display = v.z>1 ? 'none' : '';
     br.el.style.transform = `translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;
   });
+  const headPos=new THREE.Vector3(px,py+3.15,pz).project(camera),tagX=(headPos.x+1)/2*innerWidth,tagY=(1-headPos.y)/2*innerHeight;
+  vipTag.style.display=S.pass5&&headPos.z<1?'block':'none';vipTag.style.transform=`translate(${tagX}px,${tagY}px) translate(-50%,-50%)`;
+  crownTag.style.display=S.crown&&headPos.z<1?'block':'none';crownTag.style.transform=`translate(${tagX}px,${tagY-22}px) translate(-50%,-50%)`;
   // HUD
   hudT-=dt;
   if(hudT<=0){ hudT=0.15; updateHUD(); }

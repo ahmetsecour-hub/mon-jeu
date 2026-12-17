@@ -551,7 +551,7 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(0.96,1,64), new THREE.MeshBasic
 ring.rotation.x=-Math.PI/2; scene.add(ring);
 
 function applyMower(){ mowerM.color.setHex(MOWERS[S.mower].c); }
-function applyOutfit(){ shirtM.color.setHex(OUTFITS[S.outfit].c); }
+function applyOutfit(){ const raw=Number(S.outfit); const index=Number.isInteger(raw)&&raw>=0&&raw<OUTFITS.length?raw:0; S.outfit=index; const outfit=OUTFITS[index]||OUTFITS[0]; if(outfit&&shirtM&&shirtM.color) shirtM.color.setHex(outfit.c); }
 function applyLand(){ }
 function applyAll(){ applyMower(); applyOutfit(); applyLand(); }
 applyAll();

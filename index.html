@@ -375,8 +375,8 @@ const maxX = () => { for(let b=1;b<8;b++){ if(!zoneOpen(b)) return (b*10-35)*CS-
 
 // ---------- Three.js ----------
 const CELLS = 80, CS = 2.2, HW = 35*CS, BPC = 6, NB = CELLS*CELLS*BPC;
-const renderer = new THREE.WebGLRenderer({canvas:$('c'), antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const renderer = new THREE.WebGLRenderer({canvas:$('c'), antialias:false, powerPreference:'low-power', failIfMajorPerformanceCaveat:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9fd8ff);
 scene.fog = new THREE.Fog(0x9fd8ff, 70, 190);
@@ -927,7 +927,7 @@ st.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%)
 st.textContent='Chargement du jeu 3D…';
 document.body.appendChild(st);
 (async()=>{
-  const sources=['https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js'];
+  const sources=['https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/r146/three.min.js'];
   let ok=false;
   for(const src of sources){
     try{ await withTimeout(loadScript(src), 8000); if(window.THREE){ ok=true; break; } }

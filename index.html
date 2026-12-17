@@ -376,7 +376,7 @@ const maxX = () => { for(let b=1;b<8;b++){ if(!zoneOpen(b)) return (b*10-35)*CS-
 // ---------- Three.js ----------
 const CELLS = 80, CS = 2.2, HW = 35*CS, BPC = 6, NB = CELLS*CELLS*BPC;
 const renderer = new THREE.WebGLRenderer({canvas:$('c'), antialias:false, powerPreference:'low-power', failIfMajorPerformanceCaveat:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9fd8ff);
 scene.fog = new THREE.Fog(0x9fd8ff, 70, 190);
@@ -919,7 +919,9 @@ requestAnimationFrame(frame);
 }
 </script>
 <script>
-function showErr(m){ const d=document.createElement('div'); d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#b00;padding:20px;font:16px sans-serif;text-align:center;z-index:99'; d.textContent=m; document.body.appendChild(d); }
+function showErr(m){ const d=document.createElement('div'); d.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#b00;padding:20px;font:16px sans-serif;text-align:center;z-index:99;overflow:auto;white-space:pre-wrap'; d.textContent=m; document.body.appendChild(d); }
+window.addEventListener('error',e=>{ if(!document.getElementById('fatalGameError')){const d=document.createElement('div');d.id='fatalGameError';d.style.cssText='position:fixed;inset:0;z-index:100;background:#fff;color:#b00;padding:20px;overflow:auto;font:15px sans-serif;white-space:pre-wrap';d.textContent='Erreur JavaScript : '+(e.message||'inconnue')+'\\n'+(e.filename||'')+':'+(e.lineno||'');document.body.appendChild(d);} });
+window.addEventListener('unhandledrejection',e=>showErr('Erreur réseau ou JavaScript : '+String(e.reason&&e.reason.stack||e.reason)));
 function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
 function withTimeout(p, ms){ return Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), ms))]); }
 const st=document.createElement('div');
@@ -927,7 +929,7 @@ st.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%)
 st.textContent='Chargement du jeu 3D…';
 document.body.appendChild(st);
 (async()=>{
-  const sources=['https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/r146/three.min.js'];
+  const sources=['https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js'];
   let ok=false;
   for(const src of sources){
     try{ await withTimeout(loadScript(src), 8000); if(window.THREE){ ok=true; break; } }
@@ -935,7 +937,7 @@ document.body.appendChild(st);
   }
   if(!ok){ st.remove(); showErr('La 3D ne peut pas se charger (connexion bloquée ou trop lente). Vérifie ton internet puis recharge la page.'); return; }
   try{ st.textContent='Démarrage…'; boot(); st.remove(); }
-  catch(e){ st.remove(); showErr('Erreur au démarrage : '+e.message); }
+  catch(e){ st.remove(); showErr('Erreur au démarrage : '+(e&&e.stack||e&&e.message||String(e))); }
 })();
 </script>
 </body>

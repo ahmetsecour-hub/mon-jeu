@@ -1,160 +1,60 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#10233e">
-<title>Glisse sur le clavier</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#10233e"><title>Glisse sur le clavier 3D</title>
 <style>
-:root{--ink:#13243a;--blue:#2277df;--gold:#ffcf42;--panel:#fff}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10233e;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;touch-action:none;color:white}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-#hud{position:fixed;inset:0;pointer-events:none}
-.pill{position:absolute;top:calc(env(safe-area-inset-top) + 10px);padding:9px 13px;border-radius:16px;background:#10233edb;border:1px solid #ffffff35;font-weight:900;box-shadow:0 5px 18px #0003}
-#cash{left:10px;color:#ffe27b}#level{right:10px}
-#progress{position:absolute;top:calc(env(safe-area-inset-top) + 58px);left:50%;transform:translateX(-50%);width:min(54vw,340px);height:10px;border-radius:20px;background:#ffffff55;overflow:hidden}
-#progressFill{height:100%;width:0;background:linear-gradient(90deg,#7cf5ff,#ffe05b);border-radius:20px}
-#distance{position:absolute;top:calc(env(safe-area-inset-top) + 75px);left:50%;transform:translateX(-50%);font-size:12px;font-weight:900;text-shadow:0 2px 5px #000}
-#menuButtons{position:absolute;top:calc(env(safe-area-inset-top) + 58px);left:10px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
-.smallBtn{border:0;border-radius:13px;padding:9px 11px;background:#162e4ee8;color:white;font-weight:900;box-shadow:0 4px 12px #0003}
-#controls{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:50%;transform:translateX(-50%);display:flex;gap:22px;pointer-events:auto}
-.control{width:72px;height:72px;border:2px solid #ffffff8a;border-radius:50%;background:#10233ebd;color:white;font-size:27px;font-weight:1000;box-shadow:0 6px 18px #0005}
-#toast{position:absolute;top:25%;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:14px;background:#10233eea;font-weight:900;opacity:0;transition:opacity .2s;text-align:center;max-width:90vw}
-#overlay{position:fixed;inset:0;background:linear-gradient(145deg,#07172ceF,#142f51ed);display:flex;align-items:center;justify-content:center;padding:14px;z-index:5;overflow:auto}
-.panel{width:min(540px,100%);max-height:94dvh;overflow:auto;border:1px solid #ffffff28;border-radius:25px;padding:20px;background:linear-gradient(150deg,#ffffff,#e9f4ff);color:#152b45;box-shadow:0 25px 80px #0007}
-h1{font-size:clamp(26px,7vw,42px);line-height:1;margin:4px 0 8px;text-align:center;color:#142d4b;text-shadow:0 2px #fff}
-.sub{text-align:center;color:#58718d;font-weight:700;margin:0 0 15px}
-.field{width:100%;padding:13px;border:1px solid #cbd9e8;border-radius:12px;margin:5px 0 10px;font:inherit;color:#13243a;background:white}
-.btn{border:0;border-radius:13px;padding:12px 15px;background:linear-gradient(100deg,#247be0,#29b9c9);color:white;font-weight:950;font-size:15px;box-shadow:0 5px 12px #1c6ec033}
-.btn:disabled{opacity:.45}.btn.secondary{background:#dce9f5;color:#18324c;box-shadow:none}.btn.gold{background:linear-gradient(100deg,#e7a51d,#ffda56);color:#402900}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #dce7f1}
-.card{background:#f2f7fc;border:1px solid #dce7f1;border-radius:15px;padding:12px;margin:8px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.tabs{display:flex;gap:7px;margin:12px 0}.tabs button{flex:1}
-.badge{font-size:11px;font-weight:1000;padding:4px 7px;border-radius:8px;background:#e6edf5;color:#38536e}
-.common{color:#64748b}.rare{color:#16834b}.super{color:#1674c8}.epic{color:#9749ce}.legendary{color:#b57a00}
-.hidden{display:none!important}
-#runButtons{display:flex;gap:8px;flex-wrap:wrap}
-#levelList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.levelCard{background:#f1f6fb;border:1px solid #d8e5f1;border-radius:13px;padding:10px;text-align:left;color:#18324c}
-.levelCard:disabled{opacity:.4}
-#result{font-weight:900;text-align:center;padding:12px;background:#e9f8ef;border-radius:13px;color:#16643c;margin:10px 0}
-@media(max-height:650px){.panel{padding:14px}.card{padding:9px}#controls{bottom:8px}.control{width:62px;height:62px}}
-</style>
-</head>
-<body>
-<canvas id="game"></canvas>
-<div id="hud">
- <div id="cash" class="pill">💰 0 $</div><div id="level" class="pill">🏆 Niveau 1</div>
- <div id="progress"><div id="progressFill"></div></div><div id="distance">Prêt à glisser ?</div>
- <div id="menuButtons"><button class="smallBtn" id="levelsBtn">🛝 Toboggans</button><button class="smallBtn" id="petsBtn">🐾 Pets</button><button class="smallBtn" id="slimesBtn">🫧 Boues</button></div>
- <div id="controls"><button class="control" id="left">◀</button><button class="control" id="right">▶</button></div>
- <div id="toast"></div>
-</div>
-<div id="overlay">
- <div class="panel hidden" id="homePanel">
-  <h1>🛝 GLISSE SUR LE CLAVIER</h1><p class="sub">Dévale les toboggans, esquive les obstacles et gagne des pièces !</p>
-  <div class="card"><div class="row"><b>💰 Ton argent</b><strong id="homeCash">0 $</strong></div><div class="row"><b>🏆 Ton niveau</b><strong id="homeLevel">1</strong></div><div class="row"><b>🐾 Pet équipé</b><strong id="homePet">Aucun</strong></div><div class="row"><b>🫧 Boue équipée</b><strong id="homeSlime">Aucune</strong></div></div>
-  <button class="btn gold" id="play" style="width:100%;font-size:19px">▶ JOUER</button>
-  <div class="grid" style="margin-top:9px"><button class="btn secondary" id="openLevels">🛝 Toboggans</button><button class="btn secondary" id="openPets">🐾 Boutique pets</button><button class="btn secondary" id="openSlimes">🫧 Boutique boues</button></div>
-  <div id="homeResult"></div>
- </div>
- <div class="panel hidden" id="shopPanel">
-  <div class="row"><h2 id="shopTitle" style="margin:0">Boutique</h2><button class="btn secondary" id="shopBack">✕</button></div>
-  <div id="shopContent"></div>
- </div>
- <div class="panel hidden" id="levelsPanel">
-  <div class="row"><h2 style="margin:0">🛝 Choisis ton toboggan</h2><button class="btn secondary" id="levelsBack">✕</button></div>
-  <p class="sub">Plus le niveau est élevé, plus la descente rapporte !</p><div id="levelList"></div>
- </div>
- <div class="panel hidden" id="resultPanel">
-  <h1 id="resultTitle">Descente terminée !</h1><div id="result" >Tu as gagné 0 $</div><button class="btn gold" id="again" style="width:100%">Rejouer</button><button class="btn secondary" id="resultHome" style="width:100%;margin-top:8px">Retour à l'accueil</button>
- </div>
-</div>
-<script>
-(()=>{
-'use strict';
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#83d8ff;font-family:system-ui,Arial;color:#fff;touch-action:none}canvas{display:block;width:100%;height:100%}#hud{position:fixed;inset:0;pointer-events:none}.pill{position:absolute;top:calc(env(safe-area-inset-top) + 10px);padding:9px 13px;border-radius:15px;background:#10233edb;border:1px solid #ffffff55;font-weight:900}#cash{left:10px;color:#ffe27b}#level{right:10px}#distance{position:absolute;top:65px;left:50%;transform:translateX(-50%);font-weight:900;text-shadow:0 2px 5px #000}#menus{position:absolute;left:10px;top:62px;display:grid;gap:7px;pointer-events:auto}.small,.btn{border:0;border-radius:13px;padding:10px 13px;background:#173b62ed;color:white;font-weight:900}.small{box-shadow:0 4px 12px #0004}#controls{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:50%;transform:translateX(-50%);display:flex;gap:24px;pointer-events:auto}.control{width:72px;height:72px;border:2px solid #ffffffaa;border-radius:50%;background:#10233ec9;color:white;font-size:28px;font-weight:1000}#overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:13px;background:#07172c99}.panel{width:min(540px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(145deg,#fff,#e8f4ff);color:#17324e;border-radius:23px;padding:19px;box-shadow:0 20px 70px #0008}.hidden{display:none!important}h1{text-align:center;font-size:clamp(25px,7vw,39px);margin:3px 0 7px}.sub{text-align:center;color:#5a7189;font-weight:700}.stats,.item{background:#f0f6fc;border:1px solid #d6e5f2;border-radius:14px;padding:11px;margin:8px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}.btn{background:linear-gradient(100deg,#247be0,#29b9c9);font-size:15px}.gold{background:linear-gradient(100deg,#e7a51d,#ffda56);color:#382600}.secondary{background:#dce9f5;color:#17324e}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item button{width:100%;margin-top:7px}.rarity{font-size:11px;font-weight:900;color:#6b4c9d}.level{display:block;width:100%;text-align:left;margin:7px 0;background:#eff6fc;color:#17324e;border:1px solid #d6e5f2;border-radius:12px;padding:11px;font-weight:900}.level:disabled{opacity:.4}#toast{position:fixed;top:25%;left:50%;transform:translateX(-50%);background:#10233eee;border-radius:13px;padding:10px 15px;font-weight:900;opacity:0;transition:.2s;pointer-events:none}#progress{position:absolute;top:42px;left:50%;transform:translateX(-50%);width:38vw;height:8px;background:#ffffff66;border-radius:9px;overflow:hidden}#fill{height:100%;width:0;background:#ffe05b}
+</style></head><body>
+<div id="world"></div><div id="hud"><div id="cash" class="pill">💰 0 $</div><div id="level" class="pill">🏆 Niveau 1</div><div id="progress"><div id="fill"></div></div><div id="distance">Bienvenue dans ton parc !</div>
+<div id="menus"><button class="small" id="eggsBtn">🥚 Œufs</button><button class="small" id="slimesBtn">🫧 Boues</button><button class="small" id="slidesBtn">🛝 Toboggans</button></div>
+<div id="controls" class="hidden"><button class="control" id="left">◀</button><button class="control" id="right">▶</button></div><div id="toast"></div></div>
+<div id="overlay"><div class="panel" id="home"><h1>🛝 GLISSE SUR LE CLAVIER 3D</h1><p class="sub">Glisse, gagne des pièces et collectionne les pets !</p><div class="stats"><div class="row"><b>💰 Argent</b><strong id="homeCash">0 $</strong></div><div class="row"><b>🏆 Niveau</b><strong id="homeLevel">1</strong></div><div class="row"><b>🐾 Pet équipé</b><strong id="homePet">Aucun</strong></div><div class="row"><b>🫧 Boue équipée</b><strong id="homeSlime">Aucune</strong></div></div><button class="btn gold" id="play" style="width:100%;font-size:19px">▶ CHOISIR UN TOBOGGAN</button><p class="sub">🥚 Les œufs sont derrière la zone de départ • 🫧 Les boues sont à côté des pistes</p></div>
+<div class="panel hidden" id="shop"><div class="row"><h2 id="shopTitle" style="margin:0">Boutique</h2><button class="btn secondary" id="back">✕</button></div><div id="shopItems" class="grid"></div></div>
+<div class="panel hidden" id="levels"><div class="row"><h2 style="margin:0">🛝 Toboggans</h2><button class="btn secondary" id="backLevels">✕</button></div><div id="levelItems"></div></div>
+<div class="panel hidden" id="result"><h1>🏁 Descente terminée !</h1><p id="earned" class="sub"></p><button class="btn gold" id="again" style="width:100%">Rejouer</button><button class="btn secondary" id="resultHome" style="width:100%;margin-top:8px">Accueil</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=id=>document.getElementById(id);
-const canvas=$('game'),ctx=canvas.getContext('2d');
-const DEF={cash:0,level:1,xp:0,cuts:0,p0:0,p1:0,p2:0,p3:0,p4:0,p5:0,p6:0,p7:0,p8:0,p9:0,p10:0,p11:0,placedPets:[],items:[]};
-let S={...DEF};
-let selectedLevel=1,playing=false,run=null,held={left:false,right:false},toastTimer=0,shopMode='pets';
-const stages=[
- {name:'Toboggan Débutant',need:1,color:'#24b8e4',accent:'#a8f3ff',reward:120,speed:1,obstacles:5},
- {name:'Toboggan Jungle',need:2,color:'#39bd76',accent:'#d4ff8c',reward:260,speed:1.12,obstacles:8},
- {name:'Toboggan Désert',need:4,color:'#edaa45',accent:'#ffe6a3',reward:520,speed:1.23,obstacles:10},
- {name:'Toboggan Néon',need:7,color:'#8b62e8',accent:'#ff8ce8',reward:1000,speed:1.34,obstacles:12},
- {name:'Toboggan Volcan',need:11,color:'#e85c49',accent:'#ffd06a',reward:1900,speed:1.48,obstacles:14},
- {name:'Toboggan Océan',need:16,color:'#287bd4',accent:'#8af5ff',reward:3400,speed:1.62,obstacles:16},
- {name:'Toboggan Céleste',need:22,color:'#b66de8',accent:'#fff1ff',reward:6200,speed:1.8,obstacles:18},
- {name:'Toboggan Ultime',need:30,color:'#28364c',accent:'#ffe66b',reward:12000,speed:2,obstacles:22}
-];
-const pets=[
- {id:'p0',name:'Chat',rarity:'Commun',class:'common',price:250,bonus:1.05,desc:'+5 % de pièces',emoji:'🐱'},
- {id:'p1',name:'Chien',rarity:'Rare',class:'rare',price:900,bonus:1.12,desc:'+12 % de pièces',emoji:'🐶'},
- {id:'p2',name:'Renard',rarity:'Super rare',class:'super',price:2600,bonus:1.2,desc:'+20 % de pièces',emoji:'🦊'},
- {id:'p3',name:'Axolotl',rarity:'Super rare',class:'super',price:5200,bonus:1.27,desc:'+27 % de pièces',emoji:'🦎'},
- {id:'p4',name:'Licorne',rarity:'Épique',class:'epic',price:12500,bonus:1.4,desc:'+40 % de pièces',emoji:'🦄'},
- {id:'p5',name:'Dragon',rarity:'Légendaire',class:'legendary',price:35000,bonus:1.65,desc:'+65 % de pièces',emoji:'🐉'},
- {id:'p6',name:'Phénix',rarity:'Légendaire',class:'legendary',price:65000,bonus:1.8,desc:'+80 % de pièces',emoji:'🔥'},
- {id:'p7',name:'Crocodile royal',rarity:'Légendaire',class:'legendary',price:100000,bonus:2,desc:'Double les pièces',emoji:'🐊'}
-];
-const slimes=[
- {id:'slime-common',name:'Boue verte',rarity:'Commun',class:'common',price:180,speed:1.05,desc:'+5 % de vitesse',emoji:'🟢'},
- {id:'slime-rare',name:'Boue bleue',rarity:'Rare',class:'rare',price:700,speed:1.12,desc:'+12 % de vitesse',emoji:'🔵'},
- {id:'slime-super',name:'Boue violette',rarity:'Super rare',class:'super',price:2200,speed:1.2,desc:'+20 % de vitesse',emoji:'🟣'},
- {id:'slime-epic',name:'Boue arc-en-ciel',rarity:'Épique',class:'epic',price:7000,speed:1.3,desc:'+30 % de vitesse',emoji:'🌈'},
- {id:'slime-legendary',name:'Boue électrique',rarity:'Légendaire',class:'legendary',price:22000,speed:1.45,desc:'+45 % de vitesse',emoji:'⚡'}
-];
-const fmt=n=>Math.floor(n).toLocaleString('fr-FR');
-function equippedPet(){return pets.find(p=>S.placedPets.includes(p.id))||null}
-function equippedSlime(){return slimes[S.mower-1]||null}
-function ownedPet(p){return Number(S[p.id]||0)>0}
-function ownedSlime(s){return S.items.includes(s.id)}
-function saveLocal(){localStorage.setItem('glisse-save',JSON.stringify(S))}
-function show(id){for(const p of ['homePanel','shopPanel','levelsPanel','resultPanel'])$(p).classList.add('hidden');$('overlay').style.display='flex';$(id).classList.remove('hidden')}
-function refreshHud(){$('cash').textContent='💰 '+fmt(S.cash)+' $';$('level').textContent='🏆 Niveau '+S.level}
-function refreshHome(){refreshHud();$('homeCash').textContent=fmt(S.cash)+' $';$('homeLevel').textContent=S.level;$('homePet').textContent=equippedPet()?.emoji+' '+(equippedPet()?.name||'Aucun');$('homeSlime').textContent=equippedSlime()?.emoji+' '+(equippedSlime()?.name||'Aucune')}
-function toast(msg){$('toast').textContent=msg;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,1600)}
-function buy(cost){if(S.cash<cost){toast('Pas assez de pièces !');return false}S.cash-=cost;return true}
-function openShop(mode){shopMode=mode;const isPets=mode==='pets';$('shopTitle').textContent=isPets?'🐾 Boutique de pets':'🫧 Boutique de boues';const arr=isPets?pets:slimes;let html='<p class="sub">Ton argent : '+fmt(S.cash)+' $</p>';html+='<div class="grid">';for(const item of arr){const owned=isPets?ownedPet(item):ownedSlime(item);const equipped=isPets?equippedPet()?.id===item.id:equippedSlime()?.id===item.id;html+='<div class="card"><div style="font-size:30px">'+item.emoji+'</div><b>'+item.name+'</b><div class="badge '+item.class+'">'+item.rarity+'</div><p style="font-size:12px;color:#59718a">'+item.desc+'</p><b>'+fmt(item.price)+' $</b><button class="btn '+(owned?'secondary':'')+'" data-buy="'+item.id+'" style="width:100%;margin-top:8px">'+(owned?(equipped?'Équipé':'Équiper'):'Acheter')+'</button></div>'}html+='</div>';$('shopContent').innerHTML=html;$('shopContent').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const item=arr.find(x=>x.id===b.dataset.buy);const owned=isPets?ownedPet(item):ownedSlime(item);if(owned){if(isPets){S.placedPets=[item.id]}else{S.mower=slimes.findIndex(x=>x.id===item.id)+1}saveLocal();openShop(mode);refreshHome();return}if(!buy(item.price))return;if(isPets)S[item.id]=1;else S.items.push(item.id);if(isPets)S.placedPets=[item.id];else S.mower=slimes.findIndex(x=>x.id===item.id)+1;saveLocal();openShop(mode);refreshHome()});show('shopPanel')}
-function openLevels(){const html=stages.map((s,i)=>{const unlocked=S.level>=s.need;return '<button class="levelCard" data-level="'+(i+1)+'" '+(!unlocked?'disabled':'')+'><b>🛝 '+(i+1)+'. '+s.name+'</b><br><small>Niveau requis : '+s.need+'</small><br><small>Gain : jusqu’à '+fmt(s.reward)+' $</small></button>'}).join('');$('levelList').innerHTML=html;$('levelList').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{selectedLevel=Number(b.dataset.level);startRun()});show('levelsPanel')}
-function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
-function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function drawScene(){const w=innerWidth,h=innerHeight;const stage=stages[(run?.stage||selectedLevel)-1];const c=stage?.color||'#25a8d7';const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#83d8ff');g.addColorStop(.42,'#d7f4ff');g.addColorStop(.43,'#204b69');g.addColorStop(1,'#0b1e36');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- // paysage lointain
- for(let i=0;i<8;i++){const x=(i/8)*w;ctx.fillStyle=i%2?'#3e9b71':'#32845e';ctx.beginPath();ctx.arc(x,h*.43,30+(i%3)*15,Math.PI,0);ctx.fill()}
- // piste en perspective
- const topY=h*.19,bottomY=h*1.03,topW=w*.13,bottomW=w*.46,cx=w/2;
- ctx.beginPath();ctx.moveTo(cx-topW,topY);ctx.lineTo(cx+topW,topY);ctx.lineTo(cx+bottomW,bottomY);ctx.lineTo(cx-bottomW,bottomY);ctx.closePath();ctx.fillStyle=c;ctx.fill();
- ctx.strokeStyle=stage?.accent||'#c5f8ff';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(cx-topW,topY);ctx.lineTo(cx-bottomW,bottomY);ctx.moveTo(cx+topW,topY);ctx.lineTo(cx+bottomW,bottomY);ctx.stroke();
- // bandes de vitesse
- for(let i=0;i<9;i++){let t=((i/9)+(run?run.distance*.004:0))%1;let y=topY+t*(bottomY-topY);let half=topW+t*(bottomW-topW);ctx.strokeStyle='#ffffff25';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-half,y);ctx.lineTo(cx+half,y);ctx.stroke()}
- if(run){for(const ob of run.objects){const t=1-ob.z; if(t<0||t>1)continue;const y=topY+t*(bottomY-topY);const half=topW+t*(bottomW-topW);const x=cx+ob.lane*half*.72;const size=10+t*36;if(ob.hit)continue;if(ob.type==='coin'){ctx.fillStyle='#ffda47';ctx.beginPath();ctx.arc(x,y,size*.35,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff3a0';ctx.lineWidth=3;ctx.stroke()}else{rounded(x-size*.55,y-size*.25,size*1.1,size*.5,8,ob.type==='barrier'?'#ff5364':'#313f5d');ctx.fillStyle='#ffffff88';ctx.fillRect(x-size*.38,y-size*.13,size*.76,size*.08)}}}
- // rider
- const px=cx+(run?run.x:0)*w*.29,py=h*.77;ctx.save();ctx.translate(px,py);ctx.rotate(run?run.x*.16:0);ctx.fillStyle='#10233c55';ctx.beginPath();ctx.ellipse(0,22,27,10,0,0,Math.PI*2);ctx.fill();rounded(-23,-12,46,34,16,'#ffce48');rounded(-16,-28,32,28,12,'#fff');ctx.fillStyle='#20344f';ctx.beginPath();ctx.arc(-6,-18,2,0,Math.PI*2);ctx.arc(6,-18,2,0,Math.PI*2);ctx.fill();ctx.restore();
- // rails shine
- ctx.fillStyle='#ffffff25';ctx.fillRect(cx-bottomW-5,h*.5,5,h*.3);ctx.fillRect(cx+bottomW,h*.5,5,h*.3);
-}
-let last=0;
-function frame(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;if(playing&&run){updateRun(dt)}drawScene();requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-function startRun(){selectedLevel=Math.max(1,Math.min(8,selectedLevel));const stage=stages[selectedLevel-1];if(S.level<stage.need){toast('Niveau '+stage.need+' requis');return}run={stage:selectedLevel,x:0,distance:0,coins:0,objects:[],spawn:0,time:0,slow:0};for(let i=0;i<stage.obstacles+12;i++){const type=i%3===0?'coin':(Math.random()<.5?'barrier':'bump');run.objects.push({z:1-i/(stage.obstacles+12),lane:Math.random()*.9-.45,type,hit:false})}playing=true;$('overlay').style.display='none';$('controls').style.display='flex';$('distance').textContent=stage.name;refreshHud()}
-function updateRun(dt){const stage=stages[run.stage-1],pet=equippedPet(),slime=equippedSlime();const speed=(.38*stage.speed*(slime?.speed||1))*(run.slow>0?.55:1);run.time+=dt;run.distance+=dt*speed;run.slow=Math.max(0,run.slow-dt);if(held.left)run.x-=dt*1.35;if(held.right)run.x+=dt*1.35;run.x=Math.max(-.9,Math.min(.9,run.x));for(const ob of run.objects){ob.z-=dt*speed*.09;if(ob.hit||ob.z<.07||ob.z>.18)continue;if(Math.abs(ob.lane-run.x)<.17){ob.hit=true;if(ob.type==='coin'){run.coins+=Math.round(10*(pet?.bonus||1));toast('+ pièces !')}else{run.slow=1.3;toast('Oups ! Tu as touché un obstacle')}}}run.objects=run.objects.filter(o=>o.z>-.08&&!o.hit);$('progressFill').style.width=Math.min(100,run.distance/10*100)+'%';$('distance').textContent='Descente : '+Math.min(100,Math.floor(run.distance/10*100))+' %';if(run.distance>=10)finishRun()}
-function finishRun(){playing=false;$('controls').style.display='none';const stage=stages[run.stage-1],pet=equippedPet();const reward=Math.round((stage.reward+run.coins)*(pet?.bonus||1));S.cash=Math.min(Number.MAX_SAFE_INTEGER,S.cash+reward);S.xp+=stage.need*25+50;while(S.xp>=S.level*100){S.xp-=S.level*100;S.level++}S.cuts=(S.cuts||0)+1;saveLocal();refreshHud();refreshHome();$('resultTitle').textContent='🏁 Descente terminée !';$('result').textContent='Tu as gagné '+fmt(reward)+' $ (dont '+fmt(run.coins)+' $ de pièces)';$('overlay').style.display='flex';show('resultPanel')}
-function bindHold(id,key){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();held[key]=true;el.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>held[key]=false))}
-bindHold('left','left');bindHold('right','right');
-addEventListener('keydown',e=>{if(['ArrowLeft','a','A','q','Q'].includes(e.key))held.left=true;if(['ArrowRight','d','D'].includes(e.key))held.right=true});addEventListener('keyup',e=>{if(['ArrowLeft','a','A','q','Q'].includes(e.key))held.left=false;if(['ArrowRight','d','D'].includes(e.key))held.right=false});
-$('play').onclick=()=>openLevels();$('openLevels').onclick=openLevels;$('openPets').onclick=()=>openShop('pets');$('openSlimes').onclick=()=>openShop('slimes');
-$('levelsBtn').onclick=openLevels;$('petsBtn').onclick=()=>openShop('pets');$('slimesBtn').onclick=()=>openShop('slimes');
-$('levelsBack').onclick=()=>{show('homePanel');refreshHome()};$('shopBack').onclick=()=>{show('homePanel');refreshHome()};
-$('again').onclick=()=>startRun();$('resultHome').onclick=()=>{show('homePanel');refreshHome()};
-$('overlay').addEventListener('pointerdown',e=>{if(e.target===$('overlay')&&playing)return});
-try{const saved=JSON.parse(localStorage.getItem('glisse-save')||'null');if(saved&&typeof saved==='object')S={...DEF,...saved}}catch(e){}
-if(!Array.isArray(S.placedPets))S.placedPets=[];
-if(!Array.isArray(S.items))S.items=[];
-show('homePanel');refreshHome();refreshHud();
-})();
-</script>
-</body>
-</html>
+const DEF={cash:0,level:1,xp:0,ownedPets:[],ownedSlimes:[],pet:null,slime:null};
+let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem('glisse-save')||'{}')}}catch(e){}
+if(!Array.isArray(S.ownedPets))S.ownedPets=[];if(!Array.isArray(S.ownedSlimes))S.ownedSlimes=[];
+const stages=[['Débutant',1,120,0x24b8e4],['Jungle',2,260,0x39bd76],['Désert',4,520,0xedaa45],['Néon',7,1000,0x8b62e8],['Volcan',11,1900,0xe85c49],['Océan',16,3400,0x287bd4],['Céleste',22,6200,0xb66de8],['Ultime',30,12000,0x28364c]];
+const eggs=[{id:'p0',name:'Chat',rarity:'Commun',cost:250,bonus:1.05,emoji:'🐱'},{id:'p1',name:'Chien',rarity:'Rare',cost:900,bonus:1.12,emoji:'🐶'},{id:'p2',name:'Renard',rarity:'Super rare',cost:2600,bonus:1.2,emoji:'🦊'},{id:'p3',name:'Axolotl',rarity:'Super rare',cost:5200,bonus:1.27,emoji:'🦎'},{id:'p4',name:'Licorne',rarity:'Épique',cost:12500,bonus:1.4,emoji:'🦄'},{id:'p5',name:'Dragon',rarity:'Légendaire',cost:35000,bonus:1.65,emoji:'🐉'},{id:'p6',name:'Phénix',rarity:'Légendaire',cost:65000,bonus:1.8,emoji:'🔥'},{id:'p7',name:'Crocodile royal',rarity:'Légendaire',cost:100000,bonus:2,emoji:'🐊'}];
+const slimes=[{id:'s0',name:'Boue verte',rarity:'Commun',cost:180,speed:1.05,emoji:'🟢'},{id:'s1',name:'Boue bleue',rarity:'Rare',cost:700,speed:1.12,emoji:'🔵'},{id:'s2',name:'Boue violette',rarity:'Super rare',cost:2200,speed:1.2,emoji:'🟣'},{id:'s3',name:'Boue arc-en-ciel',rarity:'Épique',cost:7000,speed:1.3,emoji:'🌈'},{id:'s4',name:'Boue électrique',rarity:'Légendaire',cost:22000,speed:1.45,emoji:'⚡'}];
+const fmt=n=>Math.floor(n).toLocaleString('fr-FR');function save(){localStorage.setItem('glisse-save',JSON.stringify(S));refresh()}
+function refresh(){ $('cash').textContent='💰 '+fmt(S.cash)+' $';$('level').textContent='🏆 Niveau '+S.level;$('homeCash').textContent=fmt(S.cash)+' $';$('homeLevel').textContent=S.level;const p=eggs.find(x=>x.id===S.pet),b=slimes.find(x=>x.id===S.slime);$('homePet').textContent=p?p.emoji+' '+p.name:'Aucun';$('homeSlime').textContent=b?b.emoji+' '+b.name:'Aucune'}
+function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;setTimeout(()=>$('toast').style.opacity=0,1400)}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x86d8ff);scene.fog=new THREE.Fog(0x86d8ff,35,100);
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,180);camera.position.set(0,10,19);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('world').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x50704b,2));const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-12,22,10);sun.castShadow=true;scene.add(sun);
+const mat=(color,rough=.7)=>new THREE.MeshStandardMaterial({color,roughness:rough});
+function box(x,y,z,sx,sy,sz,color){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+function sphere(x,y,z,r,color){const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),mat(color));o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
+box(0,-.7,-8,55,1,65,0x55b85c);
+// piste géante, rampe inclinée vers l'avant
+const slideMat=mat(0x25a9e8,.3);const ramp=box(0,1,-1,7,.55,29,0x25a9e8);ramp.rotation.x=-.12;
+box(-3.8,1.3,-1,.35,.9,29,0xf5fbff);box(3.8,1.3,-1,.35,.9,29,0xf5fbff);
+for(let z=-12;z<12;z+=3)box(0,1.34,z,7.3,.08,.13,0xffffff);
+// plateformes et décor
+for(let i=0;i<8;i++){const x=(i%4)*13-19,z=-23-Math.floor(i/4)*12;box(x,.2,z,10,.5,9,stages[i][3]);box(x,1.1,z-1,8,.35,5,0xf1f7ff);const tower=box(x,2.4,z-4,2,4,2,stages[i][3]);}
+function tree(x,z){box(x,1.1,z,.45,2.2,.45,0x80502d);sphere(x,2.7,z,1.5,0x219653);sphere(x-.7,2.3,z+.1,1,0x36b765);sphere(x+.7,2.4,z-.2,1,0x16844c)}
+for(let i=0;i<22;i++){let x=(i%2?1:-1)*(7+Math.random()*13),z=5-Math.random()*48;tree(x,z)}
+// zone arrière des œufs (derrière la ligne de départ)
+box(-10,.2,14,10,.5,7,0xf0b64b);box(-10,1.4,11,5,2.3,1,0x8c5bd6);box(-10,2.8,11,3.8,.25,1.3,0xffdf62);for(let i=0;i<3;i++){sphere(-11+i,2.2,13,.55,[0xffd5ec,0xb8e6ff,0xfff0a8][i]);}
+const signEgg=box(-10,3.5,10,4,.7,.18,0x6a48ad);
+// boutique boues à droite des pistes
+box(10,.2,2,7,.5,8,0x6b62d8);box(10,1.5,0,4,2.5,1,0x383c8f);for(let i=0;i<5;i++){const c=[0x43d66b,0x42a9ff,0xb05aff,0xff6fcf,0xffd343][i];sphere(8+i*.9,1.3,3,.42,c)}
+// petit bâtiment d'accueil
+box(0,1,22,9,2,5,0xf5f8ff);box(0,2.7,22,10,.5,6,0xffce42);box(0,2.1,19.4,2,1.7,.2,0x2d78c8);
+// joueur cartoon
+const rider=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.55,.75,5,12),mat(0xffcf4d));body.position.y=.9;rider.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.48,20,16),mat(0xffd4ae));head.position.y=1.85;rider.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.49,16,10),mat(0x493020));hair.scale.y=.5;hair.position.set(0,2.15,0);rider.add(hair);const board=new THREE.Mesh(new THREE.BoxGeometry(1.7,.18,2.3),mat(0x253b59));board.position.y=.15;rider.add(board);rider.position.set(0,1.6,4);scene.add(rider);
+let mode='home',run=null,held={left:false,right:false},last=0;
+function show(id){for(const x of ['home','shop','levels','result'])$(x).classList.add('hidden');$('overlay').style.display='flex';$(id).classList.remove('hidden')}
+function openShop(type){const arr=type==='eggs'?eggs:slimes;$('shopTitle').textContent=type==='eggs'?'🥚 Boutique des œufs':'🫧 Boutique des boues';$('shopItems').innerHTML=arr.map(a=>{const owned=type==='eggs'?S.ownedPets.includes(a.id):S.ownedSlimes.includes(a.id),equipped=type==='eggs'?S.pet===a.id:S.slime===a.id;return '<div class="item"><div style="font-size:28px">'+a.emoji+'</div><b>'+a.name+'</b><div class="rarity">'+a.rarity+'</div><p style="font-size:12px">'+(type==='eggs'?'Bonus pièces ×'+a.bonus:'Vitesse ×'+a.speed)+'</p><b>'+fmt(a.cost)+' $</b><button class="btn '+(owned?'secondary':'')+'" data-id="'+a.id+'">'+(owned?(equipped?'Équipé':'Équiper'):'Acheter')+'</button></div>'}).join('');$('shopItems').querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=arr.find(x=>x.id===b.dataset.id),owned=type==='eggs'?S.ownedPets.includes(a.id):S.ownedSlimes.includes(a.id);if(!owned){if(S.cash<a.cost){toast('Pas assez de pièces !');return}S.cash-=a.cost;(type==='eggs'?S.ownedPets:S.ownedSlimes).push(a.id)}if(type==='eggs')S.pet=a.id;else S.slime=a.id;save();openShop(type)});show('shop')}
+function openLevels(){$('levelItems').innerHTML=stages.map((s,i)=>'<button class="level" data-n="'+(i+1)+'" '+(S.level<s[1]?'disabled':'')+'>🛝 '+s[0]+' — niveau '+s[1]+' requis<br><small>Récompense : '+fmt(s[2])+' $</small></button>').join('');$('levelItems').querySelectorAll('button').forEach(b=>b.onclick=()=>startRun(Number(b.dataset.n)));show('levels')}
+function startRun(n){const st=stages[n-1];if(S.level<st[1])return;run={n,progress:0,x:0,coins:0};mode='run';rider.position.set(0,1.6,4);$('overlay').style.display='none';$('controls').classList.remove('hidden');$('distance').textContent='Glisse !';$('fill').style.width='0%'}
+function finish(){mode='home';$('controls').classList.add('hidden');const st=stages[run.n-1],pet=eggs.find(x=>x.id===S.pet);const reward=Math.round((st[2]+run.coins)*(pet?.bonus||1));S.cash+=reward;S.xp+=run.n*25+50;while(S.xp>=S.level*100){S.xp-=S.level*100;S.level++}save();$('earned').textContent='Tu as gagné '+fmt(reward)+' pièces !';show('result')}
+function tick(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;if(mode==='run'&&run){const slime=slimes.find(x=>x.id===S.slime);const speed=.34*stages[run.n-1][1]* (slime?.speed||1);run.progress+=dt*speed;rider.position.z=4-run.progress*2.7;rider.position.x+=( (held.right?1:0)-(held.left?1:0))*dt*7;rider.position.x=Math.max(-2.8,Math.min(2.8,rider.position.x));rider.rotation.z=-rider.position.x*.08;$('fill').style.width=Math.min(100,run.progress/10*100)+'%';$('distance').textContent='Descente : '+Math.min(100,Math.floor(run.progress*10))+' %';if(Math.random()<dt*.8){run.coins+=10}if(run.progress>=10)finish()}camera.position.x+=(rider.position.x*.2-camera.position.x)*dt*2;camera.lookAt(0,1,0);renderer.render(scene,camera);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+function hold(id,k){const el=$(id);el.onpointerdown=e=>{e.preventDefault();held[k]=true};el.onpointerup=el.onpointercancel=el.onpointerleave=()=>held[k]=false}hold('left','left');hold('right','right');addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')held.left=true;if(e.key==='ArrowRight'||e.key==='d')held.right=true});addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')held.left=false;if(e.key==='ArrowRight'||e.key==='d')held.right=false});
+$('play').onclick=openLevels;$('eggsBtn').onclick=()=>openShop('eggs');$('slimesBtn').onclick=()=>openShop('slimes');$('slidesBtn').onclick=openLevels;$('back').onclick=()=>{refresh();show('home')};$('backLevels').onclick=()=>show('home');$('again').onclick=()=>openLevels();$('resultHome').onclick=()=>show('home');addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});refresh();
+</script></body></html>
